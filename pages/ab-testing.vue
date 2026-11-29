@@ -429,5 +429,11 @@ function getSignificanceColor(sig: number) {
   if (sig >= 80) return 'text-yellow-600';
   return 'text-red-600';
 }
+
+// SEO meta tags
+usePageSeo({
+  title: 'A/B Testing - MATLAB Analytics',
+  description: 'A/B testing dashboard for evaluating ML model variants and UI experiments.',
+});
 </script>
 lift: -1.1, confidence: 87, result: 'No Effect' },

@@ -390,6 +390,12 @@ const tryModel = (recommendation: any) => {
 const getMetricValue = (model: Model, metricKey: string): number | string => {
   return (model as any)[metricKey];
 };
+
+// SEO meta tags
+usePageSeo({
+  title: 'ML Model Comparison - MATLAB Analytics',
+  description: 'Compare machine learning models for mobile price prediction: accuracy, features, and performance metrics.',
+});
 </script>
 
 <style scoped>

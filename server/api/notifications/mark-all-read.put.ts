@@ -65,6 +65,10 @@ export default defineEventHandler(async (event: any) => {
       totalCount: notifications.length,
     };
   } catch (error: unknown) {
+    // Rethrow H3 errors (auth/validation) untouched instead of masking them as 500
+    if (error && typeof error === 'object' && 'statusCode' in error) {
+      throw error;
+    }
     console.error('Error marking all notifications as read:', error);
 
     throw createError({

@@ -200,4 +200,10 @@ const sdks = ref([
     installCommand: "addpath(genpath('matlab-dl-sdk'))",
   },
 ]);
+
+// SEO meta tags
+usePageSeo({
+  title: 'API Documentation - MATLAB Analytics',
+  description: 'REST API documentation for the MATLAB Analytics mobile dataset platform.',
+});
 </script>

@@ -388,6 +388,12 @@ onMounted(() => {
     clearInterval(interval);
   });
 });
+
+// SEO meta tags
+usePageSeo({
+  title: 'Advanced Analytics - Mobile Dataset Insights',
+  description: 'Advanced analytics and machine learning insights for the mobile device dataset: predictions, comparisons, and model evaluation.',
+});
 </script>
 
 <style scoped>

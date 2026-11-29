@@ -191,9 +191,11 @@ const performanceScore = ref(85);
 const performanceGrade = ref('B');
 
 const canTrack = ref(true);
+// Deterministic initial values so SSR and client hydration render identically;
+// the real session values are randomized onMounted (client-only).
 const sessionInfo = ref({
-  sessionId: `sess_${Math.random().toString(36).substr(2, 9)}`,
-  duration: Date.now() - (Date.now() - 1000 * 60 * 15), // 15 minutes
+  sessionId: 'sess_pending',
+  duration: 1000 * 60 * 15, // 15 minutes
   eventCount: 42,
   pageViewCount: 8,
 });
@@ -284,6 +286,8 @@ const handleStopMonitoring = () => {
 
 // Initialize on mount
 onMounted(async () => {
+  sessionInfo.value.sessionId = `sess_${Math.random().toString(36).substr(2, 9)}`;
+  sessionInfo.value.duration = Date.now() - (Date.now() - 1000 * 60 * 15);
   // Track page view if available
   try {
     const { trackView } = useUserActivity?.() || { trackView: () => {} };

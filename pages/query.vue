@@ -420,4 +420,10 @@ onMounted(() => {
 onUnmounted(() => {
   document.removeEventListener('keydown', handleKeydown);
 });
+
+// SEO meta tags
+usePageSeo({
+  title: 'Query Assistant - AI Mobile Device Q&A',
+  description: 'Ask natural language questions about mobile devices and get intelligent AI-powered answers on specs, prices, and comparisons.',
+});
 </script>

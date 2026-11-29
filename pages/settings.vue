@@ -666,4 +666,10 @@ onMounted(async () => {
     });
   }
 });
+
+// SEO meta tags
+usePageSeo({
+  title: 'Settings - MATLAB Analytics',
+  description: 'Manage your MATLAB Analytics account preferences, notifications, and display options.',
+});
 </script>

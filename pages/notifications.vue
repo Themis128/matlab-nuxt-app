@@ -135,4 +135,10 @@ const getEmptyStateMessage = () => {
 onMounted(() => {
   refreshNotifications();
 });
+
+// SEO meta tags
+usePageSeo({
+  title: 'Notifications - MATLAB Analytics',
+  description: 'Your MATLAB Analytics notifications and alerts.',
+});
 </script>
