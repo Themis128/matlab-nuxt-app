@@ -272,7 +272,6 @@
 definePageMeta({
   title: 'Query Assistant',
   description: 'Ask natural language questions about mobile devices',
-  layout: 'query',
 });
 
 // Reactive state
