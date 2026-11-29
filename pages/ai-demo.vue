@@ -700,4 +700,10 @@ const resetForm = () => {
   });
   predictionResults.value = null;
 };
+
+// SEO meta tags
+usePageSeo({
+  title: 'AI Demo - Mobile Price Prediction',
+  description: 'Interactive AI demo: predict mobile phone prices and explore machine learning models trained on real device data.',
+});
 </script>

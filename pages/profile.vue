@@ -516,4 +516,10 @@ watch(
   },
   { deep: true }
 );
+
+// SEO meta tags
+usePageSeo({
+  title: 'Profile - MATLAB Analytics',
+  description: 'View and edit your MATLAB Analytics user profile and activity.',
+});
 </script>

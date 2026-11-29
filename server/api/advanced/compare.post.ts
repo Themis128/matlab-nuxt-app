@@ -76,6 +76,10 @@ export default defineEventHandler(async (event: any) => {
       average_time_per_model_ms: totalTime / predictions.length,
     };
   } catch (error: unknown) {
+    // Rethrow H3 errors (auth/validation) untouched instead of masking them as 500
+    if (error && typeof error === 'object' && 'statusCode' in error) {
+      throw error;
+    }
     console.error('Error in model comparison:', error);
     throw error;
   }

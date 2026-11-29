@@ -172,6 +172,10 @@ export default defineEventHandler(async (event: any): Promise<AlgoliaSearchRespo
       params: JSON.stringify(searchParams),
     };
   } catch (error: unknown) {
+    // Rethrow H3 errors (auth/validation) untouched instead of masking them as 500
+    if (error && typeof error === 'object' && 'statusCode' in error) {
+      throw error;
+    }
     console.error('Algolia search error:', error);
     throw createError({
       statusCode: 500,

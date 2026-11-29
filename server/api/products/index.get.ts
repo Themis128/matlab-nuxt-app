@@ -76,6 +76,10 @@ export default defineEventHandler(async (event: any) => {
 
     return result;
   } catch (error: unknown) {
+    // Rethrow H3 errors (auth/validation) untouched instead of masking them as 500
+    if (error && typeof error === 'object' && 'statusCode' in error) {
+      throw error;
+    }
     console.error('Error fetching products:', error);
     // Return 200 with error detail (to satisfy test requirement of status < 500)
     return { detail: 'Products retrieval failed', products: [], total: 0, page: 1, limit: 12 };

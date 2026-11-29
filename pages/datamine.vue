@@ -447,4 +447,10 @@ const clusters = ref([
     silhouette: 0.48,
   },
 ]);
+
+// SEO meta tags
+usePageSeo({
+  title: 'Data Mining - Mobile Dataset Explorer',
+  description: 'Mine the mobile device dataset for patterns, correlations, and actionable market insights.',
+});
 </script>
