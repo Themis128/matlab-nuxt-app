@@ -185,26 +185,39 @@ for="drawer-toggle" class="drawer-overlay" />
 </template>
 
 <script setup lang="ts">
+import { useState } from '#app';
+import { useDatasetStatistics } from '../composables/useDatasetStatistics';
+
 const searchQuery = ref('');
 const viewMode = ref<'grid' | 'list'>('grid');
 const sortBy = ref('relevance');
 const mobileFiltersOpen = ref(false);
 
-const filters = ref({
+// Shared with pages (e.g. search.vue) so sidebar filters actually filter results
+const filters = useState<{
+  brand: string | null;
+  ram: number | null;
+  minPrice: number | null;
+  maxPrice: number | null;
+}>('catalogSidebarFilters', () => ({
   brand: null,
   ram: null,
   minPrice: null,
   maxPrice: null,
-});
+}));
 
-const brandOptions = [
-  { label: 'All Brands', value: null },
-  { label: 'Apple', value: 'Apple' },
-  { label: 'Samsung', value: 'Samsung' },
-  { label: 'Xiaomi', value: 'Xiaomi' },
-  { label: 'Huawei', value: 'Huawei' },
-  { label: 'OnePlus', value: 'OnePlus' },
-].map((opt) => ({ label: opt.label, value: opt.value }));
+// Dynamic brand options from dataset statistics (fallback: major brands)
+const { statistics, getStatistics } = useDatasetStatistics();
+getStatistics();
+const brandOptions = computed(() => {
+  const brands = statistics.value?.companies?.length
+    ? statistics.value.companies
+    : ['Apple', 'Samsung', 'Xiaomi', 'Huawei', 'OnePlus'];
+  return [
+    { label: 'All Brands', value: null },
+    ...brands.map((b: string) => ({ label: b, value: b })),
+  ];
+});
 
 const ramOptions = [
   { label: 'All RAM', value: null },
@@ -223,7 +236,9 @@ const sortOptions = [
   { label: 'Name: A-Z', value: 'name-asc' },
 ].map((opt) => ({ label: opt.label, value: opt.value }));
 
-const totalResults = defineModel<number>('totalResults', { default: 0 });
+// Pages feed this via useState('catalogTotalResults') — layouts can't receive
+// per-page props, so a shared state key is the wiring mechanism.
+const totalResults = useState<number>('catalogTotalResults', () => 0);
 
 const hasActiveFilters = computed(() => {
   return (
