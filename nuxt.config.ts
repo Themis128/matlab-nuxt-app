@@ -63,6 +63,7 @@ export default defineNuxtConfig({
     serverAssets: [
       { baseName: 'data', dir: './data' },
       { baseName: 'public-files', dir: './public', pattern: 'dataset_with_images.csv' },
+      { baseName: 'product-db', dir: './python_api', pattern: 'price_database.db' },
     ],
     database: {
       default: {

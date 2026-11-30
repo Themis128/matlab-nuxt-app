@@ -30,7 +30,7 @@
 
 <script setup lang="ts">
 interface Props {
-  modelValue: string | number | null;
+  modelValue: string | number | null | undefined;
   options: any[];
   label?: string;
   placeholder?: string;

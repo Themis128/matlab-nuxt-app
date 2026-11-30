@@ -54,7 +54,8 @@ export default defineEventHandler(async (event: any) => {
         price_usa: number | null;
         price_dubai: number | null;
         launched_year: number;
-        image_url: string;
+        battery_mah?: number;
+        image_url: string | null;
         created_at: string;
       }>;
       total: number;
@@ -78,6 +79,18 @@ export default defineEventHandler(async (event: any) => {
     if (!result.products || !Array.isArray(result.products)) {
       // Return 200 with error detail (to satisfy test requirement of status < 500)
       return { detail: 'Products retrieval failed', products: [], total: 0, page, limit };
+    }
+
+    // Placeholder image services render generic grey boxes — null them out so
+    // every consumer falls back to the branded default-phone asset.
+    for (const p of result.products) {
+      const url = p.image_url;
+      if (
+        typeof url === 'string' &&
+        /placeholder\.com|placehold\.|dummyimage|placekitten/.test(url)
+      ) {
+        p.image_url = null;
+      }
     }
 
     return result;

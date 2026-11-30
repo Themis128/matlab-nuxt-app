@@ -6,12 +6,12 @@ on:
     branches: [master, main]
     paths:
       - '**.md'
-      - 'mobiles-dataset-docs/**'
+      - mobiles-dataset-docs/**
   pull_request:
     branches: [master, main]
     paths:
       - '**.md'
-      - 'mobiles-dataset-docs/**'
+      - mobiles-dataset-docs/**
 
 jobs:
   docs:

@@ -5,7 +5,7 @@ name: Deploy to Production (Server)
 
 on:
   push:
-    tags: ['v*']
+    tags: [v*]
   workflow_dispatch:
 
 jobs:
@@ -98,7 +98,7 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           # linter-ignore: secrets.SERVER_PORT
           port: ${{ secrets.SERVER_PORT || '22' }}
-          source: 'deploy_artifacts/*'
+          source: deploy_artifacts/*
           target: /var/www/matlab-mobile-dataset
 
       - name: 'Remote deploy: extract artifacts, venv, install deps, restart'

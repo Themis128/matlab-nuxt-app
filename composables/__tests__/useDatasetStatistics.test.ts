@@ -1,23 +1,29 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { useDatasetStatistics } from '../useDatasetStatistics';
 
-// Mock useFetch
-const mockUseFetch = vi.fn();
+const mockFetch = vi.fn();
+vi.stubGlobal('$fetch', mockFetch);
 
-vi.mock('#app', () => ({
-  useFetch: (...args: any[]) => mockUseFetch(...args),
-}));
+const payload = {
+  totalPhones: 914,
+  totalRecords: 914,
+  totalModels: 914,
+  columns: ['modelName'],
+  companies: ['Apple', 'Samsung'],
+  brands: ['Apple', 'Samsung'],
+  priceRange: { min: 100, max: 2000, avg: 600 },
+  ramOptions: [4, 6, 8],
+  ramDistribution: { '6': 300, '8': 400 },
+  batteryRange: { min: 3000, max: 6000, avg: 4500 },
+  yearRange: { min: 2015, max: 2025 },
+  yearDistribution: { '2024': 100, '2025': 80 },
+  topBrands: [{ name: 'Apple', count: 200, percentage: 21.9 }],
+  averageSpecs: { price: 600, ram: 6.5, battery: 4500, screen: 6.4 },
+};
 
 describe('useDatasetStatistics', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockUseFetch.mockReturnValue({
-      data: { value: null },
-      pending: { value: false },
-      error: { value: null },
-      refresh: vi.fn(),
-      status: { value: 'idle' },
-    });
   });
 
   it('should return statistics interface', () => {
@@ -26,46 +32,50 @@ describe('useDatasetStatistics', () => {
     expect(stats).toHaveProperty('statistics');
     expect(stats).toHaveProperty('isLoading');
     expect(stats).toHaveProperty('error');
-    expect(stats).toHaveProperty('refresh');
-    expect(stats).toHaveProperty('status');
+    expect(stats).toHaveProperty('refreshStatistics');
+    expect(stats).toHaveProperty('getStatistics');
   });
 
-  it('should call useFetch with correct parameters', () => {
-    useDatasetStatistics();
+  it('should fetch /api/dataset/statistics and cache the result', async () => {
+    mockFetch.mockResolvedValue(payload);
+    const stats = useDatasetStatistics();
 
-    expect(mockUseFetch).toHaveBeenCalledWith(
-      '/api/dataset/statistics',
-      expect.objectContaining({
-        key: 'dataset-statistics',
-        server: true,
-        lazy: false,
-      })
-    );
+    const result = await stats.fetchStatistics();
+
+    expect(mockFetch).toHaveBeenCalledWith('/api/dataset/statistics');
+    expect(result?.totalRecords).toBe(914);
+    expect(stats.statistics.value?.brands).toEqual(['Apple', 'Samsung']);
+
+    // Second call returns the cached value without refetching
+    await stats.fetchStatistics();
+    expect(mockFetch).toHaveBeenCalledTimes(1);
   });
 
-  it('should have default values', () => {
-    useDatasetStatistics();
+  it('should expose real ram and year distributions', async () => {
+    mockFetch.mockResolvedValue(payload);
+    const stats = useDatasetStatistics();
+    await stats.fetchStatistics();
 
-    const call = mockUseFetch.mock.calls[0]![1];
-    const defaults = call.default();
-
-    expect(defaults.totalRecords).toBe(0);
-    expect(defaults.columns).toEqual([]);
-    expect(defaults.companies).toEqual([]);
-    expect(defaults.yearRange).toEqual({ min: 2020, max: 2025 });
+    expect(stats.getRamDistribution()).toEqual([
+      { ram: 6, count: 300 },
+      { ram: 8, count: 400 },
+    ]);
+    expect(stats.getYearDistribution()).toEqual([
+      { year: 2024, count: 100 },
+      { year: 2025, count: 80 },
+    ]);
+    expect(stats.getBrandDistribution()).toEqual(payload.topBrands);
+    expect(stats.getPriceStats()).toEqual(payload.priceRange);
   });
 
-  it('should transform response data', () => {
-    useDatasetStatistics();
+  it('should surface fetch errors', async () => {
+    mockFetch.mockRejectedValue(new Error('boom'));
+    const stats = useDatasetStatistics();
 
-    const call = mockUseFetch.mock.calls[0]![1];
-    const transformed = call.transform({
-      totalRecords: 100,
-      companies: ['Apple', 'Samsung'],
-      columns: ['modelName', 'price'],
-    });
+    const result = await stats.fetchStatistics();
 
-    expect(transformed.totalModels).toBe(100);
-    expect(transformed.brands).toEqual(['Apple', 'Samsung']);
+    expect(result).toBeNull();
+    expect(stats.error.value).toBe('boom');
+    expect(stats.isLoading.value).toBe(false);
   });
 });
