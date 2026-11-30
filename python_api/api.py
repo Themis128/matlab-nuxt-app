@@ -481,12 +481,23 @@ async def get_product_image(company: str, model: str):
         raise HTTPException(status_code=500, detail=error_msg) from e
 
 
+def _parse_mah(value) -> int:
+    """Extract integer mAh from strings like '8,612mAh' or '3600'."""
+    if value is None:
+        return 0
+    digits = "".join(ch for ch in str(value) if ch.isdigit())
+    return int(digits) if digits else 0
+
+
 @app.get("/api/products")
 async def get_products(
     search: str = "",
     brand: str = "",
     ramMin: int = None,
     ramMax: int = None,
+    batteryMin: int = None,
+    priceMin: float = None,
+    priceMax: float = None,
     page: int = 1,
     limit: int = 12
 ):
@@ -533,6 +544,21 @@ async def get_products(
                 conditions.append("CAST(ram AS INTEGER) <= ?")
                 params.append(ramMax)
 
+            if batteryMin is not None:
+                conditions.append(
+                    "CAST(REPLACE(REPLACE(REPLACE(battery, 'mAh', ''), ',', ''), ' ', '') AS INTEGER) >= ?"
+                )
+                params.append(batteryMin)
+
+            # Effective USD price mirrors the frontend fallback chain
+            price_expr = "COALESCE(NULLIF(price_usa, 0), price_dubai, price_india, price_pakistan, price_china, 0)"
+            if priceMin is not None:
+                conditions.append(f"{price_expr} >= ?")
+                params.append(priceMin)
+            if priceMax is not None:
+                conditions.append(f"{price_expr} <= ?")
+                params.append(priceMax)
+
             where_clause = " AND ".join(conditions) if conditions else "1=1"
 
             # SECURITY: Validate where_clause contains only safe patterns
@@ -552,7 +578,7 @@ async def get_products(
             query = f"""
                 SELECT * FROM mobile_prices
                 WHERE {where_clause}
-                ORDER BY company, model
+                ORDER BY launched_year DESC, company, model
                 LIMIT ? OFFSET ?
             """
             cursor.execute(query, params + [limit, offset])
@@ -562,6 +588,8 @@ async def get_products(
             products = []
             for row in rows:
                 product = dict(row)
+                # Numeric battery capacity — raw `battery` is text like "8,612mAh"
+                product['battery_mah'] = _parse_mah(product.get('battery'))
                 # Add image URL if not present
                 if not product.get('image_url'):
                     product['image_url'] = f"https://via.placeholder.com/300x200?text={product.get('company', '')}+{product.get('model', '')}"

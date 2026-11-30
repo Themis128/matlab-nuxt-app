@@ -17,6 +17,9 @@ export default defineEventHandler(async (event: any) => {
     const brand = (query.brand as string) || '';
     const ramMin = (query.ramMin as string) || '';
     const ramMax = (query.ramMax as string) || '';
+    const batteryMin = (query.batteryMin as string) || (query.minBattery as string) || '';
+    const priceMin = (query.priceMin as string) || (query.minPrice as string) || '';
+    const priceMax = (query.priceMax as string) || (query.maxPrice as string) || '';
     const page = parseInt((query.page as string) || '1');
     const limit = parseInt((query.limit as string) || '12');
 
@@ -26,6 +29,9 @@ export default defineEventHandler(async (event: any) => {
     if (brand) params.append('brand', brand);
     if (ramMin) params.append('ramMin', ramMin);
     if (ramMax) params.append('ramMax', ramMax);
+    if (batteryMin) params.append('batteryMin', batteryMin);
+    if (priceMin) params.append('priceMin', priceMin);
+    if (priceMax) params.append('priceMax', priceMax);
     params.append('page', page.toString());
     params.append('limit', limit.toString());
 

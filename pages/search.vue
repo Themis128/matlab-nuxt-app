@@ -273,12 +273,14 @@ definePageMeta({
 });
 
 import { computed, onMounted, ref, watch } from 'vue';
+import { useRoute, useState } from '#app';
 import dayjs from 'dayjs';
 import type { AlgoliaRecord } from '~/types/algolia';
 // Explicit imports needed since auto-import doesn't work from app/pages/
 // Using relative paths for reliable SSR and client-side resolution
 import { usePageSeoWithStructuredData } from '../composables/usePageSeoWithStructuredData';
 import { useDatasetFilters } from '../composables/useDatasetFilters';
+import { useDatasetStatistics } from '../composables/useDatasetStatistics';
 import { useDataExport } from '../composables/useDataExport';
 import { useModelComparison } from '../composables/useModelComparison';
 import { useAnalytics } from '../composables/useAnalytics';
@@ -339,6 +341,30 @@ const currentPage = ref(1);
 const itemsPerPage = 12;
 
 // Fetch data from API (fallback when Algolia not available)
+const route = useRoute();
+// Support /search?q=<model> deep links (e.g. "View Details" buttons)
+if (route.query.q) {
+  filters.value.searchQuery = String(route.query.q);
+}
+
+// Sidebar filters (catalog layout) share state so they actually filter results
+const sidebarFilters = useState<{
+  brand: string | null;
+  ram: number | null;
+  minPrice: number | null;
+  maxPrice: number | null;
+}>('catalogSidebarFilters', () => ({ brand: null, ram: null, minPrice: null, maxPrice: null }));
+
+watch(
+  sidebarFilters,
+  (s) => {
+    filters.value.brand = s.brand || '';
+    filters.value.ram = s.ram ?? undefined;
+    filters.value.priceRange = [s.minPrice || 0, s.maxPrice || 5000];
+  },
+  { deep: true }
+);
+
 const { data: apiData, pending: apiPending } = await useFetch('/api/products', {
   query: computed(() => ({
     ...getQueryParams(),
@@ -346,6 +372,11 @@ const { data: apiData, pending: apiPending } = await useFetch('/api/products', {
     limit: itemsPerPage,
   })),
   transform: (data: any) => {
+    const parseMah = (v: any): number => {
+      if (typeof v === 'number') return v;
+      const digits = String(v ?? '').replace(/[^\d]/g, '');
+      return digits ? parseInt(digits, 10) : 0;
+    };
     return {
       data: (data.products || []).map((product: any) => ({
         id: product.id,
@@ -353,7 +384,7 @@ const { data: apiData, pending: apiPending } = await useFetch('/api/products', {
         brand: product.company,
         price: product.price_usa || product.price_dubai || product.price_india || 0,
         ram: parseInt(product.ram) || 0,
-        battery: parseInt(product.battery) || 0,
+        battery: product.battery_mah ?? parseMah(product.battery),
         image: product.image_url,
         year: product.launched_year,
       })),
@@ -494,8 +525,19 @@ const total = computed(() => {
 const filtered = computed(() => filteredData.value.length);
 const pending = computed(() => (useAlgolia.value ? algoliaPending.value : apiPending.value));
 
+// Feed the catalog layout's "N devices found" counter
+const catalogTotalResults = useState<number>('catalogTotalResults', () => 0);
+watch(
+  total,
+  (v) => {
+    catalogTotalResults.value = v;
+  },
+  { immediate: true }
+);
+
 // Brand options from statistics
-const { statistics } = useDatasetStatistics();
+const { statistics, getStatistics } = useDatasetStatistics();
+getStatistics();
 const brandOptions = computed(() => {
   const brands = statistics.value?.companies || [];
   return brands.map((brand) => ({ label: brand, value: brand }));
