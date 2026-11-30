@@ -33,9 +33,11 @@ describe('useApiConfig', () => {
     mockRuntimeConfig.public.pyApiDisabled = false;
   });
 
-  it('should return Python API URL from config', () => {
+  it('should return empty base URL on client (same-origin Nitro proxy)', () => {
+    // import.meta.client is true under vitest, so the composable returns ''
+    // and callers hit the same-origin /api/* proxy (avoids CORS).
     const { pythonApiUrl } = useApiConfig();
-    expect(pythonApiUrl).toBe('http://localhost:8000');
+    expect(pythonApiUrl).toBe('');
   });
 
   it('should return isPythonApiDisabled flag', () => {
@@ -44,10 +46,12 @@ describe('useApiConfig', () => {
     expect(isPythonApiDisabled).toBe(false);
   });
 
-  it('should use config apiBase when set', () => {
+  it('should ignore apiBase on client (proxy takes precedence)', () => {
+    // apiBase is only consulted during SSR; on the client the same-origin
+    // proxy wins regardless of the configured value.
     mockRuntimeConfig.public.apiBase = 'https://api.example.com';
     const { pythonApiUrl } = useApiConfig();
-    expect(pythonApiUrl).toBe('https://api.example.com');
+    expect(pythonApiUrl).toBe('');
     // Reset
     mockRuntimeConfig.public.apiBase = 'http://localhost:8000';
   });

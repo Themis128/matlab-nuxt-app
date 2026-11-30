@@ -5,10 +5,11 @@ const mockAddBreadcrumb = vi.fn();
 const mockCaptureException = vi.fn();
 const mockCaptureMessage = vi.fn();
 const mockIsSentryAvailable = vi.fn(() => true);
-const mockGetSentryInstance = vi.fn(() => ({
+const mockSentryInstance = {
   setTag: vi.fn(),
   setExtras: vi.fn(),
-}));
+};
+const mockGetSentryInstance = vi.fn(() => mockSentryInstance);
 
 vi.mock('../useSentryUtils', () => ({
   addBreadcrumb: (...args: any[]) => mockAddBreadcrumb(...args),

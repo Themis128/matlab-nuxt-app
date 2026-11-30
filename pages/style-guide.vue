@@ -185,7 +185,7 @@
 
                   <div>
                     <label class="mb-2 block text-sm font-medium">Standard Input</label>
-                    <DInput placeholder="Standard input" />
+                    <DInput v-model="styleGuideInput" placeholder="Standard input" />
                   </div>
 
                   <div>
@@ -200,6 +200,7 @@
                   <div>
                     <label class="mb-2 block text-sm font-medium">Select</label>
                     <DSelect
+                      v-model="styleGuideSelect"
                       :options="['Option 1', 'Option 2', 'Option 3']"
                       placeholder="Choose an option"
                     />
@@ -353,6 +354,8 @@ useHead({
 // Data
 const activeSection = ref('typography');
 const loadingDemo = ref(false);
+const styleGuideInput = ref('');
+const styleGuideSelect = ref('');
 
 const sections = [
   { key: 'typography', label: 'Typography', slot: 'typography' },

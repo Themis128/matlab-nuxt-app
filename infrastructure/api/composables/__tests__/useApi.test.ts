@@ -38,7 +38,7 @@ const mockGateway = {
   health: vi.fn(),
 };
 
-vi.mock('~/app/application/features/api/store/api.store', () => ({
+vi.mock('~/application/features/api/store/api.store', () => ({
   useApiStore: () => mockApiStore,
 }));
 

@@ -1,3 +1,6 @@
+import { useImageCacheStore } from '~/stores/imageCacheStore';
+import { useAlgoliaImage } from '~/composables/useAlgoliaImage';
+
 /**
  * Composable for preloading images in the background
  * Improves perceived performance by loading images ahead of time

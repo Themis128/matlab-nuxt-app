@@ -11,11 +11,16 @@ vi.mock('~/composables/useApiGateway', () => ({
   useApiGateway: () => mockApiGateway,
 }));
 
+// Client-side health checks go through $fetch('/api/v1/health'), not the gateway
+const mockFetch = vi.fn();
+vi.stubGlobal('$fetch', mockFetch);
+
 describe('api.store', () => {
   beforeEach(() => {
     setActivePinia(createPinia());
     vi.clearAllMocks();
     vi.useFakeTimers();
+    mockFetch.mockResolvedValue({ status: 'healthy' });
   });
 
   afterEach(() => {
@@ -89,6 +94,8 @@ describe('api.store', () => {
     });
 
     it('should handle API health check failure', async () => {
+      // Client path uses $fetch('/api/v1/health'), not the gateway
+      mockFetch.mockRejectedValue(new Error('Network error'));
       mockApiGateway.health.mockRejectedValue(new Error('Network error'));
 
       const store = useApiStore();
@@ -121,7 +128,7 @@ describe('api.store', () => {
       store.consecutiveFailures = 5;
       store.retryCount = 3;
 
-      store.resetAndRetry();
+      await store.resetAndRetry();
 
       expect(store.consecutiveFailures).toBe(0);
       expect(store.retryCount).toBe(0);

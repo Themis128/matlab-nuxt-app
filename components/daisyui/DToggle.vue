@@ -18,7 +18,7 @@ interface Props {
   size?: 'xs' | 'sm' | 'md' | 'lg';
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   disabled: false,
   color: 'primary',
   size: 'md',

@@ -19,9 +19,8 @@ const mockNuxtApp = {
   },
 };
 
-vi.mock('#app', () => ({
-  useNuxtApp: () => mockNuxtApp,
-}));
+// Composable resolves the auto-imported global useNuxtApp
+vi.stubGlobal('useNuxtApp', () => mockNuxtApp);
 
 // Mock import.meta
 Object.defineProperty(global, 'import', {

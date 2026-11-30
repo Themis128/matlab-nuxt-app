@@ -48,14 +48,16 @@ describe('useRetry', () => {
       const fn = vi.fn().mockRejectedValue(error);
 
       const promise = retry(fn, 3, 100);
+      // Attach the rejection handler before advancing timers so the
+      // rejection isn't flagged as unhandled mid-flight.
+      const assertion = expect(promise).rejects.toThrow('persistent failure');
 
       // Fast-forward timers
       await vi.advanceTimersByTimeAsync(100);
       await vi.advanceTimersByTimeAsync(200);
       await vi.advanceTimersByTimeAsync(400);
 
-      // Properly handle the rejection using expect().rejects
-      await expect(promise).rejects.toThrow('persistent failure');
+      await assertion;
       expect(fn).toHaveBeenCalledTimes(3);
     });
 

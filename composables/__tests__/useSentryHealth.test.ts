@@ -5,14 +5,13 @@ import { useSentryHealth } from '../useSentryHealth';
 const mockFetch = vi.fn();
 vi.stubGlobal('$fetch', mockFetch);
 
-// Mock useSentryLogger
+// Mock useSentryLogger (auto-imported global in app code)
 const mockSentryLogger = {
-  error: vi.fn(),
+  logError: vi.fn(),
+  warn: vi.fn(),
 };
 
-vi.mock('~/composables/useSentryLogger', () => ({
-  useSentryLogger: () => mockSentryLogger,
-}));
+vi.stubGlobal('useSentryLogger', () => mockSentryLogger);
 
 // Mock process.env
 const originalEnv = process.env;
@@ -57,7 +56,7 @@ describe('useSentryHealth', () => {
     const result = await health.checkHealth();
 
     expect(result).toBeNull();
-    expect(mockSentryLogger.error).toHaveBeenCalled();
+    expect(mockSentryLogger.logError).toHaveBeenCalled();
   });
 
   it('should check if Sentry is configured', () => {

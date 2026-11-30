@@ -24,6 +24,18 @@
    setting. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* DaisyUI wrapper components build variant classes dynamically
+   (e.g. `btn-${variant}`), which Tailwind's content scan cannot see.
+   Force-emit the full variant matrix so every prop value is styled. */
+@source inline(
+  'btn-primary btn-secondary btn-accent btn-ghost btn-outline btn-info btn-success btn-warning btn-error btn-neutral btn-xs btn-sm btn-md btn-lg'
+  'alert-info alert-success alert-warning alert-error'
+  'range-primary range-secondary range-accent range-success range-warning range-error range-info'
+  'toggle-primary toggle-secondary toggle-accent toggle-success toggle-warning toggle-error toggle-info toggle-xs toggle-sm toggle-md toggle-lg'
+  'input-xs input-sm input-md input-lg select-xs select-sm select-md select-lg table-xs table-sm table-md table-lg'
+  'bg-base-100 bg-base-200 bg-base-300 shadow-sm shadow-md shadow-lg shadow-xl shadow-2xl'
+);
+
 /* Brand fonts — Cloudless identity: Instrument Sans (headings),
    Work Sans (body), Geist Mono (code). Loaded via Google Fonts <link>
    in nuxt.config app.head. @theme tokens also generate font-* utilities. */

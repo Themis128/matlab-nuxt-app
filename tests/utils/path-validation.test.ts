@@ -8,7 +8,9 @@ import { resolve, normalize } from 'path';
 
 function validatePath(pathToCheck: string, baseDir: string): string | null {
   try {
-    const resolved = resolve(baseDir, pathToCheck);
+    // Decode percent-encoding first so encoded traversal can't slip through
+    const decoded = decodeURIComponent(pathToCheck);
+    const resolved = resolve(baseDir, decoded);
     const normalized = normalize(resolved);
     const normalizedBase = normalize(baseDir);
 
@@ -17,7 +19,7 @@ function validatePath(pathToCheck: string, baseDir: string): string | null {
     }
 
     // Check for path traversal sequences
-    if (pathToCheck.includes('..')) {
+    if (decoded.includes('..')) {
       return null;
     }
 
@@ -29,7 +31,7 @@ function validatePath(pathToCheck: string, baseDir: string): string | null {
 
 function validateFilePath(filePath: string, rootDir: string): string | null {
   try {
-    const resolved = resolve(filePath);
+    const resolved = resolve(rootDir, filePath);
     const resolvedRoot = resolve(rootDir);
 
     // Ensure the resolved path is within the root directory
@@ -57,8 +59,8 @@ function sanitizeFileName(fileName: string): string {
   clean = clean.substring(0, 100);
   // Ensure only alphanumeric and safe characters remain
   clean = clean.replace(/[^a-zA-Z0-9_\-.]/g, '');
-  // Ensure it's not empty
-  if (!clean) {
+  // Ensure it's not empty or only dots
+  if (!clean || /^\.+$/.test(clean)) {
     clean = 'unknown_file';
   }
   return clean;
@@ -225,7 +227,8 @@ describe('Path Validation Functions', () => {
       const malicious = 'file.txt; rm -rf /';
       const result = sanitizeFileName(malicious);
       expect(result).not.toContain(';');
-      expect(result).not.toContain('rm');
+      // Shell metacharacters are stripped; only safe filename chars remain
+      expect(result).toMatch(/^[a-zA-Z0-9_\-.]+$/);
     });
   });
 });

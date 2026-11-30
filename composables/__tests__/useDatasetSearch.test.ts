@@ -4,9 +4,8 @@ import { useDatasetSearch } from '../useDatasetSearch';
 // Mock useFetch
 const mockUseFetch = vi.fn();
 
-vi.mock('#app', () => ({
-  useFetch: (...args: any[]) => mockUseFetch(...args),
-}));
+// Composable uses the auto-imported global useFetch, not a '#app' import
+vi.stubGlobal('useFetch', (...args: any[]) => mockUseFetch(...args));
 
 describe('useDatasetSearch', () => {
   beforeEach(() => {

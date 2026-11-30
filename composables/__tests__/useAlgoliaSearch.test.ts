@@ -9,6 +9,8 @@ vi.stubGlobal('ref', ref);
 const mockUseFetch = vi.fn();
 const mockUseSentryLogger = {
   error: vi.fn(),
+  logError: vi.fn(),
+  logWarning: vi.fn(),
 };
 
 vi.mock('#app', () => ({
@@ -147,7 +149,7 @@ describe('useAlgoliaSearch', () => {
     const result = await search.search({ query: 'iPhone' });
 
     expect(result).toBeNull();
-    expect(mockUseSentryLogger.error).toHaveBeenCalled();
+    expect(mockUseSentryLogger.logError).toHaveBeenCalled();
   });
 
   it('should clear filters', () => {

@@ -109,15 +109,10 @@ describe('useSafeAsync', () => {
     const { useSafeAsync } = await import('../useSafeAsync');
     const result = useSafeAsync('test-key', handler, { fallback: fallbackValue });
 
-    // The fallback should be set via default() in useAsyncData
+    // The fallback should be returned by the handler on error
     expect(result.data.value).toEqual(fallbackValue);
-    expect(mockUseAsyncData).toHaveBeenCalledWith(
-      'test-key',
-      expect.any(Function),
-      expect.objectContaining({
-        default: expect.any(Function),
-      })
-    );
+    const handlerFn = mockUseAsyncData.mock.calls[0]![1] as () => Promise<unknown>;
+    await expect(handlerFn()).resolves.toEqual(fallbackValue);
   });
 
   it('should call onError handler on error', async () => {
