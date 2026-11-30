@@ -6,14 +6,15 @@
         <div class="flex h-16 items-center justify-between">
           <!-- Logo and Title -->
           <div class="flex items-center gap-3">
-            <button
-class="btn btn-ghost btn-square lg:hidden" @click="sidebarOpen = !sidebarOpen"
->
-              <Icon name="heroicons:bars-3"
-class="h-6 w-6" />
+            <button class="btn btn-ghost btn-square lg:hidden" @click="sidebarOpen = !sidebarOpen">
+              <Icon name="heroicons:bars-3" class="h-6 w-6" />
             </button>
             <div class="flex items-center gap-2">
-              <Icon name="heroicons:cpu-chip" class="h-8 w-8 text-primary" />
+              <img
+                src="/brand/profile-logo.jpg"
+                alt=""
+                class="h-9 w-9 rounded-full object-cover ring-2 ring-primary/30"
+              />
               <div>
                 <div class="text-lg font-bold text-base-content">ML Analytics</div>
                 <div class="text-xs opacity-70">Dashboard</div>
@@ -24,54 +25,46 @@ class="h-6 w-6" />
           <!-- Right Side Actions -->
           <div class="flex items-center gap-4">
             <!-- Search -->
-            <div class="form-control hidden w-64 md:block">
-              <div class="input-group">
+            <div class="hidden w-64 md:block">
+              <div class="join w-full">
                 <input
                   v-model="searchQuery"
                   type="text"
                   placeholder="Search devices, models..."
-                  class="input input-bordered w-full"
+                  class="input join-item w-full"
                 />
-                <button class="btn btn-square">
-                  <Icon name="heroicons:magnifying-glass"
-class="h-5 w-5" />
+                <button class="btn btn-square join-item">
+                  <Icon name="heroicons:magnifying-glass" class="h-5 w-5" />
                 </button>
               </div>
             </div>
             <!-- Notifications -->
             <button class="btn btn-ghost btn-circle">
-              <Icon name="heroicons:bell"
-class="h-5 w-5" />
+              <Icon name="heroicons:bell" class="h-5 w-5" />
             </button>
             <!-- Theme Toggle -->
             <ThemeToggle />
             <!-- User Menu -->
             <div class="dropdown dropdown-end">
-              <label tabindex="0"
-class="btn btn-ghost btn-circle avatar">
+              <label tabindex="0" class="btn btn-ghost btn-circle avatar">
                 <div class="w-10 rounded-full">
-                  <img
-src="/avatar.png" alt="User" />
+                  <img src="/avatar.png" alt="User" />
                 </div>
               </label>
               <ul
                 tabindex="0"
                 class="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow"
               >
-                <li v-for="item in userMenuItems[0]"
-:key="item.label">
+                <li v-for="item in userMenuItems[0]" :key="item.label">
                   <a @click="item.click">
-                    <Icon :name="item.icon"
-class="h-4 w-4" />
+                    <Icon :name="item.icon" class="h-4 w-4" />
                     {{ item.label }}
                   </a>
                 </li>
                 <li><div class="divider my-1" /></li>
-                <li v-for="item in userMenuItems[1]"
-:key="item.label">
+                <li v-for="item in userMenuItems[1]" :key="item.label">
                   <a @click="item.click">
-                    <Icon :name="item.icon"
-class="h-4 w-4" />
+                    <Icon :name="item.icon" class="h-4 w-4" />
                     {{ item.label }}
                   </a>
                 </li>
@@ -101,8 +94,7 @@ class="h-4 w-4" />
               :class="isActive(item.href) ? 'bg-primary text-primary-content' : 'hover:bg-base-200'"
               @click="sidebarOpen = false"
             >
-              <Icon :name="item.icon"
-class="mr-3 h-5 w-5 flex-shrink-0" />
+              <Icon :name="item.icon" class="mr-3 h-5 w-5 flex-shrink-0" />
               <span>{{ item.name }}</span>
               <span v-if="item.badge" class="badge badge-primary badge-sm ml-auto">
                 {{ item.badge }}
@@ -148,8 +140,7 @@ class="mr-3 h-5 w-5 flex-shrink-0" />
                 <h1 class="text-3xl font-bold text-base-content">
                   {{ pageTitle || 'Dashboard' }}
                 </h1>
-                <p v-if="pageDescription"
-class="mt-2 opacity-70">
+                <p v-if="pageDescription" class="mt-2 opacity-70">
                   {{ pageDescription }}
                 </p>
               </div>

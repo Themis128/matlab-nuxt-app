@@ -1,10 +1,9 @@
 <!-- components/daisyui/DInput.vue -->
 <template>
-  <div class="form-control w-full">
-    <label v-if="label" class="label">
-      <span class="label-text">{{ label }}</span>
-      <span v-if="required" class="label-text-alt text-error">*</span>
-    </label>
+  <div class="fieldset w-full">
+    <legend v-if="label" class="fieldset-legend">
+      {{ label }}<span v-if="required" class="text-error"> *</span>
+    </legend>
     <div v-if="icon" class="relative">
       <Icon
         :name="icon"
@@ -28,9 +27,9 @@
       :class="inputClasses"
       @input="handleInput"
     />
-    <label v-if="hint || error" class="label">
-      <span :class="['label-text-alt', { 'text-error': error }]">{{ error || hint }}</span>
-    </label>
+    <p v-if="hint || error" :class="['label', { 'text-error': error }]">
+      {{ error || hint }}
+    </p>
   </div>
 </template>
 
@@ -75,12 +74,10 @@ const handleInput = (event: Event) => {
 
 const inputClasses = computed(() => [
   'input',
-  'input-bordered',
   `input-${props.size}`,
   'w-full',
   {
     'input-error': props.error,
-    'input-disabled': props.disabled,
   },
 ]);
 </script>

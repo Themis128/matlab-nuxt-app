@@ -1,39 +1,120 @@
 /* ============================================================================
    MATLAB Nuxt App - Modern Design System CSS
-   Version: 2.0
+   Version: 3.0
 
-   Note: Tailwind CSS is handled by @nuxt/ui v4 internally.
-   DaisyUI is configured via tailwind.config.js
+   Tailwind CSS 4 (via @tailwindcss/vite, registered by @nuxt/ui) + DaisyUI 5
+   are wired CSS-first below. The legacy tailwind.config.js is ignored by
+   Tailwind 4 and has been removed.
    ============================================================================ */
+
+@import 'tailwindcss';
+
+/* DaisyUI 5: component classes (btn, card, input, ...) + theme color
+   utilities (bg-base-100, text-primary, ...). Only the two themes the app
+   actually uses are bundled; dark follows prefers-color-scheme until the
+   daisyui.client plugin sets data-theme explicitly. */
+@plugin "daisyui" {
+  themes:
+    light --default,
+    dark --prefersdark;
+}
+
+/* Class-based dark: variant so utilities follow the theme toggle
+   (daisyui.client.ts toggles .dark on <html>) instead of only the OS
+   setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand fonts — Cloudless identity: Instrument Sans (headings),
+   Work Sans (body), Geist Mono (code). Loaded via Google Fonts <link>
+   in nuxt.config app.head. @theme tokens also generate font-* utilities. */
+@theme {
+  --font-sans: 'Work Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Instrument Sans', 'Work Sans', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Fira Code', 'Courier New', monospace;
+}
+
+/* ============================================================================
+   Cloudless brand theme colors — ported from cloudless.gr theme-v2.css
+   (--accent, --secondary, surfaces, ink). Unlayered rules beat DaisyUI's
+   @layer base theme variables.
+   Light: teal accent #0a7785, violet secondary #7c3aed, cyan highlight
+   Dark:  neon-cyan accent #22d3e6, violet #a78bfa, void surfaces
+   ============================================================================ */
+
+[data-theme='light'] {
+  --color-primary: #0a7785;
+  --color-primary-content: #ffffff;
+  --color-secondary: #7c3aed;
+  --color-secondary-content: #ffffff;
+  --color-accent: #22d3e6;
+  --color-accent-content: #06222a;
+  --color-neutral: #0f1822;
+  --color-neutral-content: #ffffff;
+  --color-base-100: #fcfcfd;
+  --color-base-200: #f4f6f9;
+  --color-base-300: #dde3ec;
+  --color-base-content: #0f1822;
+  --color-info: #0a7785;
+  --color-info-content: #ffffff;
+  --color-success: #0a8052;
+  --color-success-content: #ffffff;
+  --color-warning: #a45c00;
+  --color-warning-content: #ffffff;
+  --color-error: #c0392b;
+  --color-error-content: #ffffff;
+}
+
+[data-theme='dark'] {
+  --color-primary: #22d3e6;
+  --color-primary-content: #06222a;
+  --color-secondary: #a78bfa;
+  --color-secondary-content: #241640;
+  --color-accent: #5be4f0;
+  --color-accent-content: #06222a;
+  --color-neutral: #27313f;
+  --color-neutral-content: #e6edf3;
+  --color-base-100: #0b0f15;
+  --color-base-200: #121823;
+  --color-base-300: #1a2230;
+  --color-base-content: #e6edf3;
+  --color-info: #22d3e6;
+  --color-info-content: #06222a;
+  --color-success: #1fa56e;
+  --color-success-content: #052e1b;
+  --color-warning: #e09530;
+  --color-warning-content: #241a05;
+  --color-error: #e85f4d;
+  --color-error-content: #2b0f0a;
+}
 
 /* ============================================================================
    CSS Custom Properties (Design Tokens)
    ============================================================================ */
 
 :root {
-  /* Primary Colors */
-  --color-primary-50: #faf5ff;
-  --color-primary-100: #f3e8ff;
-  --color-primary-200: #e9d5ff;
-  --color-primary-300: #d8b4fe;
-  --color-primary-400: #c084fc;
-  --color-primary-500: #a855f7;
-  --color-primary-600: #9333ea;
-  --color-primary-700: #7e22ce;
-  --color-primary-800: #6b21a8;
-  --color-primary-900: #581c87;
+  /* Primary Colors — Cloudless teal scale (brand accent #0a7785) */
+  --color-primary-50: #f0fdfa;
+  --color-primary-100: #ccfbf1;
+  --color-primary-200: #99f6e4;
+  --color-primary-300: #5eead4;
+  --color-primary-400: #2dd4bf;
+  --color-primary-500: #14b8a6;
+  --color-primary-600: #0d9488;
+  --color-primary-700: #0f766e;
+  --color-primary-800: #115e59;
+  --color-primary-900: #134e4a;
 
-  /* Accent Colors */
-  --color-accent-50: #eff6ff;
-  --color-accent-100: #dbeafe;
-  --color-accent-200: #bfdbfe;
-  --color-accent-300: #93c5fd;
-  --color-accent-400: #60a5fa;
-  --color-accent-500: #3b82f6;
-  --color-accent-600: #2563eb;
-  --color-accent-700: #1d4ed8;
-  --color-accent-800: #1e40af;
-  --color-accent-900: #1e3a8a;
+  /* Accent Colors — Cloudless cyan scale (brand neon #22d3e6) */
+  --color-accent-50: #ecfeff;
+  --color-accent-100: #cffafe;
+  --color-accent-200: #a5f3fc;
+  --color-accent-300: #67e8f9;
+  --color-accent-400: #22d3e6;
+  --color-accent-500: #06b6d4;
+  --color-accent-600: #0891b2;
+  --color-accent-700: #0e7490;
+  --color-accent-800: #155e75;
+  --color-accent-900: #164e63;
 
   /* Semantic Colors */
   --color-success: #10b981;
@@ -61,9 +142,9 @@
   --color-gray-800: #1f2937;
   --color-gray-900: #111827;
 
-  /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
-  --gradient-accent: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* Gradients — Cloudless teal → cyan */
+  --gradient-primary: linear-gradient(135deg, #0a7785 0%, #22d3e6 100%);
+  --gradient-accent: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
   --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
   --gradient-warm: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
   --gradient-cool: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
@@ -108,9 +189,11 @@
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
-  /* Typography */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'Fira Code', 'Courier New', monospace;
+  /* Typography — Cloudless brand fonts */
+  --font-sans:
+    'Work Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: 'Instrument Sans', 'Work Sans', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Fira Code', 'Courier New', monospace;
 
   /* Automatically adapt native UI (scrollbars, form controls) to the user's
      system preference; overridden by <meta name="color-scheme"> via :has() below */
@@ -177,6 +260,17 @@ body {
 /* ============================================================================
    Typography
    ============================================================================ */
+
+/* Cloudless brand: Instrument Sans for headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading {
+  font-family: var(--font-heading);
+}
 
 .text-display {
   font-size: clamp(2rem, 5vw, 4rem);

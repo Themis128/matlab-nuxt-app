@@ -1,9 +1,9 @@
 <!-- components/daisyui/DRange.vue -->
 <template>
-  <div class="form-control w-full">
-    <label v-if="label" class="label">
-      <span class="label-text">{{ label }}</span>
-    </label>
+  <div class="fieldset w-full">
+    <legend v-if="label" class="fieldset-legend">
+      {{ label }}
+    </legend>
     <input
       type="range"
       :min="min"
@@ -14,9 +14,9 @@
       :disabled="disabled"
       @input="handleInput"
     />
-    <label v-if="hint || showValues" class="label">
-      <span class="label-text-alt">{{ hint || `${min} - ${max}` }}</span>
-    </label>
+    <p v-if="hint || showValues" class="label">
+      {{ hint || `${min} - ${max}` }}
+    </p>
   </div>
 </template>
 
@@ -46,13 +46,7 @@ const emit = defineEmits<{
   'update:modelValue': [value: number | number[]];
 }>();
 
-const rangeClasses = computed(() => [
-  'range',
-  `range-${props.color}`,
-  {
-    'range-disabled': props.disabled,
-  },
-]);
+const rangeClasses = computed(() => ['range', `range-${props.color}`]);
 
 const handleInput = (event: Event) => {
   const target = event.target as HTMLInputElement;

@@ -1,7 +1,7 @@
 <!-- components/daisyui/DTabs.vue -->
 <template>
   <div>
-    <div class="tabs tabs-boxed mb-4" :class="tabsClass">
+    <div class="tabs tabs-box mb-4" :class="tabsClass">
       <button
         v-for="(item, index) in items"
         :key="item.key || index"
@@ -53,9 +53,9 @@ const currentValue = computed(() => props.modelValue);
 const tabsClass = computed(() => {
   return [
     {
-      'tabs-boxed': props.variant === 'boxed',
-      'tabs-bordered': props.variant === 'bordered',
-      'tabs-lifted': props.variant === 'lifted',
+      'tabs-box': props.variant === 'boxed',
+      'tabs-border': props.variant === 'bordered',
+      'tabs-lift': props.variant === 'lifted',
     },
   ];
 });

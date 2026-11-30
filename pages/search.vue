@@ -36,16 +36,16 @@
           <div class="card bg-base-100 border-2 shadow-2xl">
             <div class="card-body space-y-8">
               <!-- Enhanced Search Input -->
-              <div class="form-control">
-                <div class="input-group">
+              <div>
+                <div class="join w-full">
                   <input
                     v-model="filters.searchQuery"
                     type="text"
                     placeholder="Search phones by name, brand, model..."
-                    class="input input-bordered input-lg w-full"
+                    class="input input-lg join-item w-full"
                     @input="handleSearch"
                   />
-                  <button class="btn btn-square btn-lg">
+                  <button class="btn btn-square btn-lg join-item">
                     <Icon name="heroicons:magnifying-glass" class="h-5 w-5" />
                   </button>
                 </div>

@@ -1,18 +1,13 @@
 <template>
   <div class="bg-background min-h-screen">
     <!-- Hero Section -->
-    <section
-      class="bg-gradient-to-br from-primary/10 to-secondary/10 py-16"
-    >
+    <section class="bg-gradient-to-br from-primary/10 to-secondary/10 py-16">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-12 text-center">
           <div
             class="mb-6 inline-flex items-center gap-2 rounded-full bg-primary/20 px-3 py-1 text-sm font-medium text-primary"
           >
-            <Icon
-              name="heroicons:sparkles"
-              class="h-4 w-4"
-            />
+            <Icon name="heroicons:sparkles" class="h-4 w-4" />
             AI Predictions Demo
           </div>
           <h1 class="mb-4 text-4xl font-bold text-base-content sm:text-5xl">
@@ -31,98 +26,57 @@
             <!-- Input Panel -->
             <DCard class="bg-base-100/80 p-6 backdrop-blur-sm">
               <template #header>
-                <h2 class="card-title">
-                  Input Specifications
-                </h2>
-                <p class="text-sm opacity-70">
-                  Enter phone details for AI analysis
-                </p>
+                <h2 class="card-title">Input Specifications</h2>
+                <p class="text-sm opacity-70">Enter phone details for AI analysis</p>
               </template>
 
               <div class="space-y-6">
                 <!-- Basic Info -->
                 <div class="grid grid-cols-2 gap-4">
-                  <div class="form-control">
-                    <label class="label">
-                      <span class="label-text">Brand</span>
-                    </label>
+                  <div>
+                    <label class="fieldset-label">Brand</label>
                     <DSelect
                       v-model="demoData.brand"
                       placeholder="Select brand"
                       :options="brands"
                     />
                   </div>
-                  <div class="form-control">
-                    <label class="label">
-                      <span class="label-text">Model Name</span>
-                    </label>
-                    <DInput
-                      v-model="demoData.modelName"
-                      placeholder="e.g., Galaxy S24"
-                    />
+                  <div>
+                    <label class="fieldset-label">Model Name</label>
+                    <DInput v-model="demoData.modelName" placeholder="e.g., Galaxy S24" />
                   </div>
                 </div>
 
                 <!-- Technical Specs -->
                 <div class="grid grid-cols-2 gap-4">
-                  <div class="form-control">
-                    <label class="label">
-                      <span class="label-text">Display Size (inches)</span>
-                    </label>
-                    <DInput
-                      v-model="demoData.displaySize"
-                      type="number"
-                      placeholder="6.1"
-                    />
+                  <div>
+                    <label class="fieldset-label">Display Size (inches)</label>
+                    <DInput v-model="demoData.displaySize" type="number" placeholder="6.1" />
                   </div>
-                  <div class="form-control">
-                    <label class="label">
-                      <span class="label-text">RAM (GB)</span>
-                    </label>
-                    <DSelect
-                      v-model="demoData.ram"
-                      :options="ramOptions"
-                    />
+                  <div>
+                    <label class="fieldset-label">RAM (GB)</label>
+                    <DSelect v-model="demoData.ram" :options="ramOptions" />
                   </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
-                  <div class="form-control">
-                    <label class="label">
-                      <span class="label-text">Storage (GB)</span>
-                    </label>
-                    <DSelect
-                      v-model="demoData.storage"
-                      :options="storageOptions"
-                    />
+                  <div>
+                    <label class="fieldset-label">Storage (GB)</label>
+                    <DSelect v-model="demoData.storage" :options="storageOptions" />
                   </div>
-                  <div class="form-control">
-                    <label class="label">
-                      <span class="label-text">Main Camera (MP)</span>
-                    </label>
-                    <DInput
-                      v-model="demoData.mainCamera"
-                      type="number"
-                      placeholder="50"
-                    />
+                  <div>
+                    <label class="fieldset-label">Main Camera (MP)</label>
+                    <DInput v-model="demoData.mainCamera" type="number" placeholder="50" />
                   </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
-                  <div class="form-control">
-                    <label class="label">
-                      <span class="label-text">Battery (mAh)</span>
-                    </label>
-                    <DInput
-                      v-model="demoData.battery"
-                      type="number"
-                      placeholder="4000"
-                    />
+                  <div>
+                    <label class="fieldset-label">Battery (mAh)</label>
+                    <DInput v-model="demoData.battery" type="number" placeholder="4000" />
                   </div>
-                  <div class="form-control">
-                    <label class="label">
-                      <span class="label-text">Processor</span>
-                    </label>
+                  <div>
+                    <label class="fieldset-label">Processor</label>
                     <DSelect
                       v-model="demoData.processor"
                       placeholder="Select processor"
@@ -132,20 +86,16 @@
                 </div>
 
                 <!-- Model Selection -->
-                <div class="form-control">
-                  <label class="label">
-                    <span class="label-text">ML Model</span>
-                  </label>
+                <div>
+                  <label class="fieldset-label">ML Model</label>
                   <DSelect
                     v-model="selectedModel"
-                    :options="availableModels.map(m => ({ label: m.name, value: m.type }))"
+                    :options="availableModels.map((m) => ({ label: m.name, value: m.type }))"
                     placeholder="Select model"
                   />
-                  <label class="label">
-                    <span class="label-text-alt">
-                      {{ availableModels.find((m) => m.type === selectedModel)?.description }}
-                    </span>
-                  </label>
+                  <p class="label">
+                    {{ availableModels.find((m) => m.type === selectedModel)?.description }}
+                  </p>
                 </div>
 
                 <!-- Action Buttons -->
@@ -156,20 +106,11 @@
                     :loading="isPredicting"
                     @click="runPrediction"
                   >
-                    <Icon
-                      name="i-heroicons-sparkles"
-                      class="mr-2 h-5 w-5"
-                    />
+                    <Icon name="i-heroicons-sparkles" class="mr-2 h-5 w-5" />
                     {{ isPredicting ? 'Analyzing...' : 'Run AI Prediction' }}
                   </DButton>
-                  <DButton
-                    variant="outline"
-                    @click="resetForm"
-                  >
-                    <Icon
-                      name="i-heroicons-arrow-path"
-                      class="mr-2 h-5 w-5"
-                    />
+                  <DButton variant="outline" @click="resetForm">
+                    <Icon name="i-heroicons-arrow-path" class="mr-2 h-5 w-5" />
                     Reset
                   </DButton>
                 </div>
@@ -179,18 +120,11 @@
             <!-- Results Panel -->
             <DCard class="bg-base-100/80 p-6 backdrop-blur-sm">
               <template #header>
-                <h2 class="card-title">
-                  AI Predictions
-                </h2>
-                <p class="text-sm opacity-70">
-                  Real-time analysis results
-                </p>
+                <h2 class="card-title">AI Predictions</h2>
+                <p class="text-sm opacity-70">Real-time analysis results</p>
               </template>
 
-              <div
-                v-if="!predictionResults"
-                class="py-12 text-center"
-              >
+              <div v-if="!predictionResults" class="py-12 text-center">
                 <UIcon
                   name="i-heroicons-cpu-chip"
                   class="mx-auto mb-4 h-16 w-16 text-gray-300 dark:text-gray-600"
@@ -204,22 +138,14 @@
                 </p>
               </div>
 
-              <div
-                v-else
-                class="space-y-6"
-              >
+              <div v-else class="space-y-6">
                 <!-- Price Prediction -->
                 <div
                   class="rounded-lg bg-gradient-to-r from-green-50 to-emerald-50 p-4 dark:from-green-900/20 dark:to-emerald-900/20"
                 >
                   <div class="mb-2 flex items-center gap-3">
-                    <UIcon
-                      name="i-heroicons-currency-dollar"
-                      class="h-5 w-5 text-green-600"
-                    />
-                    <h3 class="font-semibold text-gray-900 dark:text-white">
-                      Predicted Price
-                    </h3>
+                    <UIcon name="i-heroicons-currency-dollar" class="h-5 w-5 text-green-600" />
+                    <h3 class="font-semibold text-gray-900 dark:text-white">Predicted Price</h3>
                   </div>
                   <div class="mb-1 text-3xl font-bold text-green-600 dark:text-green-400">
                     ${{ predictionResults.price }}
@@ -234,13 +160,8 @@
                   class="rounded-lg bg-gradient-to-r from-blue-50 to-indigo-50 p-4 dark:from-blue-900/20 dark:to-indigo-900/20"
                 >
                   <div class="mb-2 flex items-center gap-3">
-                    <UIcon
-                      name="i-heroicons-chart-bar"
-                      class="h-5 w-5 text-blue-600"
-                    />
-                    <h3 class="font-semibold text-gray-900 dark:text-white">
-                      Performance Score
-                    </h3>
+                    <UIcon name="i-heroicons-chart-bar" class="h-5 w-5 text-blue-600" />
+                    <h3 class="font-semibold text-gray-900 dark:text-white">Performance Score</h3>
                   </div>
                   <div class="flex items-center gap-4">
                     <div class="h-3 flex-1 rounded-full bg-gray-200 dark:bg-gray-700">
@@ -249,7 +170,9 @@
                         :style="{ width: predictionResults.performanceScore + '%' }"
                       />
                     </div>
-                    <span class="font-bold text-blue-600 dark:text-blue-400">{{ predictionResults.performanceScore }}/100</span>
+                    <span class="font-bold text-blue-600 dark:text-blue-400"
+                      >{{ predictionResults.performanceScore }}/100</span
+                    >
                   </div>
                 </div>
 
@@ -258,13 +181,8 @@
                   class="rounded-lg bg-gradient-to-r from-purple-50 to-pink-50 p-4 dark:from-purple-900/20 dark:to-pink-900/20"
                 >
                   <div class="mb-2 flex items-center gap-3">
-                    <UIcon
-                      name="i-heroicons-trophy"
-                      class="h-5 w-5 text-purple-600"
-                    />
-                    <h3 class="font-semibold text-gray-900 dark:text-white">
-                      Market Position
-                    </h3>
+                    <UIcon name="i-heroicons-trophy" class="h-5 w-5 text-purple-600" />
+                    <h3 class="font-semibold text-gray-900 dark:text-white">Market Position</h3>
                   </div>
                   <div class="mb-1 text-xl font-bold text-purple-600 dark:text-purple-400">
                     {{ predictionResults.marketPosition }}
@@ -279,13 +197,8 @@
                   class="rounded-lg bg-gradient-to-r from-orange-50 to-yellow-50 p-4 dark:from-orange-900/20 dark:to-yellow-900/20"
                 >
                   <div class="mb-3 flex items-center gap-3">
-                    <UIcon
-                      name="i-heroicons-light-bulb"
-                      class="h-5 w-5 text-orange-600"
-                    />
-                    <h3 class="font-semibold text-gray-900 dark:text-white">
-                      AI Insights
-                    </h3>
+                    <UIcon name="i-heroicons-light-bulb" class="h-5 w-5 text-orange-600" />
+                    <h3 class="font-semibold text-gray-900 dark:text-white">AI Insights</h3>
                   </div>
                   <ul class="space-y-2 text-sm text-gray-700 dark:text-gray-300">
                     <li
@@ -304,9 +217,7 @@
 
                 <!-- Model Confidence -->
                 <div class="rounded-lg bg-gray-50 p-4 text-center dark:bg-gray-800">
-                  <div class="mb-2 text-sm text-gray-600 dark:text-gray-400">
-                    Model Confidence
-                  </div>
+                  <div class="mb-2 text-sm text-gray-600 dark:text-gray-400">Model Confidence</div>
                   <div class="text-2xl font-bold text-gray-900 dark:text-white">
                     {{ predictionResults.overallConfidence }}%
                   </div>
@@ -344,10 +255,7 @@
             <div
               class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 p-4 dark:bg-blue-900/30"
             >
-              <Icon
-                name="i-heroicons-server-stack"
-                class="h-8 w-8 text-blue-600"
-              />
+              <Icon name="i-heroicons-server-stack" class="h-8 w-8 text-blue-600" />
             </div>
             <h3 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
               Data Processing
@@ -364,14 +272,9 @@
             <div
               class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-purple-100 p-4 dark:bg-purple-900/30"
             >
-              <Icon
-                name="i-heroicons-cpu-chip"
-                class="h-8 w-8 text-purple-600"
-              />
+              <Icon name="i-heroicons-cpu-chip" class="h-8 w-8 text-purple-600" />
             </div>
-            <h3 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
-              Deep Learning
-            </h3>
+            <h3 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">Deep Learning</h3>
             <p class="text-gray-600 dark:text-gray-300">
               Ensemble of neural networks trained on comprehensive mobile phone datasets for
               accurate predictions.
@@ -384,10 +287,7 @@
             <div
               class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 p-4 dark:bg-green-900/30"
             >
-              <Icon
-                name="i-heroicons-chart-bar"
-                class="h-8 w-8 text-green-600"
-              />
+              <Icon name="i-heroicons-chart-bar" class="h-8 w-8 text-green-600" />
             </div>
             <h3 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
               Market Analysis
@@ -704,6 +604,7 @@ const resetForm = () => {
 // SEO meta tags
 usePageSeo({
   title: 'AI Demo - Mobile Price Prediction',
-  description: 'Interactive AI demo: predict mobile phone prices and explore machine learning models trained on real device data.',
+  description:
+    'Interactive AI demo: predict mobile phone prices and explore machine learning models trained on real device data.',
 });
 </script>

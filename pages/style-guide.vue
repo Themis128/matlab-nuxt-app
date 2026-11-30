@@ -191,7 +191,7 @@
                   <div>
                     <label class="mb-2 block text-sm font-medium">Textarea</label>
                     <textarea
-                      class="textarea textarea-bordered w-full"
+                      class="textarea w-full"
                       placeholder="Enter your message..."
                       rows="3"
                     />
@@ -263,7 +263,7 @@
                 <p class="text-gray-600 dark:text-gray-400">
                   This card demonstrates the loading state overlay effect.
                 </p>
-                <DButton :disabled="loadingDemo" @click="toggleLoading" :loading="loadingDemo">
+                <DButton :disabled="loadingDemo" :loading="loadingDemo" @click="toggleLoading">
                   Simulate Loading
                 </DButton>
               </div>

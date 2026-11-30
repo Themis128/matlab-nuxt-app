@@ -11,16 +11,16 @@
           </p>
         </div>
         <div class="flex items-center gap-2">
-          <div v-if="searchable" class="form-control">
-            <div class="input-group">
+          <div v-if="searchable">
+            <div class="join">
               <input
                 v-model="searchQuery"
                 type="text"
                 placeholder="Search..."
-                class="input input-bordered input-sm w-64"
+                class="input input-sm join-item w-64"
                 @input="handleSearch"
               />
-              <button class="btn btn-square btn-sm">
+              <button class="btn btn-square btn-sm join-item">
                 <Icon name="heroicons:magnifying-glass" class="h-4 w-4" />
               </button>
             </div>

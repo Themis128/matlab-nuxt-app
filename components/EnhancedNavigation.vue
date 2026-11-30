@@ -20,12 +20,11 @@
           "
         >
           <div class="relative">
-            <Icon
-              name="heroicons:cpu-chip"
-              class="h-8 w-8 text-primary transition-transform duration-200 group-hover:scale-110"
-              aria-hidden="true"
+            <img
+              src="/brand/profile-logo.jpg"
+              alt=""
+              class="h-9 w-9 rounded-full object-cover ring-2 ring-primary/30 transition-transform duration-200 group-hover:scale-110"
             />
-            <div class="absolute -right-1 -top-1 h-3 w-3 animate-pulse rounded-full bg-green-400" />
           </div>
           <div class="flex flex-col">
             <span
@@ -51,7 +50,7 @@
               v-model="searchQuery"
               type="search"
               :placeholder="t('common.labels.searchPlaceholder')"
-              class="input input-bordered w-full rounded-xl bg-base-200/50 py-2.5 pl-10 pr-16 text-sm transition-all duration-200 focus:border-primary focus:bg-base-100 focus:ring-2 focus:ring-primary/20"
+              class="input w-full rounded-xl bg-base-200/50 py-2.5 pl-10 pr-16 text-sm transition-all duration-200 focus:border-primary focus:bg-base-100 focus:ring-2 focus:ring-primary/20"
               :aria-label="t('common.actions.search')"
               @keyup.enter="performSearch"
             />
@@ -197,7 +196,7 @@
               v-model="searchQuery"
               type="search"
               :placeholder="t('common.labels.searchPlaceholder')"
-              class="input input-bordered w-full rounded-lg bg-base-200 py-3 pl-10 pr-4 text-base focus:border-primary focus:ring-2 focus:ring-primary/20"
+              class="input w-full rounded-lg bg-base-200 py-3 pl-10 pr-4 text-base focus:border-primary focus:ring-2 focus:ring-primary/20"
               :aria-label="t('common.actions.search')"
               @keyup.enter="performSearch"
             />
