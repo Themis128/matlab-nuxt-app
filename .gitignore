@@ -101,3 +101,10 @@ tsconf-out.json
 
 # Vercel build output
 .vercel/
+
+# Agent/tooling local state
+.serena/
+
+# SQLite sidecars (price_database.db is committed; WAL/SHM are runtime)
+*.db-shm
+*.db-wal

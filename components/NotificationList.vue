@@ -72,8 +72,7 @@ interface Props {
 
 const _props = defineProps<Props>();
 
-const { markAsRead, formatTimestamp, getNotificationIcon, getNotificationColor } =
-  useNotifications();
+const { markAsRead, formatTimestamp, getNotificationIcon } = useNotifications();
 
 // Handle notification click
 const handleNotificationClick = async (notification: any) => {

@@ -146,7 +146,6 @@ const {
   markAllAsRead,
   formatTimestamp,
   getNotificationIcon,
-  getNotificationColor,
 } = useNotifications();
 
 // Fetch notifications on mount

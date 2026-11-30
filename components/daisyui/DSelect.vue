@@ -1,10 +1,9 @@
 <!-- components/daisyui/DSelect.vue -->
 <template>
-  <div class="form-control w-full">
-    <label v-if="label" class="label">
-      <span class="label-text">{{ label }}</span>
-      <span v-if="required" class="label-text-alt text-error">*</span>
-    </label>
+  <div class="fieldset w-full">
+    <legend v-if="label" class="fieldset-legend">
+      {{ label }}<span v-if="required" class="text-error"> *</span>
+    </legend>
     <select
       :value="modelValue"
       :disabled="disabled"
@@ -22,9 +21,9 @@
         {{ getOptionLabel(option) }}
       </option>
     </select>
-    <label v-if="hint || error" class="label">
-      <span :class="['label-text-alt', { 'text-error': error }]">{{ error || hint }}</span>
-    </label>
+    <p v-if="hint || error" :class="['label', { 'text-error': error }]">
+      {{ error || hint }}
+    </p>
   </div>
 </template>
 
@@ -57,12 +56,10 @@ defineEmits<{
 
 const selectClasses = computed(() => [
   'select',
-  'select-bordered',
   `select-${props.size}`,
   'w-full',
   {
     'select-error': props.error,
-    'select-disabled': props.disabled,
   },
 ]);
 

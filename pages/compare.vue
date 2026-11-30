@@ -36,16 +36,16 @@
 
             <div class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               <div v-for="(model, index) in models" :key="index" class="space-y-3">
-                <label class="label">
-                  <span class="label-text">Phone {{ index + 1 }}</span>
-                </label>
+                <label class="fieldset-label">Phone {{ index + 1 }}</label>
                 <DSelect
                   :model-value="model?.name || ''"
                   placeholder="Select phone"
                   :options="
                     availablePhones.map((p: any) => ({ label: p.name || p, value: p.name || p }))
                   "
-                  @update:model-value="(value: any) => handlePhoneSelect(String(value || ''), index)"
+                  @update:model-value="
+                    (value: any) => handlePhoneSelect(String(value || ''), index)
+                  "
                 />
                 <DButton v-if="model" size="xs" variant="error" @click="removeModel(index)">
                   <Icon name="heroicons:x-mark" class="h-4 w-4" />
@@ -53,9 +53,7 @@
                 </DButton>
               </div>
               <div v-if="canAddMore" class="space-y-3">
-                <label class="label">
-                  <span class="label-text">Add Phone</span>
-                </label>
+                <label class="fieldset-label">Add Phone</label>
                 <DButton size="lg" variant="outline" class="w-full" @click="addEmptySlot">
                   <Icon name="heroicons:plus" class="h-5 w-5" />
                   Add Another

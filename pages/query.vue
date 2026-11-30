@@ -36,7 +36,7 @@
                   placeholder="Ask me anything about mobile devices... e.g., 'What are the best phones under $500 with good cameras?'"
                   rows="4"
                   :disabled="loading"
-                  class="textarea textarea-bordered textarea-lg w-full resize-none"
+                  class="textarea textarea-lg w-full resize-none"
                   maxlength="500"
                 />
                 <div class="absolute bottom-3 right-3 text-xs text-base-content/60">
@@ -423,6 +423,7 @@ onUnmounted(() => {
 // SEO meta tags
 usePageSeo({
   title: 'Query Assistant - AI Mobile Device Q&A',
-  description: 'Ask natural language questions about mobile devices and get intelligent AI-powered answers on specs, prices, and comparisons.',
+  description:
+    'Ask natural language questions about mobile devices and get intelligent AI-powered answers on specs, prices, and comparisons.',
 });
 </script>

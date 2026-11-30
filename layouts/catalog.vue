@@ -26,8 +26,7 @@
 
           <!-- Actions -->
           <div class="flex items-center gap-2">
-            <DButton variant="ghost"
-icon="heroicons:scale" @click="navigateTo('/compare')">
+            <DButton variant="ghost" icon="heroicons:scale" @click="navigateTo('/compare')">
               Compare
             </DButton>
             <ThemeToggle />
@@ -75,10 +74,8 @@ icon="heroicons:scale" @click="navigateTo('/compare')">
                     Price Range
                   </label>
                   <div class="grid grid-cols-2 gap-2">
-                    <DInput v-model="filters.minPrice"
-placeholder="Min" type="number" size="sm" />
-                    <DInput v-model="filters.maxPrice"
-placeholder="Max" type="number" size="sm" />
+                    <DInput v-model="filters.minPrice" placeholder="Min" type="number" size="sm" />
+                    <DInput v-model="filters.maxPrice" placeholder="Max" type="number" size="sm" />
                   </div>
                 </div>
               </div>
@@ -111,8 +108,7 @@ placeholder="Max" type="number" size="sm" />
                 />
               </div>
               <!-- Sort -->
-              <DSelect v-model="sortBy"
-:options="sortOptions" size="sm" class="w-40" />
+              <DSelect v-model="sortBy" :options="sortOptions" size="sm" class="w-40" />
             </div>
           </div>
 
@@ -156,12 +152,9 @@ placeholder="Max" type="number" size="sm" />
       :class="['drawer drawer-end lg:hidden', { 'drawer-open': mobileFiltersOpen }]"
       @click.self="mobileFiltersOpen = false"
     >
-      <input id="drawer-toggle"
-v-model="mobileFiltersOpen" type="checkbox" class="drawer-toggle"
-/>
+      <input id="drawer-toggle" v-model="mobileFiltersOpen" type="checkbox" class="drawer-toggle" />
       <div class="drawer-side">
-        <label
-for="drawer-toggle" class="drawer-overlay" />
+        <label for="drawer-toggle" class="drawer-overlay" />
         <div class="drawer-content flex flex-col bg-base-100 p-4">
           <div class="mb-4 flex items-center justify-between">
             <h2 class="text-lg font-semibold">Filters</h2>

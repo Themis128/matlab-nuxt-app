@@ -53,7 +53,7 @@
               <div class="relative">
                 <select
                   v-model="localPreferences.theme"
-                  class="select-bordered select w-full"
+                  class="select w-full"
                   @change="
                     handlePreferenceChange('theme', ($event.target as HTMLSelectElement).value)
                   "
@@ -225,7 +225,6 @@ import {
   PlayPauseIcon,
   Squares2X2Icon,
   SwatchIcon,
-  XMarkIcon,
 } from '@heroicons/vue/24/outline';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 
@@ -302,17 +301,6 @@ const themeOptions = [
   { label: 'Dark', value: 'dark', icon: 'i-heroicons-moon' },
   { label: 'System', value: 'system', icon: 'i-heroicons-computer-desktop' },
 ];
-
-const getThemeIcon = (theme: string) => {
-  switch (theme) {
-    case 'light':
-      return 'i-heroicons-sun';
-    case 'dark':
-      return 'i-heroicons-moon';
-    default:
-      return 'i-heroicons-computer-desktop';
-  }
-};
 
 // Methods
 const handlePreferenceChange = (key: string, value: unknown) => {

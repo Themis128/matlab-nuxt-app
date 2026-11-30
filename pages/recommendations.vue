@@ -22,9 +22,7 @@
               </label>
               <div class="px-4 space-y-4">
                 <div>
-                  <label class="label">
-                    <span class="label-text">Min Budget: ${{ budgetRange[0] }}</span>
-                  </label>
+                  <label class="fieldset-label">Min Budget: ${{ budgetRange[0] }}</label>
                   <input
                     v-model="budgetRange[0]"
                     type="range"
@@ -35,9 +33,7 @@
                   />
                 </div>
                 <div>
-                  <label class="label">
-                    <span class="label-text">Max Budget: ${{ budgetRange[1] }}</span>
-                  </label>
+                  <label class="fieldset-label">Max Budget: ${{ budgetRange[1] }}</label>
                   <input
                     v-model="budgetRange[1]"
                     type="range"

@@ -104,7 +104,7 @@
                 <textarea
                   v-model="profile.bio"
                   :disabled="!editingProfile"
-                  class="textarea textarea-bordered w-full"
+                  class="textarea w-full"
                   placeholder="Tell us about yourself"
                   rows="3"
                 />
@@ -112,7 +112,7 @@
 
               <!-- Action Buttons -->
               <div v-if="editingProfile" class="flex gap-3">
-                <DButton :loading="saving" @click="saveProfile" variant="info">
+                <DButton :loading="saving" variant="info" @click="saveProfile">
                   Save Changes
                 </DButton>
                 <DButton variant="ghost" @click="cancelEdit"> Cancel </DButton>

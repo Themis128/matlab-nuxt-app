@@ -185,8 +185,8 @@ export default defineNuxtConfig({
           content:
             'Explore deep learning models, analyze mobile phone datasets, and discover insights with MATLAB and modern web technologies',
         },
-        // Theme color
-        { name: 'theme-color', content: '#00DC82' },
+        // Theme color (Cloudless brand teal)
+        { name: 'theme-color', content: '#0a7785' },
         // Declares light/dark support so native UI adapts; kept in sync with
         // the stored 'ui-theme' override by the inline script below
         { name: 'color-scheme', content: 'light dark' },
@@ -204,6 +204,13 @@ export default defineNuxtConfig({
         // Favicon - using data URI to avoid 404 error
         // Favicon temporarily removed to debug HTML parsing issue
         // { rel: 'icon', type: 'image/svg+xml', href: 'data:image/svg+xml,...' },
+        // Cloudless brand fonts: Instrument Sans (headings), Work Sans (body), Geist Mono (code)
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Work+Sans:ital,wght@0,300..700;1,300..700&family=Geist+Mono:wght@400..700&display=swap',
+        },
       ],
     },
   },
