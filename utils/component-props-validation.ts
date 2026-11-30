@@ -67,7 +67,7 @@ export function validateProps(
       schema.parse(value);
     } catch (error) {
       if (error instanceof z.ZodError) {
-        error.errors.forEach((err) => {
+        error.issues.forEach((err) => {
           errors.push({
             path: `${propName}.${err.path.join('.')}`,
             message: err.message,

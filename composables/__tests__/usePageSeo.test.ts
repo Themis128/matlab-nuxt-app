@@ -122,8 +122,8 @@ describe('usePageSeo', () => {
       keywords: ['keyword1', 'keyword2'],
     });
 
-    const call = mockUseSeoMeta.mock.calls[0]![0];
-    expect(call.keywords).toBe('keyword1, keyword2');
+    const call = mockUseHead.mock.calls[0]![0];
+    expect(call.meta).toContainEqual({ name: 'keywords', content: 'keyword1, keyword2' });
   });
 
   it('should set article-specific tags for article type', () => {
@@ -137,7 +137,7 @@ describe('usePageSeo', () => {
     });
 
     const call = mockUseSeoMeta.mock.calls[0]![0];
-    expect(call.articleAuthor).toBe('John Doe');
+    expect(call.articleAuthor).toEqual(['John Doe']);
     expect(call.articlePublishedTime).toBe('2024-01-01');
     expect(call.articleModifiedTime).toBe('2024-01-02');
   });

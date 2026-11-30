@@ -147,7 +147,7 @@ describe('localeStore', () => {
       await store.setLocale('xx');
 
       expect(store.currentLocale).toBe(originalLocale);
-      expect(consoleSpy).toHaveBeenCalledWith('Locale xx is not supported');
+      expect(consoleSpy).toHaveBeenCalledWith('[Locale Store] Locale xx is not supported');
 
       consoleSpy.mockRestore();
     });

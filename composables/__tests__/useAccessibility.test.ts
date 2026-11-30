@@ -128,7 +128,10 @@ describe('useAccessibility', () => {
 
   it('should check if touch device', () => {
     const a11y = useAccessibility();
-    (navigator as any).maxTouchPoints = 1;
+    Object.defineProperty(navigator, 'maxTouchPoints', {
+      value: 1,
+      configurable: true,
+    });
 
     const isTouch = a11y.isTouchDevice();
 

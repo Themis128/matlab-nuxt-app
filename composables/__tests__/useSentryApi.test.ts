@@ -7,12 +7,10 @@ vi.stubGlobal('$fetch', mockFetch);
 
 // Mock useSentryLogger
 const mockSentryLogger = {
-  error: vi.fn(),
+  logError: vi.fn(),
 };
 
-vi.mock('~/composables/useSentryLogger', () => ({
-  useSentryLogger: () => mockSentryLogger,
-}));
+vi.stubGlobal('useSentryLogger', () => mockSentryLogger);
 
 describe('useSentryApi', () => {
   beforeEach(() => {
@@ -48,7 +46,7 @@ describe('useSentryApi', () => {
     const issues = await api.getIssues();
 
     expect(issues).toEqual([]);
-    expect(mockSentryLogger.error).toHaveBeenCalled();
+    expect(mockSentryLogger.logError).toHaveBeenCalled();
   });
 
   it('should get stats', async () => {

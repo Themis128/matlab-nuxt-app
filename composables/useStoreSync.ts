@@ -1,5 +1,6 @@
 import { usePerformanceStore } from '~/stores/performanceStore';
 import { useSentryStore } from '~/stores/sentryStore';
+import { usePerformance } from '~/composables/usePerformance';
 
 /**
  * Composable to sync composables with Pinia stores

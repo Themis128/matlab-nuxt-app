@@ -6,12 +6,11 @@
 import { nextTick } from 'vue';
 
 // Lazy import function for performance store (handles cases where store might not be available)
-// Using variable to prevent Vite from statically analyzing the import path
-const performanceStorePath = '~/stores/performanceStore';
 const getPerformanceStore = async () => {
   try {
-    // Use dynamic import with variable to avoid build-time errors
-    const storeModule = await import(/* @vite-ignore */ performanceStorePath);
+    // Literal specifier: stays a lazy dynamic import but is resolvable by
+    // Vite/vitest, so vi.mock('~/stores/performanceStore') intercepts it.
+    const storeModule = await import('~/stores/performanceStore');
     return storeModule.usePerformanceStore;
   } catch {
     return null;

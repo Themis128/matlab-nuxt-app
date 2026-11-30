@@ -36,7 +36,7 @@ export default defineEventHandler(async (event: any) => {
         statusCode: 400,
         statusMessage: 'Invalid input data',
         data: {
-          errors: validationResult.error.errors,
+          errors: validationResult.error.issues,
         },
       });
     }

@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { useRealTimeUpdates } from '../useRealTimeUpdates';
 
-// Mock Vue lifecycle hooks
-const mockOnBeforeUnmount = vi.fn((fn: () => void) => fn());
+// Mock Vue lifecycle hooks — vi.hoisted so the mock factory can reference it
+// before module-body consts are initialized.
+const mockOnBeforeUnmount = vi.hoisted(() => vi.fn((fn: () => void) => fn()));
 
 vi.mock('vue', async () => {
   const actual = await vi.importActual('vue');
@@ -12,11 +13,6 @@ vi.mock('vue', async () => {
     readonly: (val: any) => val,
   };
 });
-
-// Mock process
-(global as any).process = {
-  client: true,
-};
 
 // Mock WebSocket
 class MockWebSocket {
@@ -60,6 +56,9 @@ class MockEventSource {
 describe('useRealTimeUpdates', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    // Nuxt process flag — additive only; replacing global.process breaks the
+    // vitest worker IPC and hangs the run.
+    (process as any).client = true;
     Object.defineProperty(global, 'window', {
       value: {
         dispatchEvent: vi.fn(),
@@ -71,6 +70,7 @@ describe('useRealTimeUpdates', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    delete (process as any).client;
   });
 
   it('should return real-time update methods', () => {

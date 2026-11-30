@@ -34,6 +34,7 @@ describe('usePerformance', () => {
       mark: vi.fn(),
       measure: vi.fn(),
       getEntriesByName: vi.fn(),
+      now: vi.fn(() => Date.now()),
     };
 
     // Mock PerformanceObserver with observe method
@@ -63,14 +64,13 @@ describe('usePerformance', () => {
       configurable: true,
     });
 
-    // Mock process
-    (global as any).process = {
-      client: true,
-      dev: false,
-      env: {
-        NUXT_PUBLIC_PERFORMANCE_DEBUG: undefined,
-      },
-    };
+    // Mock Nuxt process flags. Do NOT replace global.process — the vitest
+    // forks worker needs the real process object for IPC, and clobbering it
+    // hangs the whole run. Set the flags additively instead.
+    const proc = process as any;
+    proc.client = true;
+    proc.dev = false;
+    delete proc.env.NUXT_PUBLIC_PERFORMANCE_DEBUG;
 
     // Mock console
     global.console.error = vi.fn();
@@ -80,6 +80,11 @@ describe('usePerformance', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.useRealTimers();
+    const proc = process as any;
+    delete proc.client;
+    delete proc.dev;
+    delete proc.env.NUXT_PUBLIC_PERFORMANCE_DEBUG;
   });
 
   it('should return all performance methods', () => {
@@ -335,9 +340,12 @@ describe('usePerformance', () => {
     expect(result).toBeNull();
   });
 
-  it('should track performance metric', () => {
+  it('should track performance metric', async () => {
     const performance = usePerformance();
     performance.trackPerformanceMetric('custom_metric', 100, 'ms');
+
+    // Store sync is async (dynamic import) — flush microtasks/imports
+    await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(mockPerformanceStore.trackMetric).toHaveBeenCalledWith('custom_metric', 100, 'ms');
   });
@@ -371,13 +379,15 @@ describe('usePerformance', () => {
     expect(mockPerformanceStore.trackMetric).not.toHaveBeenCalled();
   });
 
-  it('should handle store errors gracefully in trackPerformanceMetric', () => {
+  it('should handle store errors gracefully in trackPerformanceMetric', async () => {
     mockPerformanceStore.trackMetric.mockImplementation(() => {
       throw new Error('Store error');
     });
 
     const performance = usePerformance();
     performance.trackPerformanceMetric('custom_metric', 100);
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(global.console.warn).toHaveBeenCalledWith(
       'Performance store not available:',
@@ -451,8 +461,8 @@ describe('usePerformance', () => {
     await new Promise((resolve) => setTimeout(resolve, 10));
 
     expect(mockPerformanceStore.updatePageLoad).toHaveBeenCalled();
-    expect(mockPerformanceStore.trackMetric).toHaveBeenCalledWith('page_load_total', 80);
-    expect(mockPerformanceStore.trackMetric).toHaveBeenCalledWith('page_load_dom', 10);
+    expect(mockPerformanceStore.trackMetric).toHaveBeenCalledWith('page_load_total', 80, 'ms');
+    expect(mockPerformanceStore.trackMetric).toHaveBeenCalledWith('page_load_dom', 10, 'ms');
   });
 
   it('should not initialize when window is undefined', async () => {
@@ -516,16 +526,13 @@ describe('usePerformance', () => {
     const performance = usePerformance();
     performance.initializePerformanceTracking();
 
-    // Wait for nextTick
-    await new Promise((resolve) => setTimeout(resolve, 10));
-
-    // Fast-forward time
-    vi.advanceTimersByTime(2000);
+    // Flush the nextTick callback, then fast-forward past the 2s delay.
+    // (awaiting a real setTimeout under fake timers would hang forever.)
+    await Promise.resolve();
+    await vi.advanceTimersByTimeAsync(2000);
 
     // Should attempt to update Web Vitals
     expect(mockPerformanceStore.updateWebVitals).toHaveBeenCalled();
-
-    vi.useRealTimers();
   });
 
   it('should handle missing window.performance gracefully', () => {
@@ -540,8 +547,12 @@ describe('usePerformance', () => {
     expect(result).toBeNull();
   });
 
-  it('should initialize Web Vitals observers on first use', () => {
-    const _performance = usePerformance();
+  it('should initialize Web Vitals observers on first use', async () => {
+    // observersInitialized is module-level state shared across tests — reset
+    // the module registry so this test gets a fresh, uninitialized instance.
+    vi.resetModules();
+    const { usePerformance: freshUsePerformance } = await import('../usePerformance');
+    freshUsePerformance();
 
     // PerformanceObserver should be called (may be called multiple times for different observers)
     // Just verify it was called at least once

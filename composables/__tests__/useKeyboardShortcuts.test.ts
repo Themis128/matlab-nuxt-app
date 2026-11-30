@@ -13,6 +13,10 @@ const mockOnUnmounted = vi.fn((fn: () => void) => {
   }
 });
 
+// Composable uses auto-imported globals, not the 'vue' module — stub globals too
+vi.stubGlobal('onMounted', mockOnMounted);
+vi.stubGlobal('onUnmounted', mockOnUnmounted);
+
 vi.mock('vue', async () => {
   const actual = await vi.importActual('vue');
   return {
@@ -106,7 +110,10 @@ describe('useKeyboardShortcuts', () => {
     shortcuts.focusSearch();
 
     // Should attempt to focus
-    expect(document.querySelector).toHaveBeenCalled();
+    const querySelectorSpy = vi.spyOn(document, 'querySelector');
+    shortcuts.focusSearch();
+    expect(querySelectorSpy).toHaveBeenCalled();
+    querySelectorSpy.mockRestore();
   });
 
   it('should open preferences', () => {

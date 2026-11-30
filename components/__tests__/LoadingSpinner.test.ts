@@ -44,7 +44,8 @@ describe('LoadingSpinner', () => {
   it('should render with label', () => {
     const wrapper = mount(LoadingSpinner, {
       props: {
-        label: 'Loading...',
+        text: 'Loading...',
+        showText: true,
       },
     });
 

@@ -43,8 +43,10 @@ describe('useStoreSync', () => {
 
     mockAddEventListener = vi.fn();
     mockRemoveEventListener = vi.fn();
-    mockSetInterval = vi.fn(() => 123);
-    mockClearInterval = vi.fn();
+    // Spy (call-through) so fake timers still schedule the interval — a full
+    // mock would swallow the callback and advanceTimersByTime would do nothing.
+    mockSetInterval = vi.spyOn(globalThis, 'setInterval');
+    mockClearInterval = vi.spyOn(globalThis, 'clearInterval');
 
     mockWindow = {
       addEventListener: mockAddEventListener,
@@ -56,9 +58,6 @@ describe('useStoreSync', () => {
       writable: true,
       configurable: true,
     });
-
-    global.setInterval = mockSetInterval;
-    global.clearInterval = mockClearInterval;
   });
 
   afterEach(() => {
@@ -80,9 +79,8 @@ describe('useStoreSync', () => {
       configurable: true,
     });
 
-    const sync = useStoreSync()!;
-    sync.initialize();
-
+    // useStoreSync returns undefined when window is unavailable
+    expect(useStoreSync()).toBeUndefined();
     expect(mockAddEventListener).not.toHaveBeenCalled();
   });
 
@@ -91,8 +89,8 @@ describe('useStoreSync', () => {
     const interval = sync.syncPerformanceMetrics();
 
     expect(mockAddEventListener).toHaveBeenCalledWith('performance-metric', expect.any(Function));
-    expect(mockSetInterval).toHaveBeenCalled();
-    expect(interval).toBe(123);
+    expect(mockSetInterval).toHaveBeenCalledWith(expect.any(Function), 5000);
+    expect(interval).toBeDefined();
   });
 
   it('should handle performance metric events', () => {
@@ -149,7 +147,7 @@ describe('useStoreSync', () => {
 
   it('should clean up interval on beforeunload', () => {
     const sync = useStoreSync()!;
-    sync.syncPerformanceMetrics();
+    const interval = sync.syncPerformanceMetrics();
 
     // Get beforeunload listener
     const beforeunloadListener = mockAddEventListener.mock.calls.find(
@@ -161,7 +159,7 @@ describe('useStoreSync', () => {
     // Simulate beforeunload
     beforeunloadListener();
 
-    expect(mockClearInterval).toHaveBeenCalledWith(123);
+    expect(mockClearInterval).toHaveBeenCalledWith(interval);
   });
 
   it('should sync Sentry errors', () => {

@@ -12,8 +12,20 @@ describe('useDataExport', () => {
   beforeEach(() => {
     // Mock DOM methods
     createElementSpy = vi.spyOn(document, 'createElement');
-    appendChildSpy = vi.spyOn(document.body, 'appendChild');
-    removeChildSpy = vi.spyOn(document.body, 'removeChild');
+    // Stub DOM insertion — the mock link is a plain object, not a real Node,
+    // so happy-dom's appendChild would crash walking its ancestor chain.
+    appendChildSpy = vi.spyOn(document.body, 'appendChild').mockImplementation(function (
+      this: any,
+      child: any
+    ) {
+      return child;
+    });
+    removeChildSpy = vi.spyOn(document.body, 'removeChild').mockImplementation(function (
+      this: any,
+      child: any
+    ) {
+      return child;
+    });
     clickSpy = vi.fn();
     createObjectURLSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-url');
     revokeObjectURLSpy = vi.spyOn(URL, 'revokeObjectURL');

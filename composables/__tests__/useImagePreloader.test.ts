@@ -130,11 +130,17 @@ describe('useImagePreloader', () => {
 
   it('should handle preload errors gracefully', async () => {
     const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    // Earlier tests leave mockReturnValue(true) on the cache checks —
+    // clearAllMocks doesn't reset implementations, so pin them here.
+    mockImageCacheStore.isPreloaded.mockReturnValue(false);
+    mockImageCacheStore.isCached.mockReturnValue(false);
     mockImageCacheStore.preloadImages.mockRejectedValue(new Error('Preload error'));
     const preloader = useImagePreloader();
     const records = [{ image_url: '/image1.jpg' }];
 
     await preloader.preloadSearchResults(records);
+    // preloadImages is fire-and-forget — flush the rejection handler
+    await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(consoleSpy).toHaveBeenCalledWith('Image preloading error:', expect.any(Error));
 

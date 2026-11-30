@@ -1,3 +1,5 @@
+import { ref, readonly, onBeforeUnmount } from 'vue';
+
 /**
  * Nuxt 4 composable for real-time data updates
  * Uses WebSocket or Server-Sent Events for live updates
@@ -134,5 +136,12 @@ export const useRealTimeUpdates = () => {
     connectSSE,
     disconnect,
     sendMessage,
+    // Live accessors so callers/tests can inspect the active connection
+    get ws() {
+      return ws;
+    },
+    get eventSource() {
+      return eventSource;
+    },
   };
 };

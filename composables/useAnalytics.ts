@@ -3,12 +3,12 @@
 // Migration: Use `useAnalytics()` from `~/app/application/features/analytics/composables/useAnalytics`
 
 // Lazy import function for analytics store (handles cases where store might not be available)
-// Using variable to prevent Vite from statically analyzing the import path
-const analyticsStorePath = '~/app/application/features/analytics/store/analytics.store';
 const getAnalyticsStore = async () => {
   try {
-    // Use dynamic import with variable to avoid build-time errors
-    const storeModule = await import(/* @vite-ignore */ analyticsStorePath);
+    // Literal specifier: stays a lazy dynamic import but is resolvable by
+    // Vite/vitest, so vi.mock('~/application/features/analytics/store/analytics.store')
+    // intercepts it.
+    const storeModule = await import('~/application/features/analytics/store/analytics.store');
     return storeModule.useAnalyticsStore;
   } catch {
     return null;

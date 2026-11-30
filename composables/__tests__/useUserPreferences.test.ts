@@ -33,9 +33,7 @@ const mockSentryLogger = {
   warn: vi.fn(),
 };
 
-vi.mock('~/composables/useSentryLogger', () => ({
-  useSentryLogger: () => mockSentryLogger,
-}));
+vi.stubGlobal('useSentryLogger', () => mockSentryLogger);
 
 // Mock import.meta
 Object.defineProperty(global, 'import', {
