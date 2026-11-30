@@ -16,7 +16,7 @@
         :value="modelValue"
         :disabled="disabled"
         :class="[inputClasses, 'pl-10']"
-        @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
+        @input="handleInput"
       />
     </div>
     <input
@@ -26,7 +26,7 @@
       :value="modelValue"
       :disabled="disabled"
       :class="inputClasses"
-      @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
+      @input="handleInput"
     />
     <label v-if="hint || error" class="label">
       <span :class="['label-text-alt', { 'text-error': error }]">{{ error || hint }}</span>
@@ -36,7 +36,7 @@
 
 <script setup lang="ts">
 interface Props {
-  modelValue: string | number;
+  modelValue: string | number | null | undefined;
   label?: string;
   placeholder?: string;
   type?: string;
@@ -55,9 +55,23 @@ const props = withDefaults(defineProps<Props>(), {
   size: 'md',
 });
 
-defineEmits<{
-  'update:modelValue': [value: string | number];
+const emit = defineEmits<{
+  'update:modelValue': [value: string | number | undefined];
 }>();
+
+const handleInput = (event: Event) => {
+  const raw = (event.target as HTMLInputElement).value;
+  if (props.type === 'number') {
+    if (raw === '') {
+      emit('update:modelValue', undefined);
+      return;
+    }
+    const n = Number(raw);
+    emit('update:modelValue', Number.isNaN(n) ? undefined : n);
+    return;
+  }
+  emit('update:modelValue', raw);
+};
 
 const inputClasses = computed(() => [
   'input',

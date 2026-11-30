@@ -23,7 +23,8 @@ interface Props {
     | 'info'
     | 'success'
     | 'warning'
-    | 'error';
+    | 'error'
+    | 'neutral';
   size?: 'xs' | 'sm' | 'md' | 'lg';
   disabled?: boolean;
   type?: 'button' | 'submit' | 'reset';

@@ -2,6 +2,7 @@
  * Robust composable for handling Algolia search result images
  * Ensures correct image paths, dimensions, and fallbacks
  */
+import { useImageCacheStore } from '~/stores/imageCacheStore';
 
 export interface ImageDimensions {
   width: number;
@@ -32,6 +33,25 @@ const IMAGE_PRESETS: Record<ImageSizePreset, { width: number; height: number; qu
 const DEFAULT_IMAGE = '/mobile_images/default-phone.svg';
 const DEFAULT_ALT = 'Phone image not available';
 
+// Stock placeholder-image services — these render generic grey boxes and are
+// never real product photos, so treat them as "no image" and use the branded
+// fallback instead.
+const PLACEHOLDER_HOSTS = new Set([
+  'via.placeholder.com',
+  'placehold.co',
+  'placehold.jp',
+  'dummyimage.com',
+  'placekitten.com',
+]);
+
+function isPlaceholderImageUrl(url: string): boolean {
+  try {
+    return PLACEHOLDER_HOSTS.has(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Normalize image URL from Algolia record
  * Handles multiple possible field names and path formats
@@ -54,6 +74,11 @@ export function normalizeImageUrl(
 
   // Normalize path - ensure it starts with / if it's a relative path
   let normalized = imageUrl.trim();
+
+  // Placeholder services are not real product images — use the fallback
+  if (isPlaceholderImageUrl(normalized)) {
+    return fallback;
+  }
 
   // If it's already a full URL, return as-is
   if (normalized.startsWith('http://') || normalized.startsWith('https://')) {

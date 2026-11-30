@@ -5,13 +5,16 @@
 
 interface DatasetStatistics {
   totalPhones: number;
+  totalRecords: number;
   companies: string[];
+  brands: string[];
   priceRange: {
     min: number;
     max: number;
     avg: number;
   };
   ramOptions: number[];
+  ramDistribution: Record<string, number>;
   batteryRange: {
     min: number;
     max: number;
@@ -21,6 +24,7 @@ interface DatasetStatistics {
     min: number;
     max: number;
   };
+  yearDistribution: Record<string, number>;
   topBrands: Array<{
     name: string;
     count: number;
@@ -101,10 +105,9 @@ export function useDatasetStatistics() {
    */
   const getRamDistribution = () => {
     if (!statistics.value) return [];
-    return statistics.value.ramOptions.map((ram: number) => ({
-      ram,
-      count: Math.floor(Math.random() * 100) + 10, // Mock data
-    }));
+    return Object.entries(statistics.value.ramDistribution ?? {})
+      .map(([ram, count]) => ({ ram: parseFloat(ram), count }))
+      .sort((a, b) => a.ram - b.ram);
   };
 
   /**
@@ -120,15 +123,9 @@ export function useDatasetStatistics() {
    */
   const getYearDistribution = () => {
     if (!statistics.value) return [];
-    const { min, max } = statistics.value.yearRange;
-    const years = [];
-    for (let year = min; year <= max; year++) {
-      years.push({
-        year,
-        count: Math.floor(Math.random() * 50) + 5, // Mock data
-      });
-    }
-    return years;
+    return Object.entries(statistics.value.yearDistribution ?? {})
+      .map(([year, count]) => ({ year: parseInt(year, 10), count }))
+      .sort((a, b) => a.year - b.year);
   };
 
   /**

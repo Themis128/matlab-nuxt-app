@@ -49,7 +49,7 @@ describe('useAlgoliaImage', () => {
       const record = {};
       const result = normalizeImageUrl(record);
 
-      expect(result).toBe('/mobile_images/default-phone.png');
+      expect(result).toBe('/mobile_images/default-phone.svg');
     });
 
     it('should normalize relative paths to start with /', () => {
@@ -71,7 +71,7 @@ describe('useAlgoliaImage', () => {
       const record = { image_url: '../../../etc/passwd' };
       const result = normalizeImageUrl(record);
 
-      expect(result).toBe('/mobile_images/default-phone.png');
+      expect(result).toBe('/mobile_images/default-phone.svg');
       expect(consoleSpy).toHaveBeenCalled();
 
       consoleSpy.mockRestore();
@@ -170,7 +170,7 @@ describe('useAlgoliaImage', () => {
       const record = {};
       const urls = getImageUrls(record);
 
-      expect(urls).toEqual(['/mobile_images/default-phone.png']);
+      expect(urls).toEqual(['/mobile_images/default-phone.svg']);
     });
 
     it('should filter out invalid image URLs', () => {
@@ -229,7 +229,9 @@ describe('useAlgoliaImage', () => {
         src: '',
       };
 
-      global.Image = vi.fn(() => mockImage) as any;
+      global.Image = vi.fn(function () {
+        return mockImage;
+      }) as any;
 
       const validatePromise = image.validateImage('/images/phone.jpg');
 

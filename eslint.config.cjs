@@ -62,4 +62,13 @@ const baseConfig = {
   },
 };
 
-module.exports = [...vueRecommended, baseConfig];
+// eslint-plugin-prettier's --fix is non-convergent inside .vue SFC templates
+// (blocks lint-staged on any .vue commit); prettier --check still covers them.
+const vuePrettierOff = {
+  files: ['**/*.vue'],
+  rules: {
+    'prettier/prettier': 'off',
+  },
+};
+
+module.exports = [...vueRecommended, baseConfig, vuePrettierOff];
