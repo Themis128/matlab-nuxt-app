@@ -142,14 +142,23 @@ const currentTheme = ref('system');
 const isDarkMode = ref(false);
 
 // Helper functions - following DaisyUI migration guide
+// 'system' is a preference, not a theme — [data-theme='light'|'dark'] selectors
+// match only resolved values, so resolve before writing.
 const applyThemeToDocument = (theme: string) => {
   if (typeof window === 'undefined') return; // Skip on server
 
+  const resolved =
+    theme === 'system'
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light'
+      : theme;
+
   // Set data-theme attribute (DaisyUI way per migration guide)
-  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.setAttribute('data-theme', resolved);
 
   // Also maintain dark class for compatibility
-  if (theme === 'dark') {
+  if (resolved === 'dark') {
     document.documentElement.classList.add('dark');
   } else {
     document.documentElement.classList.remove('dark');
@@ -158,7 +167,7 @@ const applyThemeToDocument = (theme: string) => {
   // Update custom CSS variables
   document.documentElement.style.setProperty(
     '--theme-color',
-    theme === 'dark' ? '#8b5cf6' : '#fbbf24'
+    resolved === 'dark' ? '#8b5cf6' : '#fbbf24'
   );
 };
 

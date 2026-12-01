@@ -45,9 +45,17 @@ if (import.meta.server) {
 // Sync theme on mount (plugin handles it, but this ensures consistency)
 onMounted(() => {
   if (import.meta.client) {
-    // Plugin already handles this, but ensure sync
-    const currentTheme = colorMode.value || 'light';
-    document.documentElement.setAttribute('data-theme', currentTheme);
+    // Plugin already handles this, but ensure sync. 'system' is a preference —
+    // data-theme must hold the resolved value or no [data-theme=...] selector
+    // ever matches and DaisyUI theme vars stay unset.
+    const theme = colorMode.value || 'light';
+    const resolved =
+      theme === 'system'
+        ? window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light'
+        : theme;
+    document.documentElement.setAttribute('data-theme', resolved);
   }
 });
 </script>
