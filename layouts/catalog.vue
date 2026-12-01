@@ -87,10 +87,15 @@
         <main class="min-w-0 flex-1">
           <!-- View Controls -->
           <div class="mb-6 flex items-center justify-between">
-            <div class="text-sm opacity-70">
-              <span class="font-semibold text-base-content">{{ totalResults || 0 }}</span>
-              devices found
-            </div>
+            <ClientOnly>
+              <div class="text-sm opacity-70">
+                <span class="font-semibold text-base-content">{{ totalResults || 0 }}</span>
+                devices found
+              </div>
+              <template #fallback>
+                <div class="text-sm opacity-70">&nbsp;</div>
+              </template>
+            </ClientOnly>
             <div class="flex items-center gap-2">
               <!-- View Toggle -->
               <div class="flex rounded-lg border border-base-300 p-1">
