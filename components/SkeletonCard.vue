@@ -10,7 +10,7 @@
           v-for="i in lines"
           :key="i"
           class="h-4 animate-pulse rounded bg-base-300"
-          :class="lineWidthClass"
+          :class="lineWidth(i - 1)"
         />
       </div>
       <div
@@ -50,9 +50,8 @@ const _paddingClass = computed(() => {
   return classes[props.size];
 });
 
-const lineWidthClass = computed(() => {
-  // Vary line widths for more realistic skeleton
-  const widths = ['w-full', 'w-5/6', 'w-4/5', 'w-3/4'];
-  return widths[Math.floor(Math.random() * widths.length)];
-});
+// Deterministic per-index widths — Math.random() in render produces
+// different markup on server vs client (hydration mismatch).
+const LINE_WIDTHS = ['w-full', 'w-5/6', 'w-4/5', 'w-3/4'];
+const lineWidth = (i: number) => LINE_WIDTHS[i % LINE_WIDTHS.length];
 </script>

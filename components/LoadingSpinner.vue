@@ -35,7 +35,7 @@
         :class="[barClasses]"
         :style="{
           animationDelay: `${(i - 1) * 0.1}s`,
-          height: `${Math.random() * 20 + 10}px`,
+          height: `${[16, 26, 12, 22][(i - 1) % 4]}px`,
         }"
       />
     </div>
