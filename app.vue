@@ -17,15 +17,14 @@
  * App.vue - Root component with DaisyUI theme integration
  *
  * DaisyUI theme is applied via:
- * - daisyui.client.ts plugin (applies data-theme to <html> element)
+ * - @nuxtjs/color-mode dataValue (applies data-theme to <html> element)
  * - Theme switching is handled by @nuxtjs/color-mode module
  *
  * According to DaisyUI documentation:
- * - data-theme should be on the root HTML element (handled by plugin)
+ * - data-theme should be on the root HTML element (handled by @nuxtjs/color-mode dataValue)
  * - Use semantic color classes: bg-base-100, bg-base-200, text-base-content
  * - Components automatically adapt to the current theme
  */
-const colorMode = useColorMode();
 
 // CSP nonce bridge: server/middleware/security-headers.ts generates a
 // per-request nonce and stores it on event.context.cspNonce, but Nuxt only
@@ -42,20 +41,7 @@ if (import.meta.server) {
   }
 }
 
-// Sync theme on mount (plugin handles it, but this ensures consistency)
-onMounted(() => {
-  if (import.meta.client) {
-    // Plugin already handles this, but ensure sync. 'system' is a preference —
-    // data-theme must hold the resolved value or no [data-theme=...] selector
-    // ever matches and DaisyUI theme vars stay unset.
-    const theme = colorMode.value || 'light';
-    const resolved =
-      theme === 'system'
-        ? window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light'
-        : theme;
-    document.documentElement.setAttribute('data-theme', resolved);
-  }
-});
+// data-theme on <html> is maintained by @nuxtjs/color-mode itself via the
+// `dataValue: 'theme'` option — it binds data-theme to the resolved
+// colorMode.value (never 'system'), incl. SSR and system-change updates.
 </script>
