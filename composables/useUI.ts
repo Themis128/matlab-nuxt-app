@@ -114,6 +114,18 @@ export function useUI() {
   };
 
   /**
+   * Resolve a theme preference to the effective theme. 'system' maps to the
+   * OS preference — data-theme only understands 'light'/'dark'.
+   */
+  const resolveTheme = (t: 'light' | 'dark' | 'system'): 'light' | 'dark' => {
+    if (t !== 'system') return t;
+    if (typeof window === 'undefined') return 'light';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  };
+
+  const resolvedTheme = computed(() => resolveTheme(theme.value));
+
+  /**
    * Set theme
    */
   const setTheme = (newTheme: 'light' | 'dark' | 'system') => {
@@ -124,19 +136,11 @@ export function useUI() {
 
       // Apply theme to document
       const root = document.documentElement;
-      if (newTheme === 'dark') {
-        root.classList.add('dark');
-      } else if (newTheme === 'light') {
-        root.classList.remove('dark');
-      } else {
-        // System preference
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (prefersDark) {
-          root.classList.add('dark');
-        } else {
-          root.classList.remove('dark');
-        }
-      }
+      const resolved = resolveTheme(newTheme);
+      root.classList.toggle('dark', resolved === 'dark');
+      // DaisyUI theme vars are declared on [data-theme='light'|'dark'] — the
+      // literal 'system' matches neither and leaves every --color-* unset.
+      root.setAttribute('data-theme', resolved);
 
       // Reflect the override in <meta name="color-scheme"> so CSS color-scheme
       // (and native UI) follows it; 'light dark' means "follow the system".
@@ -188,6 +192,7 @@ export function useUI() {
 
     // Theme
     theme: readonly(theme),
+    resolvedTheme,
     setTheme,
 
     // Preferences (for backward compatibility)

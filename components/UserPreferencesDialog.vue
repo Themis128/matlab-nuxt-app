@@ -312,30 +312,16 @@ const handlePreferenceChange = (key: string, value: unknown) => {
 
   // Update composable based on key
   if (key === 'theme') {
+    // useUI.setTheme resolves 'system' and applies both the dark class and
+    // data-theme — a separate DOM write here would re-introduce the
+    // un-resolved-'system' bug.
     setTheme(value as 'light' | 'dark' | 'system');
   }
   // Note: Other setters are not implemented in useUI composable yet
 
-  // Apply theme change immediately
-  if (key === 'theme') {
-    applyTheme(value as string);
-  }
-
   // Apply animation preference
   if (key === 'animations') {
     applyAnimationPreference(value as boolean);
-  }
-};
-
-const applyTheme = (theme: string) => {
-  if (process.client) {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else if (theme === 'light') {
-      root.classList.remove('dark');
-    }
-    // For 'system', we'll handle this based on media query in a real app
   }
 };
 

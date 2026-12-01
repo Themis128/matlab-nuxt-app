@@ -97,8 +97,15 @@ export function useUserPreferences() {
       root.classList.add(theme);
     }
 
-    // Trigger theme change event for other components
-    root.setAttribute('data-theme', theme);
+    // 'system' is a preference, not a theme — [data-theme='light'|'dark']
+    // selectors match only resolved values, so resolve before writing.
+    const resolvedTheme =
+      theme === 'system'
+        ? window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light'
+        : theme;
+    root.setAttribute('data-theme', resolvedTheme);
 
     // Keep <meta name="color-scheme"> in sync so CSS color-scheme follows the
     // applied theme; 'light dark' means "follow the system".

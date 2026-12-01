@@ -12,14 +12,22 @@ const daisyuiPlugin: Plugin = defineNuxtPlugin(() => {
   const colorMode = useColorMode();
 
   // Function to apply daisyUI theme - using data-theme attribute as per guide
+  // 'system' is a preference, not a theme — data-theme must hold the resolved
+  // value ('light'|'dark') or no [data-theme=...] selector ever matches.
   const applyDaisyUITheme = (theme: string) => {
     const html = document.documentElement;
+    const resolved =
+      theme === 'system'
+        ? window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light'
+        : theme;
 
     // Set data-theme attribute (DaisyUI way)
-    html.setAttribute('data-theme', theme);
+    html.setAttribute('data-theme', resolved);
 
     // Also maintain dark class for compatibility
-    if (theme === 'dark') {
+    if (resolved === 'dark') {
       html.classList.add('dark');
     } else {
       html.classList.remove('dark');
