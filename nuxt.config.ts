@@ -365,6 +365,10 @@ export default defineNuxtConfig({
     fallback: 'light',
     classSuffix: '',
     storageKey: 'nuxt-color-mode',
+    // Module-managed DaisyUI integration: binds data-theme on <html> to the
+    // resolved colorMode.value ('light'|'dark' — never the 'system'
+    // preference), maintained reactively incl. system-change updates.
+    dataValue: 'theme',
   },
 
   // Nuxt UI Configuration
