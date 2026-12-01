@@ -26,20 +26,11 @@
  * - Components automatically adapt to the current theme
  */
 
-// CSP nonce bridge: server/middleware/security-headers.ts generates a
-// per-request nonce and stores it on event.context.cspNonce, but Nuxt only
-// applies a nonce to its bootstrap/payload scripts when it finds one in the
-// rendered <head> (extractCspNonce). Injecting an empty nonced script tag
-// server-side is the documented way to propagate it — without this every
-// inline script is CSP-blocked and hydration breaks.
-if (import.meta.server) {
-  const nonce = useRequestEvent()?.context?.cspNonce as string | undefined;
-  if (nonce) {
-    useHead({
-      script: [{ innerHTML: '', nonce, tagPosition: 'head' as const }],
-    });
-  }
-}
+// CSP nonces are applied by server/plugins/csp-nonce.ts — a Nitro
+// render:html hook that stamps the per-request nonce onto every script tag
+// in the final document. A previous server-only useHead script here caused
+// a head-teleport hydration mismatch (SSR head had a node the client's
+// first render did not), so the bridge was removed.
 
 // data-theme on <html> is maintained by @nuxtjs/color-mode itself via the
 // `dataValue: 'theme'` option — it binds data-theme to the resolved
