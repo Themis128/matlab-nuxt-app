@@ -31,7 +31,7 @@ jobs:
           elif [[ "${{ github.event_name }}" == 'workflow_dispatch' ]]; then
             # Manual trigger: use branch name or default to timestamp
             if [[ "${{ github.ref }}" == refs/heads/* ]]; then
-              BRANCH="${GITHUB_REF#refs/heads/}"
+              BRANCH="${{ github.ref#refs/heads/}}"
               # Use branch name, sanitize for filename
               VERSION="${BRANCH//\//-}-$(date +%Y%m%d-%H%M%S)"
             else
@@ -49,10 +49,16 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '22'
+          # Disable cache due to npm optional dependencies bug (#4828)
 
-      - name: Install Node dependencies & Build
+      - name: Clean up npm modules and lock file
+        run: rm -rf node_modules package-lock.json
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build
         run: |
-          npm ci
           npm run build
           # bundle static output
           VERSION="${{ steps.version.outputs.VERSION }}"
