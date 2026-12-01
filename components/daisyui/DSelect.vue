@@ -70,10 +70,16 @@ const getOptionLabel = (option: any): string => {
   return option[props.optionLabel] || String(option);
 };
 
-const getOptionValue = (option: any): string | number => {
+const getOptionValue = (option: any): string | number | null => {
   if (typeof props.optionValue === 'function') {
     return props.optionValue(option);
   }
-  return option[props.optionValue] ?? option;
+  // `option[key] ?? option` is wrong for {value: null} options — `null ??`
+  // falls through and returns the whole object, which DOM reflects as
+  // "[object Object]" (and SSR can't serialize it → hydration mismatch).
+  if (option !== null && typeof option === 'object' && props.optionValue in option) {
+    return option[props.optionValue];
+  }
+  return option;
 };
 </script>
