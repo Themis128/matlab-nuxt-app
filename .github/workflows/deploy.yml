@@ -31,7 +31,7 @@ jobs:
           elif [[ "${{ github.event_name }}" == 'workflow_dispatch' ]]; then
             # Manual trigger: use branch name or default to timestamp
             if [[ "${{ github.ref }}" == refs/heads/* ]]; then
-              BRANCH="${{ github.ref#refs/heads/}}"
+              BRANCH="${GITHUB_REF#refs/heads/}"
               # Use branch name, sanitize for filename
               VERSION="${BRANCH//\//-}-$(date +%Y%m%d-%H%M%S)"
             else
