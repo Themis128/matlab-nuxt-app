@@ -28,6 +28,12 @@ _models_cache = {}
 _scalers_cache = {}
 
 
+def _expected_features(scaler):
+    """Feature count the scaler was fitted on, or None if unknown."""
+    x_scaler = scaler.get("X_scaler") if isinstance(scaler, dict) else scaler
+    return getattr(x_scaler, "n_features_in_", None)
+
+
 def load_model(model_name: str):
     """Load a trained sklearn model and its scaler with file existence checks"""
     if model_name in _models_cache:
@@ -275,6 +281,15 @@ def predict_price(
             ram, battery, screen, weight, year, company, front_camera, back_camera, processor, storage, unique_companies
         )
 
+        expected = _expected_features(scaler)
+        if expected is not None and X.shape[-1] != expected:
+            logger.warning(
+                "Price predictor expects %d features but inference built %d - using heuristic fallback",
+                expected,
+                X.shape[-1],
+            )
+            return _fallback_price_prediction(ram, battery, screen, weight, year, company)
+
         # Scale features
         X_scaled = scaler["X_scaler"].transform(X)
 
@@ -410,6 +425,15 @@ def predict_ram(
             unique_companies, "ram",
         )])
 
+        expected = _expected_features(scaler)
+        if expected is not None and X.shape[-1] != expected:
+            logger.warning(
+                "RAM predictor expects %d features but inference built %d - using heuristic fallback",
+                expected,
+                X.shape[-1],
+            )
+            return _fallback_ram_prediction(battery, screen, weight, year, price, company)
+
         # Scale and predict
         X_scaled = scaler["X_scaler"].transform(X)
         y_pred_norm = model.predict(X_scaled)
@@ -466,6 +490,15 @@ def predict_battery(
         )])
 
         # Scale and predict
+        expected = _expected_features(scaler)
+        if expected is not None and X.shape[-1] != expected:
+            logger.warning(
+                "Battery predictor expects %d features but inference built %d - using heuristic fallback",
+                expected,
+                X.shape[-1],
+            )
+            return _fallback_battery_prediction(ram, screen, weight, year, price, company)
+
         X_scaled = scaler["X_scaler"].transform(X.reshape(1, -1))
         y_pred_norm = model.predict(X_scaled)
         battery = scaler["y_scaler"].inverse_transform(y_pred_norm.reshape(-1, 1)).flatten()[0]
@@ -522,6 +555,15 @@ def predict_brand(
         base_features.extend(processor_encoded)
 
         X = np.array(base_features)
+
+        expected = _expected_features(scaler)
+        if expected is not None and X.shape[-1] != expected:
+            logger.warning(
+                "Brand classifier expects %d features but inference built %d - using heuristic fallback",
+                expected,
+                X.shape[-1],
+            )
+            return _fallback_brand_prediction(ram, battery, screen, weight, year, price)
 
         # Scale and predict
         X_scaled = scaler["X_scaler"].transform(X.reshape(1, -1))
