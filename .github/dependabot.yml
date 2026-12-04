@@ -47,6 +47,10 @@ updates:
       day: 'monday'
       time: '09:00'
     open-pull-requests-limit: 5
+    # Pickles in python_api/trained_models are fitted with sklearn 1.7.2 —
+    # >=1.9 breaks unpickling (ModuleNotFoundError: _loss). Keep it pinned.
+    ignore:
+      - dependency-name: 'scikit-learn'
     assignees:
       - 'Themis128'
     commit-message:
