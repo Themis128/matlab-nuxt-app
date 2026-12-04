@@ -11,5 +11,4 @@ sentry-sdk[fastapi]>=2.75.0
 xgboost>=1.7.6
 joblib>=1.6.0
 lightgbm>=4.7.0
-h5py>=3.8.0
 Pillow>=13.0.0
