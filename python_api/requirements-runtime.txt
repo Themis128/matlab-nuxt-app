@@ -10,5 +10,3 @@ requests>=2.34.2
 sentry-sdk[fastapi]>=3.0.2
 xgboost>=1.7.6
 joblib>=1.6.0
-lightgbm>=4.7.0
-Pillow>=13.0.0
