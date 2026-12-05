@@ -161,7 +161,7 @@
     "vue-tsc": "^3.3.14"
   },
   "optionalDependencies": {
-    "cline": "^1.0.8"
+    "cline": "^3.0.76"
   },
   "overrides": {
     "glob": "10.1.0",
