@@ -18,6 +18,12 @@ updates:
       - 'dependencies'
       - 'automated'
     versioning-strategy: 'increase'
+    # typescript 7.x breaks npm install: @typescript-eslint 8.x peers require
+    # typescript <6.1.0 (plus vue-tsc/pinia/vite-plugin-checker). Re-enable
+    # only after the toolchain supports TS 7.
+    ignore:
+      - dependency-name: 'typescript'
+        versions: ['>=7']
     groups:
       # Group Nuxt and Vue ecosystem updates
       nuxt:
