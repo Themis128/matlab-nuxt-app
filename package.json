@@ -126,7 +126,7 @@
     "@myuon/refactor-mcp": "^1.2.0",
     "@nuxt/icon": "^2.6.3",
     "@nuxt/image": "^2.2.1",
-    "@pinia/testing": "^1.0.3",
+    "@pinia/testing": "^2.0.2",
     "@playwright/test": "^1.57.0",
     "@sentry/cli": "^2.58.2",
     "@types/node": "^26.6.11",
