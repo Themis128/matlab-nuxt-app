@@ -109,7 +109,7 @@
     "apexcharts": "^8.9.1",
     "better-sqlite3": "^13.0.3",
     "chart.js": "^4.6.2",
-    "dayjs": "^1.11.19",
+    "dayjs": "^1.11.23",
     "ioredis": "^6.1.0",
     "lucide-vue-next": "^1.0.0",
     "nuxt": "^4.7.0",
