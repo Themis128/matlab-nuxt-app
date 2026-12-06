@@ -9,7 +9,7 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "dev:python": "cd python_api && ..\\venv\\Scripts\\python api.py",
-    "dev:all": "echo '🚀 Starting MATLAB Nuxt App with all services...' && echo '📝 Loading environment variables...' && concurrently -n PYTHON,NUXT -c blue,green \"cd python_api && ..\\\\venv\\\\Scripts\\\\python api.py\" \"pwsh -NoProfile -File scripts/start-nuxt-dev.ps1 -Port 3000 -HostName localhost\"",
+    "dev:all": "echo '\ud83d\ude80 Starting MATLAB Nuxt App with all services...' && echo '\ud83d\udcdd Loading environment variables...' && concurrently -n PYTHON,NUXT -c blue,green \"cd python_api && ..\\\\venv\\\\Scripts\\\\python api.py\" \"pwsh -NoProfile -File scripts/start-nuxt-dev.ps1 -Port 3000 -HostName localhost\"",
     "dev:health": "pwsh -NoProfile -File scripts/check-dev-health.ps1",
     "dev:all:ensure": "pwsh -NoProfile -File scripts/clear-ports.ps1 -Force && npm run dev:all",
     "typecheck": "npm run typecheck:ci",
@@ -179,7 +179,20 @@
     },
     "micromatch": "4.0.8",
     "tar-fs": "2.1.4",
-    "picomatch": ">=4.0.4"
+    "picomatch": ">=4.0.4",
+    "@cline/core": {
+      "simple-git": "4.2.0"
+    },
+    "dify-ai-provider": {
+      "undici": "6.29.1"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "8.1.3"
+    },
+    "cross-spawn": "7.1.2",
+    "@intlify/core": ">=11.4.22",
+    "@intlify/core-base": ">=11.4.22",
+    "@intlify/shared": ">=11.4.22"
   },
   "keywords": [
     "matlab",
