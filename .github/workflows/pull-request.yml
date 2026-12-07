@@ -6,7 +6,7 @@ on:
 
 jobs:
   frontend-checks:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, matlab-nuxt-app]
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -25,7 +25,7 @@ jobs:
           npm run lint
 
   python-checks:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, matlab-nuxt-app]
     steps:
       - name: Checkout code
         uses: actions/checkout@v7

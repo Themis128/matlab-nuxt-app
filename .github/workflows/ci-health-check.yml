@@ -9,7 +9,7 @@ on:
 jobs:
   health-check:
     name: Devcontainer Health Check
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, matlab-nuxt-app]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7

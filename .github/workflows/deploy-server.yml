@@ -11,7 +11,7 @@ on:
 jobs:
   deploy-ssh:
     name: Deploy (SSH) on tag push or manual dispatch
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, matlab-nuxt-app]
     if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     steps:
       - name: Checkout repository

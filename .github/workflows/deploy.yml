@@ -9,7 +9,7 @@ on:
 jobs:
   deploy-ssh:
     name: Deploy (SSH) on tag push
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, matlab-nuxt-app]
     # Do not expose secrets at the job level to satisfy static validation
     # (some event contexts like PRs from forks can't access secrets). Instead,
     # reference secrets only in the specific steps that require them.

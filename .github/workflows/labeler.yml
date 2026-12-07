@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   label:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, matlab-nuxt-app]
     steps:
       - name: Apply labels
         uses: actions/labeler@v7
