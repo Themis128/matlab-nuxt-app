@@ -1,5 +1,5 @@
 # Updated to FastAPI 0.115+ which supports anyio>=4.0.0 and starlette>=0.28.0
-fastapi>=0.165.0
+fastapi>=0.165.1
 uvicorn[standard]>=0.55.0
 pydantic>=2.14.4
 numpy>=2.5.5
