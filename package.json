@@ -99,7 +99,7 @@
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/color-mode": "^4.0.0",
-    "@nuxtjs/i18n": "^10.6.0",
+    "@nuxtjs/i18n": "^10.8.0",
     "@pinia/nuxt": "^1.0.3",
     "@sentry/nuxt": "^11.22.0",
     "@vueuse/core": "^15.1.0",
