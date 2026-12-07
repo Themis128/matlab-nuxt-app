@@ -116,7 +116,7 @@
     "pinia": "^4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1",
     "primeicons": "^8.0.2",
-    "primevue": "^5.0.5",
+    "primevue": "^5.0.6",
     "vue-chartjs": "^5.3.7",
     "vue3-apexcharts": "^1.11.3",
     "zod": "^4.6.6"
