@@ -151,7 +151,7 @@
     "knip": "^6.41.0",
     "lint-staged": "^16.2.7",
     "postcss": "^8.5.33",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "simple-git-hooks": "^2.14.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
