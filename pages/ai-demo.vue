@@ -15,7 +15,7 @@
             <span class="text-primary">Phone Predictions</span>
           </h1>
           <p class="mx-auto max-w-2xl text-lg opacity-70">
-            See our advanced MATLAB deep learning models in action. Upload phone specifications and
+            See our machine learning models in action. Enter phone specifications and
             get instant predictions on performance, pricing, and market trends.
           </p>
         </div>
@@ -133,12 +133,44 @@
                   Ready for Analysis
                 </h3>
                 <p class="text-gray-600 dark:text-gray-400">
-                  Fill in the specifications and click "Run AI Prediction" to see our MATLAB models
-                  in action.
+                  Fill in the specifications and click "Run AI Prediction" to see the ML models in
+                  action.
                 </p>
               </div>
 
               <div v-else class="space-y-6">
+                <!-- Honesty banners: never present heuristics/mocks as real model output -->
+                <div
+                  v-if="predictionResults.isEstimate"
+                  class="alert alert-warning text-sm"
+                  role="alert"
+                >
+                  <UIcon name="i-heroicons-exclamation-triangle" class="h-5 w-5" />
+                  <span>
+                    The prediction service is unavailable, so this is a rough heuristic estimate
+                    computed in your browser — <strong>not</strong> an ML model prediction.
+                  </span>
+                </div>
+                <div
+                  v-else-if="predictionResults.isMock"
+                  class="alert alert-warning text-sm"
+                  role="alert"
+                >
+                  <UIcon name="i-heroicons-exclamation-triangle" class="h-5 w-5" />
+                  <span>
+                    The server could not load its trained models, so this is a mock prediction —
+                    treat it as a demo, not a real estimate.
+                  </span>
+                </div>
+                <div
+                  v-if="predictionResults.scaleWarning"
+                  class="alert alert-error text-sm"
+                  role="alert"
+                >
+                  <UIcon name="i-heroicons-exclamation-circle" class="h-5 w-5" />
+                  <span>{{ predictionResults.scaleWarning }}</span>
+                </div>
+
                 <!-- Price Prediction -->
                 <div
                   class="rounded-lg bg-gradient-to-r from-green-50 to-emerald-50 p-4 dark:from-green-900/20 dark:to-emerald-900/20"
@@ -150,8 +182,17 @@
                   <div class="mb-1 text-3xl font-bold text-green-600 dark:text-green-400">
                     ${{ predictionResults.price }}
                   </div>
-                  <div class="text-sm text-gray-600 dark:text-gray-400">
+                  <div
+                    v-if="predictionResults.priceConfidence != null"
+                    class="text-sm text-gray-600 dark:text-gray-400"
+                  >
                     Confidence: {{ predictionResults.priceConfidence }}%
+                  </div>
+                  <div
+                    v-else-if="predictionResults.isEstimate"
+                    class="text-sm font-medium text-amber-600 dark:text-amber-400"
+                  >
+                    Heuristic estimate — no model confidence available
                   </div>
                 </div>
 
@@ -219,12 +260,22 @@
                 <div class="rounded-lg bg-gray-50 p-4 text-center dark:bg-gray-800">
                   <div class="mb-2 text-sm text-gray-600 dark:text-gray-400">Model Confidence</div>
                   <div class="text-2xl font-bold text-gray-900 dark:text-white">
-                    {{ predictionResults.overallConfidence }}%
+                    {{
+                      predictionResults.overallConfidence != null
+                        ? predictionResults.overallConfidence + '%'
+                        : '—'
+                    }}
                   </div>
-                  <div class="mt-1 text-xs font-medium text-gray-700 dark:text-gray-300">
-                    Model: {{ predictionResults.modelUsed || 'distilled' }}
+                  <div
+                    v-if="predictionResults.modelUsed"
+                    class="mt-1 text-xs font-medium text-gray-700 dark:text-gray-300"
+                  >
+                    Model: {{ predictionResults.modelUsed }}
                   </div>
-                  <div class="mt-1 text-xs text-gray-500">
+                  <div
+                    v-if="predictionResults.trainingSamples"
+                    class="mt-1 text-xs text-gray-500"
+                  >
                     Based on {{ predictionResults.trainingSamples }} training samples
                   </div>
                 </div>
@@ -243,7 +294,7 @@
             How Our AI Prediction Works
           </h2>
           <p class="mx-auto max-w-2xl text-lg text-gray-600 dark:text-gray-300">
-            Our MATLAB-powered deep learning models analyze thousands of phone specifications to
+            Our Python-based machine learning models (scikit-learn, XGBoost, distilled trees) analyze thousands of phone specifications to
             provide accurate predictions and market insights.
           </p>
         </div>
@@ -261,8 +312,8 @@
               Data Processing
             </h3>
             <p class="text-gray-600 dark:text-gray-300">
-              Advanced feature engineering and preprocessing of phone specifications using MATLAB's
-              powerful data tools.
+              Advanced feature engineering and preprocessing of phone specifications with a
+              Python data pipeline.
             </p>
           </DCard>
 
@@ -313,14 +364,20 @@ import type { ModelType } from '~/composables/useModelPredictions';
 
 interface PredictionResult {
   price: number;
-  priceConfidence: number;
+  priceConfidence: number | null;
   performanceScore: number;
   marketPosition: string;
   marketDescription: string;
   insights: string[];
-  overallConfidence: number;
-  trainingSamples: string;
+  overallConfidence: number | null;
+  trainingSamples: string | null;
   modelUsed?: string;
+  /** True when the number is a client-side heuristic estimate, NOT a model prediction */
+  isEstimate?: boolean;
+  /** True when the backend itself returned a mock (models unavailable server-side) */
+  isMock?: boolean;
+  /** Backend flagged the value as implausible for USD (currency-units issue) */
+  scaleWarning?: string;
 }
 
 // Page meta (fallback for environments without Nuxt auto-imports)
@@ -328,7 +385,7 @@ onMounted(async () => {
   document.title = 'AI Predictions Demo - MATLAB Analytics';
   const existing = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
   const content =
-    'Experience AI-powered phone predictions using advanced MATLAB deep learning models';
+    'Experience AI-powered phone price predictions using machine learning models';
   if (existing) existing.content = content;
   else {
     const m = document.createElement('meta');
@@ -428,21 +485,30 @@ const runPrediction = async () => {
       selectedModel.value
     );
 
+    if (typeof response.price !== 'number' || !Number.isFinite(response.price)) {
+      throw new Error('Prediction response did not include a price');
+    }
+
     const performanceScore = calculatePerformanceScore();
-    const accuracy = response.accuracy_info?.r2_score
-      ? Math.round(response.accuracy_info.r2_score * 100)
-      : 85;
+    const isMock = response.mock === true || response.accuracy_info?.mock === true;
+    // Never fabricate confidence: only show it when the backend reports a real score
+    const accuracy =
+      !isMock && typeof response.accuracy_info?.r2_score === 'number'
+        ? Math.round(response.accuracy_info.r2_score * 100)
+        : null;
 
     predictionResults.value = {
-      price: Math.round(response.price || calculateBasePrice()),
+      price: Math.round(response.price),
       priceConfidence: accuracy,
       performanceScore: Math.round(performanceScore),
       marketPosition: getMarketPosition(performanceScore),
       marketDescription: getMarketDescription(performanceScore),
       insights: generateInsights(demoData),
       overallConfidence: accuracy,
-      trainingSamples: '50,000+',
+      trainingSamples: null,
       modelUsed: response.model_used || selectedModel.value,
+      isMock,
+      scaleWarning: response.scale_warning,
     };
 
     // Track prediction activity
@@ -462,20 +528,23 @@ const runPrediction = async () => {
         action: 'predict',
       }
     );
-    // Fallback to calculated values if API fails
+    // Fallback to a client-side heuristic if the API fails. This is NOT a
+    // model prediction: flag it as an estimate and strip all fabricated
+    // confidence/training metadata so the UI can label it honestly.
     const basePrice = calculateBasePrice();
     const performanceScore = calculatePerformanceScore();
 
     predictionResults.value = {
       price: Math.round(basePrice),
-      priceConfidence: 75,
+      priceConfidence: null,
       performanceScore: Math.round(performanceScore),
       marketPosition: getMarketPosition(performanceScore),
       marketDescription: getMarketDescription(performanceScore),
       insights: generateInsights(demoData),
-      overallConfidence: 75,
-      trainingSamples: '50,000+',
-      modelUsed: selectedModel.value,
+      overallConfidence: null,
+      trainingSamples: null,
+      modelUsed: undefined,
+      isEstimate: true,
     };
   } finally {
     isPredicting.value = false;

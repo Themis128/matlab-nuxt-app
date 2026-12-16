@@ -5,7 +5,6 @@ Provides basic prediction functions when trained models can't be loaded
 """
 
 import logging
-import random
 from typing import Dict, List
 
 logger = logging.getLogger(__name__)
@@ -42,8 +41,8 @@ def predict_price(ram: float, battery: float, screen_size: float, weight: float,
 
         predicted_price = base_price + ram_factor + battery_factor + screen_factor + weight_factor + year_factor + brand_premium
 
-        # Add some randomness
-        predicted_price *= (0.8 + random.random() * 0.4)  # ±20% variation
+        # NOTE: deterministic by design — mocks must not return different
+        # values for identical inputs, or users see unstable "predictions".
 
         return round(max(50, min(predicted_price, 2000)), 2)  # Clamp between 50-2000 USD
 
@@ -69,8 +68,7 @@ def predict_ram(battery: float, screen_size: float, weight: float, year: int, pr
 
         predicted_ram = base_ram + price_factor + year_factor + battery_factor
 
-        # Add some randomness
-        predicted_ram *= (0.9 + random.random() * 0.2)  # ±10% variation
+        # Deterministic: no random variation (see predict_price note above)
 
         return round(max(2, min(predicted_ram, 16)), 1)  # Clamp between 2-16 GB
 
@@ -99,8 +97,7 @@ def predict_battery(ram: float, screen_size: float, weight: float, year: int, pr
 
         predicted_battery = base_battery + screen_factor + ram_factor + year_factor + weight_factor
 
-        # Add some randomness
-        predicted_battery *= (0.9 + random.random() * 0.2)  # ±10% variation
+        # Deterministic: no random variation (see predict_price note above)
 
         return round(max(2000, min(predicted_battery, 7000)), 0)  # Clamp between 2000-7000 mAh
 
@@ -136,10 +133,9 @@ def predict_brand(ram: float, battery: float, screen_size: float, weight: float,
         if total_weight > 0:
             brand_weights = {k: v/total_weight for k, v in brand_weights.items()}
 
-        # Select brand based on weights
-        brands = list(brand_weights.keys())
-        weights = list(brand_weights.values())
-        selected_brand = random.choices(brands, weights=weights, k=1)[0]
+        # Select the highest-weighted brand deterministically (no RNG: mocks
+        # must return stable outputs for identical inputs)
+        selected_brand = max(brand_weights.items(), key=lambda kv: kv[1])[0]
 
         return selected_brand
 

@@ -194,10 +194,36 @@ class AdvancedPredictionResponse(BaseModel):
     accuracy_info: Optional[dict] = None
     currency: str
     currency_symbol: str
+    # True when no trained model could be loaded and the value comes from the
+    # heuristic mock — clients must not present it as real ML output.
+    mock: bool = False
+    # Set when the predicted value is implausible as a USD retail price,
+    # which usually means the model was trained on a non-USD price column.
+    scale_warning: Optional[str] = None
 
 
 # Global model cache
 _model_cache = {}
+
+# Maximum plausible retail price for a consumer phone in USD. Predictions far
+# above this ceiling almost always mean the model was trained on a non-USD
+# price column (the dataset has Pakistan/India/China/USA/Dubai columns and
+# e.g. iPhone 16 is $799 USA but ₹79,999 India / Rs 224,999 Pakistan).
+USD_PRICE_SANITY_CEILING = 5000.0
+
+
+def _usd_scale_warning(price: float, currency: str) -> Optional[str]:
+    """Flag USD prices that are implausible for a retail phone.
+
+    Returns None when the value is plausible or the currency is not USD.
+    """
+    if (currency or "").upper() == "USD" and price > USD_PRICE_SANITY_CEILING:
+        return (
+            f"Predicted price of ${price:,.0f} is implausible as a USD retail phone price. "
+            "The model was likely trained on a non-USD price column (e.g. India/Pakistan) — "
+            "treat this value as unreliable until the models are retrained on USD targets."
+        )
+    return None
 
 
 def load_advanced_model(model_type: str):
@@ -432,14 +458,13 @@ def get_mock_prediction(request: AdvancedPredictionRequest):
     else:
         actual_currency = request.currency
 
-    # Get accuracy info based on model type
-    accuracy_info = None
-    if request.model_type == "distilled":
-        accuracy_info = {"r2_score": 0.9824, "note": "Mock prediction - model unavailable"}
-    elif request.model_type.startswith("ensemble"):
-        accuracy_info = {"r2_score": 0.9876, "note": "Mock prediction - model unavailable"}
-    elif request.model_type.startswith("xgboost"):
-        accuracy_info = {"r2_score": 0.9732, "note": "Mock prediction - model unavailable"}
+    # Never attach fabricated accuracy scores to a mock: report the mock
+    # status explicitly so clients can label the result honestly.
+    accuracy_info = {
+        "mock": True,
+        "r2_score": None,
+        "note": "Mock prediction - trained model unavailable on the server",
+    }
 
     return AdvancedPredictionResponse(
         price=round(max(100, price), 2),
@@ -447,6 +472,7 @@ def get_mock_prediction(request: AdvancedPredictionRequest):
         accuracy_info=accuracy_info,
         currency=actual_currency,
         currency_symbol=CURRENCY_SYMBOLS.get(actual_currency, "$"),
+        mock=True,
     )
 
 
@@ -491,12 +517,18 @@ async def advanced_predict(request: AdvancedPredictionRequest):
             # already apply their own floors (2 GB / 2000 mAh), so don't
             # clamp them to the $50 price floor.
             floor = 50.0 if request.model_type in ("sklearn_price", "distilled") else 0.0
+            final_value = round(max(floor, float(value)), 2)
             return AdvancedPredictionResponse(
-                price=round(max(floor, float(value)), 2),
+                price=final_value,
                 model_used=request.model_type,
                 accuracy_info=None,
                 currency=request.currency,
                 currency_symbol=CURRENCY_SYMBOLS.get(request.currency, "$"),
+                # ram/battery models output GB/mAh, not dollars — only guard real price models
+                scale_warning=(
+                    _usd_scale_warning(final_value, request.currency)
+                    if request.model_type == "sklearn_price" else None
+                ),
             )
         except Exception as e:
             logger.warning(f"sklearn delegation failed for {request.model_type}: {e}")
@@ -511,12 +543,14 @@ async def advanced_predict(request: AdvancedPredictionRequest):
             result = predictor.predict(_request_input_dict(request))
             if "error" in result:
                 return get_mock_prediction(request)
+            final_price = round(max(50.0, float(result["predicted_price"])), 2)
             return AdvancedPredictionResponse(
-                price=round(max(50.0, float(result["predicted_price"])), 2),
+                price=final_price,
                 model_used=request.model_type,
                 accuracy_info=None,
                 currency=request.currency,
                 currency_symbol=CURRENCY_SYMBOLS.get(request.currency, "$"),
+                scale_warning=_usd_scale_warning(final_price, request.currency),
             )
         except Exception as e:
             logger.warning(f"distilled delegation failed: {e}")
@@ -537,12 +571,14 @@ async def advanced_predict(request: AdvancedPredictionRequest):
                 currency = request.model_type.split("_", 1)[1].upper()
             if value is None:
                 return get_mock_prediction(request)
+            final_price = round(max(50.0, float(value)), 2)
             return AdvancedPredictionResponse(
-                price=round(max(50.0, float(value)), 2),
+                price=final_price,
                 model_used=request.model_type,
                 accuracy_info=None,
                 currency=currency,
                 currency_symbol=CURRENCY_SYMBOLS.get(currency, "$"),
+                scale_warning=_usd_scale_warning(final_price, currency),
             )
         except Exception as e:
             logger.warning(f"advanced model {request.model_type} failed: {e}")

@@ -93,27 +93,33 @@ except (ImportError, Exception) as e:
     logging.getLogger("python_api").info("Distilled model unavailable: %s", type(e).__name__)
 
 # Try scikit-learn predictions first (works with Python 3.14), then TensorFlow, then mock, then basic
+# Track which implementation won the import chain so responses can be labeled honestly.
+PREDICTOR_BACKEND = "unknown"
 try:
     from predictions_sklearn import predict_battery, predict_brand, predict_price, predict_ram
 
+    PREDICTOR_BACKEND = "sklearn"
     logging.getLogger("python_api").info("Using scikit-learn models for predictions")
 except (ImportError, Exception) as e:
     logging.getLogger("python_api").info("sklearn predictions unavailable: %s", type(e).__name__)
     try:
         from predictions_tensorflow import predict_battery, predict_brand, predict_price, predict_ram
 
+        PREDICTOR_BACKEND = "tensorflow"
         logging.getLogger("python_api").info("Using TensorFlow models for predictions")
     except (ImportError, Exception) as tf_error:
         logging.getLogger("python_api").info("TensorFlow predictions unavailable: %s", type(tf_error).__name__)
         try:
             from predictions_mock import predict_battery, predict_brand, predict_price, predict_ram
 
+            PREDICTOR_BACKEND = "mock"
             logging.getLogger("python_api").info("Using mock predictions for development")
         except (ImportError, Exception) as mock_error:
             logging.getLogger("python_api").info("Mock predictions unavailable: %s", type(mock_error).__name__)
             # Fallback to basic predictions
             from predictions import predict_battery, predict_brand, predict_price, predict_ram
 
+            PREDICTOR_BACKEND = "basic"
             logging.getLogger("python_api").warning("Using basic predictions (trained models not available)")
 
 # Configure logging for verbose output
@@ -271,6 +277,11 @@ class PriceResponse(BaseModel):
     model_config = ConfigDict(protected_namespaces=())
 
     price: float
+    # Which prediction backend produced this value (sklearn/tensorflow/mock/basic)
+    backend: Optional[str] = None
+    # True when no trained model is loaded and the value is a heuristic mock —
+    # clients must not present it as real ML output.
+    mock: bool = False
 
 
 class RamRequest(BaseModel):
@@ -373,7 +384,11 @@ async def predict_price_endpoint(request: PriceRequest):
             and request.company.lower() not in ["apple"]
         ):
             price = min(price, 999)
-        return PriceResponse(price=round(price))
+        return PriceResponse(
+            price=round(price),
+            backend=PREDICTOR_BACKEND,
+            mock=PREDICTOR_BACKEND in ("mock", "basic"),
+        )
     except Exception as e:
         # Ensure error message is ASCII-safe for Windows compatibility
         error_msg = str(e).encode("ascii", "ignore").decode("ascii")
