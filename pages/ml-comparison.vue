@@ -207,7 +207,7 @@ definePageMeta({
 import { ref, computed, onMounted } from 'vue';
 // Page meta (fallback)
 onMounted(() => {
-  document.title = 'ML Model Comparison - MATLAB Deep Learning Platform';
+  document.title = 'ML Model Comparison - Mobile Price Intelligence';
   const existing = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
   const content =
     'Compare machine learning models for mobile dataset analysis with performance metrics and recommendations';
@@ -393,7 +393,7 @@ const getMetricValue = (model: Model, metricKey: string): number | string => {
 
 // SEO meta tags
 usePageSeo({
-  title: 'ML Model Comparison - MATLAB Analytics',
+  title: 'ML Model Comparison - Mobile Price Intelligence',
   description: 'Compare machine learning models for mobile price prediction: accuracy, features, and performance metrics.',
 });
 </script>

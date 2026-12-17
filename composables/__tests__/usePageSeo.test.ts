@@ -52,17 +52,17 @@ describe('usePageSeo', () => {
 
     expect(mockUseSeoMeta).toHaveBeenCalled();
     expect(mockUseHead).toHaveBeenCalled();
-    expect(result.title).toBe('Test Page - MATLAB Analytics');
+    expect(result.title).toBe('Test Page - Mobile Price Intelligence');
     expect(result.description).toBe('Test description');
   });
 
   it('should not add site name if title already contains it', () => {
     const result = usePageSeo({
-      title: 'Test Page - MATLAB Analytics',
+      title: 'Test Page - Mobile Price Intelligence',
       description: 'Test description',
     });
 
-    expect(result.title).toBe('Test Page - MATLAB Analytics');
+    expect(result.title).toBe('Test Page - Mobile Price Intelligence');
   });
 
   it('should construct full URL from route path', () => {
@@ -149,9 +149,9 @@ describe('usePageSeo', () => {
     });
 
     const call = mockUseSeoMeta.mock.calls[0]![0];
-    expect(call.ogTitle).toBe('Test - MATLAB Analytics');
+    expect(call.ogTitle).toBe('Test - Mobile Price Intelligence');
     expect(call.ogDescription).toBe('Test description');
     expect(call.twitterCard).toBe('summary_large_image');
-    expect(call.twitterTitle).toBe('Test - MATLAB Analytics');
+    expect(call.twitterTitle).toBe('Test - Mobile Price Intelligence');
   });
 });

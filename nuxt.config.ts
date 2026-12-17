@@ -159,31 +159,31 @@ export default defineNuxtConfig({
   // App configuration
   app: {
     head: {
-      title: 'MATLAB Deep Learning & Mobile Dataset Analysis',
+      title: 'Mobile Price Intelligence',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
           content:
-            'Explore deep learning models, analyze mobile phone datasets, and discover insights with MATLAB and modern web technologies',
+            'Analyze mobile phone prices and specifications, compare devices, and estimate market prices with machine learning',
         },
         // Open Graph tags
-        { property: 'og:title', content: 'MATLAB Deep Learning & Mobile Dataset Analysis' },
+        { property: 'og:title', content: 'Mobile Price Intelligence' },
         {
           property: 'og:description',
           content:
-            'Explore deep learning models, analyze mobile phone datasets, and discover insights with MATLAB and modern web technologies',
+            'Analyze mobile phone prices and specifications, compare devices, and estimate market prices with machine learning',
         },
         { property: 'og:type', content: 'website' },
         { property: 'og:image', content: '/og-image.png' },
         // Twitter Card
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: 'MATLAB Deep Learning & Mobile Dataset Analysis' },
+        { name: 'twitter:title', content: 'Mobile Price Intelligence' },
         {
           name: 'twitter:description',
           content:
-            'Explore deep learning models, analyze mobile phone datasets, and discover insights with MATLAB and modern web technologies',
+            'Analyze mobile phone prices and specifications, compare devices, and estimate market prices with machine learning',
         },
         // Theme color (Cloudless brand teal)
         { name: 'theme-color', content: '#0a7785' },

@@ -2,9 +2,9 @@
   "$schema": "../loccy.config.json",
   "common": {
     "app": {
-      "name": "MATLAB Analytics",
-      "tagline": "Πλατφόρμα Βαθιάς Μάθησης",
-      "description": "Εξερευνήστε μοντέλα βαθιάς μάθησης, αναλύστε σύνολα δεδομένων κινητών τηλεφώνων και ανακαλύψτε πληροφορίες με MATLAB και σύγχρονες τεχνολογίες web"
+      "name": "Mobile Price Intelligence",
+      "tagline": "ML αναλυτικά για σύνολα δεδομένων κινητών",
+      "description": "Αναλύστε τιμές και προδιαγραφές κινητών τηλεφώνων, συγκρίνετε συσκευές και εκτιμήστε τιμές αγοράς με μηχανική μάθηση"
     },
     "navigation": {
       "home": "Αρχική",
@@ -74,7 +74,7 @@
   },
   "dashboard": {
     "title": "Πίνακας Ελέγχου",
-    "welcome": "Καλώς ήρθατε στο MATLAB Analytics",
+    "welcome": "Καλώς ήρθατε στο Mobile Price Intelligence",
     "sidebar": {
       "dashboard": "Πίνακας Ελέγχου",
       "viewSite": "Προβολή Ιστοσελίδας",

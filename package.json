@@ -1,7 +1,7 @@
 {
   "name": "matlab-nuxt-app",
   "version": "1.0.0",
-  "description": "A comprehensive MATLAB and Nuxt.js project for deep learning experiments, mobile phone dataset analysis, and MATLAB capabilities checking",
+  "description": "Mobile Price Intelligence — machine learning analytics for mobile phone datasets, built with Nuxt, FastAPI, scikit-learn, and XGBoost",
   "private": true,
   "type": "module",
   "scripts": {

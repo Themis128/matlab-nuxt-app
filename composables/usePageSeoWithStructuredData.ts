@@ -26,7 +26,7 @@ export const usePageSeoWithStructuredData = (options: PageSeoWithStructuredDataO
     if (options.structuredData.organization !== false) {
       schemas.push(
         useOrganizationSchema({
-          name: 'MATLAB Analytics',
+          name: 'Mobile Price Intelligence',
           url: siteUrl,
           logo: '/logo.png',
           description: 'Advanced AI analytics platform for mobile datasets',
@@ -38,7 +38,7 @@ export const usePageSeoWithStructuredData = (options: PageSeoWithStructuredDataO
     if (options.structuredData.website) {
       schemas.push(
         useWebSiteSchema({
-          name: 'MATLAB Analytics',
+          name: 'Mobile Price Intelligence',
           url: siteUrl,
           description: options.description,
           potentialAction: {
@@ -75,7 +75,7 @@ export const usePageSeoWithStructuredData = (options: PageSeoWithStructuredDataO
             : undefined,
           publisher: {
             '@type': 'Organization',
-            name: 'MATLAB Analytics',
+            name: 'Mobile Price Intelligence',
             logo: {
               '@type': 'ImageObject',
               url: `${siteUrl}/logo.png`,

@@ -266,7 +266,7 @@ import { useUserActivity } from '../composables/useUserActivity';
 
 // Page SEO meta tags with structured data (set at top level for better SEO)
 usePageSeoWithStructuredData({
-  title: 'Compare Phones - MATLAB Analytics',
+  title: 'Compare Phones - Mobile Price Intelligence',
   description:
     'Compare mobile phones side by side with detailed specifications, features, and performance metrics. Make informed decisions with comprehensive phone comparison tools.',
   keywords: [

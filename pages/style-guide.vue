@@ -342,11 +342,11 @@ const showToast = (options: any) => toast.add(options);
 
 // Page setup
 useHead({
-  title: 'Style Guide - MATLAB Analytics',
+  title: 'Style Guide - Mobile Price Intelligence',
   meta: [
     {
       name: 'description',
-      content: 'Comprehensive design system and component showcase for MATLAB Analytics',
+      content: 'Comprehensive design system and component showcase for Mobile Price Intelligence',
     },
   ],
 });

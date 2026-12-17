@@ -23,7 +23,7 @@ test.describe('Full App Coverage - Navigation & Routing', () => {
   });
 
   const allPages = [
-    { name: 'Home', path: '/', expectedTitle: /MATLAB|Analytics|Home/i },
+    { name: 'Home', path: '/', expectedTitle: /Mobile Price|Analytics|Home/i },
     { name: 'Search', path: '/search', expectedTitle: /Search|Find/i },
     { name: 'Compare', path: '/compare', expectedTitle: /Compare/i },
     {

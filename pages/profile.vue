@@ -519,7 +519,7 @@ watch(
 
 // SEO meta tags
 usePageSeo({
-  title: 'Profile - MATLAB Analytics',
-  description: 'View and edit your MATLAB Analytics user profile and activity.',
+  title: 'Profile - Mobile Price Intelligence',
+  description: 'View and edit your Mobile Price Intelligence user profile and activity.',
 });
 </script>

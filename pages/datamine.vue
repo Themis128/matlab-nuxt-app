@@ -327,7 +327,7 @@ definePageMeta({
 });
 // Page meta (fallback)
 onMounted(() => {
-  document.title = 'Data Mining & Exploration - MATLAB Deep Learning Platform';
+  document.title = 'Data Mining & Exploration - Mobile Price Intelligence';
   const existing = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
   const content =
     'Discover hidden patterns and insights in mobile datasets with advanced data mining techniques';

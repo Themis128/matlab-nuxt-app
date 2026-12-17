@@ -2,12 +2,15 @@
   <DPageLayout
     :show-hero="true"
     title="API Documentation"
-    description="Complete reference for MATLAB Deep Learning Platform APIs and integration endpoints"
+    description="Complete reference for Mobile Price Intelligence APIs and integration endpoints"
     bg="base-100"
   >
     <template #hero-actions>
       <span class="badge badge-success badge-lg mb-4">
-        <Icon name="heroicons:document-text" class="h-3 w-3" />
+        <Icon
+          name="heroicons:document-text"
+          class="h-3 w-3"
+        />
         API Reference
       </span>
     </template>
@@ -23,7 +26,10 @@
               :variant="selectedCategory === cat.id ? 'success' : 'outline'"
               @click="selectedCategory = cat.id"
             >
-              <Icon :name="cat.icon" class="mr-2 h-4 w-4" />
+              <Icon
+                :name="cat.icon"
+                class="mr-2 h-4 w-4"
+              />
               {{ cat.name }}
             </DButton>
           </div>
@@ -31,7 +37,11 @@
 
         <!-- API Cards -->
         <div class="space-y-8">
-          <DCard v-for="api in filteredAPIs" :key="api.id" class="overflow-hidden">
+          <DCard
+            v-for="api in filteredAPIs"
+            :key="api.id"
+            class="overflow-hidden"
+          >
             <div class="card-body">
               <div class="mb-4 flex items-center justify-between">
                 <div class="flex items-center gap-4">
@@ -47,7 +57,11 @@
                     </p>
                   </div>
                 </div>
-                <DButton size="sm" variant="outline" @click="toggleExpanded(api.id)">
+                <DButton
+                  size="sm"
+                  variant="outline"
+                  @click="toggleExpanded(api.id)"
+                >
                   <Icon
                     :name="
                       expandedAPIs.has(api.id)
@@ -58,34 +72,50 @@
                   />
                 </DButton>
               </div>
-              <div v-if="expandedAPIs.has(api.id)" class="space-y-6">
+              <div
+                v-if="expandedAPIs.has(api.id)"
+                class="space-y-6"
+              >
                 <div class="mb-2">
                   <span class="rounded bg-gray-100 px-2 py-1 font-mono text-xs dark:bg-gray-800">{{
                     api.endpoint
                   }}</span>
                 </div>
                 <div v-if="api.parameters && api.parameters.length">
-                  <h4 class="mb-1 text-sm font-semibold">Parameters</h4>
+                  <h4 class="mb-1 text-sm font-semibold">
+                    Parameters
+                  </h4>
                   <ul class="mb-2 ml-6 list-disc">
-                    <li v-for="param in api.parameters" :key="param.name">
-                      <span class="font-mono text-xs">{{ param.name }}</span
-                      >: {{ param.type
-                      }}<span v-if="param.required" class="ml-1 text-red-500">*</span>
+                    <li
+                      v-for="param in api.parameters"
+                      :key="param.name"
+                    >
+                      <span class="font-mono text-xs">{{ param.name }}</span>: {{ param.type
+                      }}<span
+                        v-if="param.required"
+                        class="ml-1 text-red-500"
+                      >*</span>
                       <span class="text-gray-500">- {{ param.description }}</span>
                     </li>
                   </ul>
                 </div>
                 <div v-if="api.responses && api.responses.length">
-                  <h4 class="mb-1 text-sm font-semibold">Responses</h4>
+                  <h4 class="mb-1 text-sm font-semibold">
+                    Responses
+                  </h4>
                   <ul class="mb-2 ml-6 list-disc">
-                    <li v-for="resp in api.responses" :key="resp.code">
-                      <span class="font-mono text-xs">{{ resp.code }}</span
-                      >: {{ resp.description }}
+                    <li
+                      v-for="resp in api.responses"
+                      :key="resp.code"
+                    >
+                      <span class="font-mono text-xs">{{ resp.code }}</span>: {{ resp.description }}
                     </li>
                   </ul>
                 </div>
                 <div v-if="api.examples && api.examples.length">
-                  <h4 class="mb-1 text-sm font-semibold">Examples</h4>
+                  <h4 class="mb-1 text-sm font-semibold">
+                    Examples
+                  </h4>
                   <div class="mb-2 rounded bg-gray-100 p-3 dark:bg-gray-900">
                     <pre class="whitespace-pre-wrap text-xs">{{ api.examples.join('\n\n') }}</pre>
                   </div>
@@ -97,15 +127,24 @@
 
         <!-- SDKs -->
         <div class="mt-12">
-          <h2 class="mb-4 text-center text-2xl font-bold text-gray-900 dark:text-white">SDKs</h2>
+          <h2 class="mb-4 text-center text-2xl font-bold text-gray-900 dark:text-white">
+            SDKs
+          </h2>
           <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-            <DCard v-for="sdk in sdks" :key="sdk.language" class="p-4 text-center">
+            <DCard
+              v-for="sdk in sdks"
+              :key="sdk.language"
+              class="p-4 text-center"
+            >
               <div class="mb-3">
                 <div
                   :style="{ backgroundColor: sdk.color }"
                   class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded"
                 >
-                  <UIcon :name="sdk.icon" class="h-5 w-5 text-white" />
+                  <UIcon
+                    :name="sdk.icon"
+                    class="h-5 w-5 text-white"
+                  />
                 </div>
                 <div class="font-semibold">
                   {{ sdk.language }}
@@ -193,17 +232,11 @@ const sdks = ref([
     color: '#F7DF1E',
     installCommand: 'npm install matlab-dl-sdk',
   },
-  {
-    language: 'MATLAB',
-    icon: 'i-heroicons-cpu-chip',
-    color: '#0076A8',
-    installCommand: "addpath(genpath('matlab-dl-sdk'))",
-  },
 ]);
 
 // SEO meta tags
 usePageSeo({
-  title: 'API Documentation - MATLAB Analytics',
-  description: 'REST API documentation for the MATLAB Analytics mobile dataset platform.',
+  title: 'API Documentation - Mobile Price Intelligence',
+  description: 'REST API documentation for the Mobile Price Intelligence mobile dataset platform.',
 });
 </script>

@@ -266,7 +266,7 @@ import { useUserActivity } from '~/composables/useUserActivity';
 
 // Page meta (fallback)
 onMounted(() => {
-  document.title = 'Advanced Analytics - MATLAB Deep Learning Platform';
+  document.title = 'Advanced Analytics - Mobile Price Intelligence';
   const existing = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
   const content =
     'Advanced analytics dashboard with deep learning model configuration and real-time monitoring';

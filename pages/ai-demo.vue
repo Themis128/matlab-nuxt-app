@@ -382,7 +382,7 @@ interface PredictionResult {
 
 // Page meta (fallback for environments without Nuxt auto-imports)
 onMounted(async () => {
-  document.title = 'AI Predictions Demo - MATLAB Analytics';
+  document.title = 'AI Predictions Demo - Mobile Price Intelligence';
   const existing = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
   const content =
     'Experience AI-powered phone price predictions using machine learning models';

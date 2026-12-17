@@ -187,7 +187,7 @@ interface Phone {
 
 // Page meta fallback
 onMounted(() => {
-  document.title = 'Price Recommendations - MATLAB Analytics';
+  document.title = 'Price Recommendations - Mobile Price Intelligence';
   const existing = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
   const content = 'Get AI-powered mobile phone recommendations based on your budget';
   if (existing) existing.content = content;
