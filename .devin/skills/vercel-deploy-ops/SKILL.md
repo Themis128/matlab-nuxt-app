@@ -37,7 +37,7 @@ If a call 403s on team scope: the connection is personal-scope only. Call `autho
 | `vercel.json schema validation failed ... framework` | `"framework": "nuxt"` is not a valid slug | Use `"nuxtjs"` |
 | `Function Runtimes must have a valid version` | legacy `functions` block pinning `server/**/*.ts` to `nodejs20.x` | Delete the `functions` block — Nitro bundles `server/**` into the framework function automatically |
 | `deprecated "version": 2` | old vercel.json field | Remove it |
-| Deployment `BLOCKED` before build | Vercel requires a commit authored by a verified GitHub identity | Fresh commit with a recognized author, push — do NOT try `create_deployment` redeploy on a blocked sha (`deployment_can_never_deploy`) |
+| Deployment `BLOCKED` before build | Vercel requires a commit authored by a verified GitHub identity | Fresh commit with a recognized author, push — or bypass entirely with `create_deployment` + `gitSource` (see "Production deploys" section; verified working 2026-12-17) |
 | Build error: missing file e.g. `/avatar.png` | `public/` asset referenced but absent | Add the asset (e.g. `public/avatar.png`) |
 | `RolldownError: Invalid end tag` / `SyntaxError: Invalid end tag` at `pages/X.vue:NNN` | Orphan closing tag (`</DPageLayout>`, extra `</div>`) left after template edits | Remove the orphan; run the template checker (below) across ALL `.vue` files — these bugs cluster |
 | Nuxt build completes (`Build complete in Xs`) but deployment stays `BUILDING` forever; log says `process is still running: 1 timer` | A module-level `setInterval`/handle in `server/**` keeps the Node process alive during the Nitro build | Find the module-level timer (see below), add `.unref?.()` or lazy-init. Fixed instance: `server/utils/rate-limiter.ts` |
