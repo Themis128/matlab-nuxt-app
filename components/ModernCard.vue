@@ -1,7 +1,7 @@
 <template>
   <div
     :class="[
-      'card bg-base-100 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl',
+      'card border border-base-300 bg-base-100 shadow-sm transition-colors duration-200',
       hoverColorClass,
       $attrs.class,
     ]"
@@ -30,19 +30,21 @@ const props = withDefaults(defineProps<Props>(), {
   hoverColor: 'primary',
 });
 
-// Use daisyUI semantic color names
+// Semantic colors only — the legacy rainbow names map to their nearest
+// semantic equivalent so existing consumers stay valid without off-brand
+// purple/orange accents leaking back in.
 const hoverColorMap = {
-  primary: 'hover:border-primary',
-  secondary: 'hover:border-secondary',
-  accent: 'hover:border-accent',
-  info: 'hover:border-info',
-  success: 'hover:border-success',
-  warning: 'hover:border-warning',
-  error: 'hover:border-error',
-  purple: 'hover:border-purple-500',
-  blue: 'hover:border-blue-500',
-  green: 'hover:border-green-500',
-  orange: 'hover:border-orange-500',
+  primary: 'hover:border-primary/50',
+  secondary: 'hover:border-secondary/50',
+  accent: 'hover:border-accent/50',
+  info: 'hover:border-info/50',
+  success: 'hover:border-success/50',
+  warning: 'hover:border-warning/50',
+  error: 'hover:border-error/50',
+  purple: 'hover:border-primary/50',
+  blue: 'hover:border-info/50',
+  green: 'hover:border-success/50',
+  orange: 'hover:border-warning/50',
 };
 
 const hoverColorClass = hoverColorMap[props.hoverColor];

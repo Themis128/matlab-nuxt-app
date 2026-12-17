@@ -7,7 +7,10 @@
   >
     <template #hero-actions>
       <span class="badge badge-primary badge-lg mb-4">
-        <Icon name="heroicons:chart-bar-square" class="h-3 w-3" />
+        <Icon
+          name="heroicons:chart-bar-square"
+          class="h-3 w-3"
+        />
         Enterprise Analytics
       </span>
     </template>
@@ -18,15 +21,22 @@
         <!-- Analytics Cards Grid -->
         <div class="animate-stagger mb-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           <div
-            class="card-modern group p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            class="card-modern group p-6 transition-all duration-300"
           >
             <div class="mb-6 flex items-center gap-4">
-              <div class="rounded-lg bg-purple-500 p-3 text-white">
-                <Icon name="heroicons:chart-bar-square" class="h-6 w-6" />
+              <div class="rounded-lg bg-primary p-3 text-white">
+                <Icon
+                  name="heroicons:chart-bar-square"
+                  class="h-6 w-6"
+                />
               </div>
               <div>
-                <h3 class="text-xl font-semibold text-base-content">Advanced Metrics</h3>
-                <p class="text-sm text-base-content/60">Enterprise Analytics</p>
+                <h3 class="text-xl font-semibold text-base-content">
+                  Advanced Metrics
+                </h3>
+                <p class="text-sm text-base-content/60">
+                  Enterprise Analytics
+                </p>
               </div>
             </div>
             <div class="space-y-4">
@@ -54,15 +64,22 @@
           </div>
 
           <div
-            class="card-modern group p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            class="card-modern group p-6 transition-all duration-300"
           >
             <div class="mb-6 flex items-center gap-4">
               <div class="rounded-lg bg-blue-500 p-3 text-white">
-                <Icon name="heroicons:cpu-chip" class="h-6 w-6" />
+                <Icon
+                  name="heroicons:cpu-chip"
+                  class="h-6 w-6"
+                />
               </div>
               <div>
-                <h3 class="text-xl font-semibold text-base-content">Neural Networks</h3>
-                <p class="text-sm text-base-content/60">Deep Learning</p>
+                <h3 class="text-xl font-semibold text-base-content">
+                  Neural Networks
+                </h3>
+                <p class="text-sm text-base-content/60">
+                  Deep Learning
+                </p>
               </div>
             </div>
             <div class="space-y-4">
@@ -79,21 +96,33 @@
                 <span class="font-semibold text-primary">45.2M</span>
               </div>
             </div>
-            <DButton variant="outline" size="sm" class="mt-6 w-full" @click="scrollToConfig">
+            <DButton
+              variant="outline"
+              size="sm"
+              class="mt-6 w-full"
+              @click="scrollToConfig"
+            >
               Configure
             </DButton>
           </div>
 
           <div
-            class="card-modern group p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            class="card-modern group p-6 transition-all duration-300"
           >
             <div class="mb-6 flex items-center gap-4">
               <div class="rounded-lg bg-green-500 p-3 text-white">
-                <Icon name="heroicons:presentation-chart-bar" class="h-6 w-6" />
+                <Icon
+                  name="heroicons:presentation-chart-bar"
+                  class="h-6 w-6"
+                />
               </div>
               <div>
-                <h3 class="text-xl font-semibold text-base-content">Performance</h3>
-                <p class="text-sm text-base-content/60">Real-time</p>
+                <h3 class="text-xl font-semibold text-base-content">
+                  Performance
+                </h3>
+                <p class="text-sm text-base-content/60">
+                  Real-time
+                </p>
               </div>
             </div>
             <div class="space-y-4">
@@ -110,7 +139,12 @@
                 <span class="font-semibold text-primary">99.9%</span>
               </div>
             </div>
-            <DButton variant="outline" size="sm" class="mt-6 w-full" @click="scrollToMonitoring">
+            <DButton
+              variant="outline"
+              size="sm"
+              class="mt-6 w-full"
+              @click="scrollToMonitoring"
+            >
               Monitor
             </DButton>
           </div>
@@ -124,7 +158,9 @@
 
           <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <div>
-              <h3 class="mb-4 text-lg font-semibold text-base-content">Model Parameters</h3>
+              <h3 class="mb-4 text-lg font-semibold text-base-content">
+                Model Parameters
+              </h3>
               <div class="space-y-4">
                 <div>
                   <label class="mb-2 block text-sm font-medium text-base-content/70">
@@ -137,26 +173,34 @@
                     max="0.1"
                     step="0.001"
                     class="w-full"
-                  />
+                  >
                   <span class="text-sm text-base-content/60">{{ config.learningRate }}</span>
                 </div>
                 <div>
                   <label class="mb-2 block text-sm font-medium text-base-content/70">
                     Batch Size
                   </label>
-                  <DSelect v-model="config.batchSize" :options="batchSizeOptions" />
+                  <DSelect
+                    v-model="config.batchSize"
+                    :options="batchSizeOptions"
+                  />
                 </div>
                 <div>
                   <label class="mb-2 block text-sm font-medium text-base-content/70">
                     Epochs
                   </label>
-                  <DInput v-model="config.epochs" type="number" />
+                  <DInput
+                    v-model="config.epochs"
+                    type="number"
+                  />
                 </div>
               </div>
             </div>
 
             <div>
-              <h3 class="mb-4 text-lg font-semibold text-base-content">Data Processing</h3>
+              <h3 class="mb-4 text-lg font-semibold text-base-content">
+                Data Processing
+              </h3>
               <div class="space-y-4">
                 <div class="flex items-center justify-between">
                   <span class="text-base-content/70">Data Augmentation</span>
@@ -164,7 +208,7 @@
                     v-model="config.dataAugmentation"
                     type="checkbox"
                     class="toggle toggle-primary"
-                  />
+                  >
                 </div>
                 <div class="flex items-center justify-between">
                   <span class="text-base-content/70">Normalization</span>
@@ -172,7 +216,7 @@
                     v-model="config.normalization"
                     type="checkbox"
                     class="toggle toggle-primary"
-                  />
+                  >
                 </div>
                 <div class="flex items-center justify-between">
                   <span class="text-base-content/70">Cross Validation</span>
@@ -180,14 +224,18 @@
                     v-model="config.crossValidation"
                     type="checkbox"
                     class="toggle toggle-primary"
-                  />
+                  >
                 </div>
               </div>
             </div>
           </div>
 
           <div class="mt-8 flex justify-center">
-            <DButton size="lg" variant="primary" @click="applyConfiguration">
+            <DButton
+              size="lg"
+              variant="primary"
+              @click="applyConfiguration"
+            >
               Apply Configuration
             </DButton>
           </div>
@@ -201,7 +249,9 @@
 
           <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <div>
-              <h3 class="mb-4 text-lg font-semibold text-base-content">Training Progress</h3>
+              <h3 class="mb-4 text-lg font-semibold text-base-content">
+                Training Progress
+              </h3>
               <div class="space-y-4">
                 <div class="flex justify-between">
                   <span class="text-base-content/70">Current Epoch</span>
@@ -224,14 +274,20 @@
             </div>
 
             <div>
-              <h3 class="mb-4 text-lg font-semibold text-base-content">System Resources</h3>
+              <h3 class="mb-4 text-lg font-semibold text-base-content">
+                System Resources
+              </h3>
               <div class="space-y-4">
                 <div>
                   <div class="mb-1 flex justify-between">
                     <span class="text-base-content/70">CPU Usage</span>
                     <span class="font-semibold">{{ cpuUsage }}%</span>
                   </div>
-                  <progress class="progress progress-info w-full" :value="cpuUsage" max="100" />
+                  <progress
+                    class="progress progress-info w-full"
+                    :value="cpuUsage"
+                    max="100"
+                  />
                 </div>
                 <div>
                   <div class="mb-1 flex justify-between">
@@ -249,7 +305,11 @@
                     <span class="text-base-content/70">GPU Usage</span>
                     <span class="font-semibold">{{ gpuUsage }}%</span>
                   </div>
-                  <progress class="progress progress-primary w-full" :value="gpuUsage" max="100" />
+                  <progress
+                    class="progress progress-primary w-full"
+                    :value="gpuUsage"
+                    max="100"
+                  />
                 </div>
               </div>
             </div>

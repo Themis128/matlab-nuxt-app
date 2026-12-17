@@ -6,80 +6,142 @@
   >
     <template #hero-actions>
       <span class="badge badge-primary badge-lg mb-4">
-        <Icon name="heroicons:chart-bar" class="h-3 w-3" />
+        <Icon
+          name="heroicons:chart-bar"
+          class="h-3 w-3"
+        />
         Analytics
       </span>
     </template>
 
     <!-- Enhanced Data Mining Dashboard -->
-    <ModernSection title="Data Overview" description="Key metrics and insights from your dataset">
+    <ModernSection
+      title="Data Overview"
+      description="Key metrics and insights from your dataset"
+    >
       <!-- Data Overview Cards -->
       <div class="mb-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <ModernCard hover-color="purple" class="group">
+        <ModernCard
+          hover-color="purple"
+          class="group"
+        >
           <div class="mb-6 flex items-center gap-4">
             <div class="rounded-xl bg-primary p-4 text-primary-content shadow-lg">
-              <Icon name="heroicons:server-stack" class="h-7 w-7" />
+              <Icon
+                name="heroicons:server-stack"
+                class="h-7 w-7"
+              />
             </div>
             <div>
-              <h3 class="text-xl font-bold text-base-content">Total Records</h3>
-              <p class="text-sm font-medium opacity-70">Dataset Size</p>
+              <h3 class="text-xl font-bold text-base-content">
+                Total Records
+              </h3>
+              <p class="text-sm font-medium opacity-70">
+                Dataset Size
+              </p>
             </div>
           </div>
           <div class="text-center">
-            <div class="mb-2 text-4xl font-extrabold text-base-content">2.4M</div>
-            <div class="text-sm font-semibold text-primary">+12% this month</div>
+            <div class="mb-2 text-4xl font-extrabold text-base-content">
+              2.4M
+            </div>
+            <div class="text-sm font-semibold text-primary">
+              +12% this month
+            </div>
           </div>
         </ModernCard>
 
-        <ModernCard hover-color="blue" class="group">
+        <ModernCard
+          hover-color="blue"
+          class="group"
+        >
           <div class="mb-6 flex items-center gap-4">
             <div class="rounded-xl bg-info p-4 text-info-content shadow-lg">
-              <Icon name="heroicons:chart-bar" class="h-7 w-7" />
+              <Icon
+                name="heroicons:chart-bar"
+                class="h-7 w-7"
+              />
             </div>
             <div>
-              <h3 class="text-xl font-bold text-base-content">Patterns Found</h3>
-              <p class="text-sm font-medium opacity-70">Discovered</p>
+              <h3 class="text-xl font-bold text-base-content">
+                Patterns Found
+              </h3>
+              <p class="text-sm font-medium opacity-70">
+                Discovered
+              </p>
             </div>
           </div>
           <div class="text-center">
-            <div class="mb-2 text-4xl font-extrabold text-base-content">147</div>
-            <div class="text-sm font-semibold text-info">+23 this week</div>
+            <div class="mb-2 text-4xl font-extrabold text-base-content">
+              147
+            </div>
+            <div class="text-sm font-semibold text-info">
+              +23 this week
+            </div>
           </div>
         </ModernCard>
 
-        <ModernCard hover-color="green" class="group">
+        <ModernCard
+          hover-color="green"
+          class="group"
+        >
           <div class="mb-6 flex items-center gap-4">
             <div
               class="rounded-xl bg-gradient-to-br from-green-500 to-green-600 p-4 text-white shadow-lg"
             >
-              <Icon name="heroicons:sparkles" class="h-7 w-7" />
+              <Icon
+                name="heroicons:sparkles"
+                class="h-7 w-7"
+              />
             </div>
             <div>
-              <h3 class="text-xl font-bold text-base-content">Clusters</h3>
-              <p class="text-sm font-medium opacity-70">Identified</p>
+              <h3 class="text-xl font-bold text-base-content">
+                Clusters
+              </h3>
+              <p class="text-sm font-medium opacity-70">
+                Identified
+              </p>
             </div>
           </div>
           <div class="text-center">
-            <div class="mb-2 text-4xl font-extrabold text-base-content">8</div>
-            <div class="text-sm font-semibold text-success">Optimal groups</div>
+            <div class="mb-2 text-4xl font-extrabold text-base-content">
+              8
+            </div>
+            <div class="text-sm font-semibold text-success">
+              Optimal groups
+            </div>
           </div>
         </ModernCard>
 
-        <ModernCard hover-color="orange" class="group">
+        <ModernCard
+          hover-color="orange"
+          class="group"
+        >
           <div class="mb-6 flex items-center gap-4">
             <div
               class="rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 p-4 text-white shadow-lg"
             >
-              <Icon name="heroicons:bolt" class="h-7 w-7" />
+              <Icon
+                name="heroicons:bolt"
+                class="h-7 w-7"
+              />
             </div>
             <div>
-              <h3 class="text-xl font-bold text-base-content">Anomalies</h3>
-              <p class="text-sm font-medium opacity-70">Detected</p>
+              <h3 class="text-xl font-bold text-base-content">
+                Anomalies
+              </h3>
+              <p class="text-sm font-medium opacity-70">
+                Detected
+              </p>
             </div>
           </div>
           <div class="text-center">
-            <div class="mb-2 text-4xl font-extrabold text-base-content">23</div>
-            <div class="text-sm font-semibold text-warning">Requires attention</div>
+            <div class="mb-2 text-4xl font-extrabold text-base-content">
+              23
+            </div>
+            <div class="text-sm font-semibold text-warning">
+              Requires attention
+            </div>
           </div>
         </ModernCard>
       </div>
@@ -87,19 +149,27 @@
 
     <!-- Data Mining Tools -->
     <div class="mb-16 rounded-2xl bg-base-100 p-8 shadow-lg">
-      <h2 class="mb-8 text-center text-2xl font-bold text-base-content">Data Mining Tools</h2>
+      <h2 class="mb-8 text-center text-2xl font-bold text-base-content">
+        Data Mining Tools
+      </h2>
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <div v-for="tool in dataMiningTools" :key="tool.id">
+        <div
+          v-for="tool in dataMiningTools"
+          :key="tool.id"
+        >
           <DCard
-            class="cursor-pointer p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+            class="cursor-pointer p-6 transition-all duration-300 hover:-translate-y-1"
           >
             <div class="text-center">
               <div
                 class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full"
                 :style="{ backgroundColor: tool.color }"
               >
-                <Icon :name="tool.icon" class="h-6 w-6 text-white" />
+                <Icon
+                  :name="tool.icon"
+                  class="h-6 w-6 text-white"
+                />
               </div>
               <h3 class="mb-2 text-lg font-semibold text-base-content">
                 {{ tool.name }}
@@ -112,15 +182,20 @@
                   <span class="text-base-content/60">Status</span>
                   <span
                     :class="tool.status === 'Active' ? 'text-success' : 'text-base-content/60'"
-                    >{{ tool.status }}</span
-                  >
+                  >{{ tool.status }}</span>
                 </div>
                 <div class="flex justify-between text-sm">
                   <span class="text-base-content/60">Last Run</span>
                   <span class="font-semibold text-base-content">{{ tool.lastRun }}</span>
                 </div>
               </div>
-              <DButton size="sm" variant="primary" class="mt-4 w-full"> Run Analysis </DButton>
+              <DButton
+                size="sm"
+                variant="primary"
+                class="mt-4 w-full"
+              >
+                Run Analysis
+              </DButton>
             </div>
           </DCard>
         </div>
@@ -130,7 +205,9 @@
     <!-- Pattern Discovery -->
     <div class="mb-16 grid grid-cols-1 gap-8 lg:grid-cols-2">
       <DCard class="p-6">
-        <h3 class="mb-4 text-lg font-semibold text-base-content">Frequent Patterns</h3>
+        <h3 class="mb-4 text-lg font-semibold text-base-content">
+          Frequent Patterns
+        </h3>
         <div class="space-y-4">
           <div
             v-for="pattern in frequentPatterns"
@@ -142,27 +219,36 @@
                 class="flex h-8 w-8 items-center justify-center rounded-full"
                 :style="{ backgroundColor: pattern.color }"
               >
-                <Icon :name="pattern.icon" class="h-4 w-4 text-white" />
+                <Icon
+                  :name="pattern.icon"
+                  class="h-4 w-4 text-white"
+                />
               </div>
               <div>
                 <div class="font-medium text-base-content">
                   {{ pattern.name }}
                 </div>
-                <div class="text-sm text-base-content/60">{{ pattern.frequency }}% occurrence</div>
+                <div class="text-sm text-base-content/60">
+                  {{ pattern.frequency }}% occurrence
+                </div>
               </div>
             </div>
             <div class="text-right">
               <div class="text-sm font-semibold text-base-content">
                 {{ pattern.support }}
               </div>
-              <div class="text-xs text-base-content/60">support</div>
+              <div class="text-xs text-base-content/60">
+                support
+              </div>
             </div>
           </div>
         </div>
       </DCard>
 
       <DCard class="p-6">
-        <h3 class="mb-4 text-lg font-semibold text-base-content">Association Rules</h3>
+        <h3 class="mb-4 text-lg font-semibold text-base-content">
+          Association Rules
+        </h3>
         <div class="space-y-4">
           <div
             v-for="rule in associationRules"
@@ -173,7 +259,10 @@
               <div class="font-medium text-base-content">
                 {{ rule.antecedent }}
               </div>
-              <Icon name="heroicons:arrow-right" class="h-4 w-4 text-base-content/40" />
+              <Icon
+                name="heroicons:arrow-right"
+                class="h-4 w-4 text-base-content/40"
+              />
               <div class="font-medium text-base-content">
                 {{ rule.consequent }}
               </div>
@@ -195,21 +284,27 @@
 
     <!-- Cluster Analysis -->
     <div
-      class="mb-16 rounded-2xl bg-gradient-to-br from-violet-50 to-purple-50 p-8 dark:from-violet-900/20 dark:to-purple-900/20"
+      class="mb-16 rounded-2xl border border-base-300 bg-base-100 p-8"
     >
       <h2 class="mb-8 text-center text-2xl font-bold text-base-content">
         Cluster Analysis Results
       </h2>
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <div v-for="cluster in clusters" :key="cluster.id">
+        <div
+          v-for="cluster in clusters"
+          :key="cluster.id"
+        >
           <DCard class="p-6">
             <div class="mb-4 text-center">
               <div
                 class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full"
                 :style="{ backgroundColor: cluster.color }"
               >
-                <Icon :name="cluster.icon" class="h-6 w-6 text-white" />
+                <Icon
+                  :name="cluster.icon"
+                  class="h-6 w-6 text-white"
+                />
               </div>
               <h3 class="text-lg font-semibold text-base-content">
                 {{ cluster.name }}
@@ -250,11 +345,19 @@
     <!-- Data Exploration -->
     <div class="rounded-2xl bg-white p-8 shadow-lg dark:bg-gray-800">
       <div class="mb-8 flex items-center justify-between">
-        <h2 class="text-2xl font-bold text-base-content">Interactive Data Explorer</h2>
+        <h2 class="text-2xl font-bold text-base-content">
+          Interactive Data Explorer
+        </h2>
         <div class="flex gap-4">
-          <DSelect v-model="selectedDataset" :options="datasetOptions" />
+          <DSelect
+            v-model="selectedDataset"
+            :options="datasetOptions"
+          />
           <DButton variant="primary">
-            <Icon name="i-heroicons-play" class="mr-2 h-4 w-4" />
+            <Icon
+              name="i-heroicons-play"
+              class="mr-2 h-4 w-4"
+            />
             Analyze
           </DButton>
         </div>
@@ -270,46 +373,91 @@
                 name="i-heroicons-chart-bar-square"
                 class="mx-auto mb-4 h-16 w-16 text-base-content/40"
               />
-              <h3 class="mb-2 text-lg font-semibold text-base-content">Data Visualization</h3>
-              <p class="text-base-content/70">Interactive charts and graphs will appear here</p>
+              <h3 class="mb-2 text-lg font-semibold text-base-content">
+                Data Visualization
+              </h3>
+              <p class="text-base-content/70">
+                Interactive charts and graphs will appear here
+              </p>
             </div>
           </div>
         </div>
 
         <div>
-          <h3 class="mb-4 text-lg font-semibold text-base-content">Dataset Statistics</h3>
+          <h3 class="mb-4 text-lg font-semibold text-base-content">
+            Dataset Statistics
+          </h3>
           <div class="space-y-4">
             <div class="rounded-lg bg-gray-50 p-3 dark:bg-gray-700">
-              <div class="mb-1 text-sm text-base-content/60">Total Features</div>
-              <div class="text-lg font-semibold text-base-content">24</div>
+              <div class="mb-1 text-sm text-base-content/60">
+                Total Features
+              </div>
+              <div class="text-lg font-semibold text-base-content">
+                24
+              </div>
             </div>
             <div class="rounded-lg bg-gray-50 p-3 dark:bg-gray-700">
-              <div class="mb-1 text-sm text-base-content/60">Missing Values</div>
-              <div class="text-lg font-semibold text-base-content">0.02%</div>
+              <div class="mb-1 text-sm text-base-content/60">
+                Missing Values
+              </div>
+              <div class="text-lg font-semibold text-base-content">
+                0.02%
+              </div>
             </div>
             <div class="rounded-lg bg-gray-50 p-3 dark:bg-gray-700">
-              <div class="mb-1 text-sm text-base-content/60">Data Quality Score</div>
-              <div class="text-lg font-semibold text-green-600">98.5%</div>
+              <div class="mb-1 text-sm text-base-content/60">
+                Data Quality Score
+              </div>
+              <div class="text-lg font-semibold text-green-600">
+                98.5%
+              </div>
             </div>
             <div class="rounded-lg bg-gray-50 p-3 dark:bg-gray-700">
-              <div class="mb-1 text-sm text-base-content/60">Last Updated</div>
-              <div class="text-sm font-semibold text-base-content">2 hours ago</div>
+              <div class="mb-1 text-sm text-base-content/60">
+                Last Updated
+              </div>
+              <div class="text-sm font-semibold text-base-content">
+                2 hours ago
+              </div>
             </div>
           </div>
 
           <div class="mt-6">
-            <h4 class="text-md mb-3 font-semibold text-base-content">Export Options</h4>
+            <h4 class="text-md mb-3 font-semibold text-base-content">
+              Export Options
+            </h4>
             <div class="space-y-2">
-              <DButton size="sm" variant="outline" class="w-full">
-                <Icon name="i-heroicons-document-arrow-down" class="mr-2 h-4 w-4" />
+              <DButton
+                size="sm"
+                variant="outline"
+                class="w-full"
+              >
+                <Icon
+                  name="i-heroicons-document-arrow-down"
+                  class="mr-2 h-4 w-4"
+                />
                 Export to CSV
               </DButton>
-              <DButton size="sm" variant="outline" class="w-full">
-                <Icon name="i-heroicons-code-bracket" class="mr-2 h-4 w-4" />
+              <DButton
+                size="sm"
+                variant="outline"
+                class="w-full"
+              >
+                <Icon
+                  name="i-heroicons-code-bracket"
+                  class="mr-2 h-4 w-4"
+                />
                 Export to JSON
               </DButton>
-              <DButton size="sm" variant="outline" class="w-full">
-                <Icon name="i-heroicons-presentation-chart-bar" class="mr-2 h-4 w-4" />
+              <DButton
+                size="sm"
+                variant="outline"
+                class="w-full"
+              >
+                <Icon
+                  name="i-heroicons-presentation-chart-bar"
+                  class="mr-2 h-4 w-4"
+                />
                 Generate Report
               </DButton>
             </div>

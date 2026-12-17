@@ -7,7 +7,10 @@
   >
     <template #hero-actions>
       <span class="badge badge-info badge-lg mb-4">
-        <Icon name="heroicons:cpu-chip" class="h-3 w-3" />
+        <Icon
+          name="heroicons:cpu-chip"
+          class="h-3 w-3"
+        />
         Machine Learning
       </span>
     </template>
@@ -19,7 +22,10 @@
     >
       <!-- Model Selection Cards -->
       <div class="mb-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <template v-for="model in models" :key="model.id">
+        <template
+          v-for="model in models"
+          :key="model.id"
+        >
           <ModernCard
             hover-color="blue"
             class="cursor-pointer transition-all duration-300"
@@ -31,7 +37,10 @@
                 class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl shadow-lg"
                 :class="model.color"
               >
-                <Icon :name="model.icon" class="h-7 w-7 text-white" />
+                <Icon
+                  :name="model.icon"
+                  class="h-7 w-7 text-white"
+                />
               </div>
               <h3 class="mb-2 text-xl font-bold text-base-content">
                 {{ model.name }}
@@ -69,8 +78,14 @@
           <table class="table w-full text-sm">
             <thead>
               <tr class="border-b border-base-300">
-                <th class="px-4 py-3 text-left font-semibold text-base-content">Metric</th>
-                <th v-for="model in selectedModels" :key="model.id" class="px-4 py-3 text-center">
+                <th class="px-4 py-3 text-left font-semibold text-base-content">
+                  Metric
+                </th>
+                <th
+                  v-for="model in selectedModels"
+                  :key="model.id"
+                  class="px-4 py-3 text-center"
+                >
                   <div class="font-semibold text-base-content">
                     {{ model.name }}
                   </div>
@@ -89,7 +104,11 @@
                 <td class="px-4 py-3 font-medium text-base-content">
                   {{ metric.label }}
                 </td>
-                <td v-for="model in selectedModels" :key="model.id" class="px-4 py-3 text-center">
+                <td
+                  v-for="model in selectedModels"
+                  :key="model.id"
+                  class="px-4 py-3 text-center"
+                >
                   <span :class="getMetricClass(getMetricValue(model, metric.key), metric.type)">
                     {{ formatMetric(getMetricValue(model, metric.key), metric.type) }}
                   </span>
@@ -103,9 +122,15 @@
       <!-- Visual Comparison Charts -->
       <div class="mb-16 grid grid-cols-1 gap-8 lg:grid-cols-2">
         <DCard class="p-6">
-          <h3 class="mb-4 text-lg font-semibold text-base-content">Accuracy Comparison</h3>
+          <h3 class="mb-4 text-lg font-semibold text-base-content">
+            Accuracy Comparison
+          </h3>
           <div class="space-y-3">
-            <div v-for="model in selectedModels" :key="model.id" class="flex items-center gap-3">
+            <div
+              v-for="model in selectedModels"
+              :key="model.id"
+              class="flex items-center gap-3"
+            >
               <div class="w-20 text-sm font-medium opacity-70">
                 {{ model.name }}
               </div>
@@ -124,9 +149,15 @@
         </DCard>
 
         <DCard class="p-6">
-          <h3 class="mb-4 text-lg font-semibold text-base-content">Training Time Comparison</h3>
+          <h3 class="mb-4 text-lg font-semibold text-base-content">
+            Training Time Comparison
+          </h3>
           <div class="space-y-3">
-            <div v-for="model in selectedModels" :key="model.id" class="flex items-center gap-3">
+            <div
+              v-for="model in selectedModels"
+              :key="model.id"
+              class="flex items-center gap-3"
+            >
               <div class="w-20 text-sm font-medium opacity-70">
                 {{ model.name }}
               </div>
@@ -149,17 +180,25 @@
       <div
         class="rounded-2xl bg-gradient-to-br from-green-50 to-blue-50 p-8 dark:from-green-900/20 dark:to-blue-900/20"
       >
-        <h2 class="mb-6 text-center text-2xl font-bold text-base-content">Recommended Models</h2>
+        <h2 class="mb-6 text-center text-2xl font-bold text-base-content">
+          Recommended Models
+        </h2>
 
         <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-          <template v-for="recommendation in recommendations" :key="recommendation.id">
+          <template
+            v-for="recommendation in recommendations"
+            :key="recommendation.id"
+          >
             <div class="rounded-lg bg-white p-6 shadow-sm dark:bg-gray-800">
               <div class="text-center">
                 <div
                   class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full"
                   :class="recommendation.badgeColor"
                 >
-                  <Icon :name="recommendation.icon" class="h-8 w-8 text-white" />
+                  <Icon
+                    :name="recommendation.icon"
+                    class="h-8 w-8 text-white"
+                  />
                 </div>
                 <h3 class="mb-2 text-lg font-semibold text-base-content">
                   {{ recommendation.title }}
@@ -176,9 +215,7 @@
                   </div>
                   <div class="text-sm">
                     <span class="opacity-70">Accuracy:</span>
-                    <span class="ml-1 font-semibold text-green-600"
-                      >{{ recommendation.accuracy }}%</span
-                    >
+                    <span class="ml-1 font-semibold text-green-600">{{ recommendation.accuracy }}%</span>
                   </div>
                 </div>
                 <DButton
@@ -248,7 +285,7 @@ const models = ref<Model[]>([
     accuracy: 94.7,
     trainingTime: '2.3 hrs',
     trainingTimeMinutes: 138,
-    color: 'bg-purple-500',
+    color: 'bg-primary',
     icon: 'i-heroicons-cpu-chip',
     precision: 0.947,
     recall: 0.932,
