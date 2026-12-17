@@ -22,11 +22,10 @@ jobs:
           node-version: '20'
           cache: npm
 
-      - name: Clean up npm modules and lock file
-        run: rm -rf node_modules package-lock.json
-
       - name: Install dependencies
-        run: npm install
+        # npm ci with the committed lockfile: reproducible, and avoids the npm
+        # arborist 'edgesOut' crash seen when re-resolving without a lockfile.
+        run: npm ci --no-audit --no-fund
 
       - name: Run unit tests
         run: npm run test:run
