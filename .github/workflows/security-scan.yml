@@ -134,17 +134,20 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Build Docker image
-        run: docker build -t matlab-app:latest .
+      - name: Setup Snyk CLI
+        uses: snyk/actions/setup@master
+
+      - name: Resolve base image tag from Dockerfile
+        id: img
+        run: |
+          ver=$(grep -oP '(?<=^ARG NODE_VERSION=)[0-9.]+' Dockerfile | head -1)
+          echo "image=node:${ver:-20.18.0}-slim" >> "$GITHUB_OUTPUT"
 
       - name: Run Snyk Container Scan
-        uses: snyk/actions/docker@master
         continue-on-error: true
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        with:
-          image: matlab-app:latest
-          args: --severity-threshold=high --fail-on=upgradable
+        run: snyk container test "${{ steps.img.outputs.image }}" --file=Dockerfile --severity-threshold=high --fail-on=upgradable
 
   security-summary:
     name: Security Scan Summary
