@@ -24,8 +24,8 @@
         {{ placeholder }}
       </option>
       <option
-        v-for="option in options"
-        :key="getOptionValue(option)"
+        v-for="(option, index) in options"
+        :key="getOptionKey(option, index)"
         :value="getOptionValue(option)"
       >
         {{ getOptionLabel(option) }}
@@ -94,5 +94,11 @@ const getOptionValue = (option: any): string | number | null => {
     return option[props.optionValue];
   }
   return option;
+};
+
+const getOptionKey = (option: any, index: number): string | number => {
+  const value = getOptionValue(option);
+  // Null is a valid option value but cannot identify a vnode key.
+  return value === null ? `option-${index}` : value;
 };
 </script>

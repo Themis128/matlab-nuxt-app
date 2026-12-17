@@ -122,7 +122,9 @@ jobs:
         run: snyk test --file=requirements.txt --severity-threshold=high --fail-on=upgradable
 
   container-scan:
-    name: Docker Container Scan
+    # The self-hosted runner has no Docker daemon. Keep this daemonless:
+    # scan the remote base image and let the dependency scans cover app packages.
+    name: Container Base Image Scan
     runs-on: [self-hosted, Linux, X64, matlab-nuxt-app]
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
@@ -143,11 +145,16 @@ jobs:
           ver=$(grep -oP '(?<=^ARG NODE_VERSION=)[0-9.]+' Dockerfile | head -1)
           echo "image=node:${ver:-20.18.0}-slim" >> "$GITHUB_OUTPUT"
 
-      - name: Run Snyk Container Scan
+      - name: Run Snyk Container Base Image Scan
         continue-on-error: true
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk container test "${{ steps.img.outputs.image }}" --file=Dockerfile --severity-threshold=high --fail-on=upgradable
+        run: >-
+          snyk container test "${{ steps.img.outputs.image }}"
+          --file=Dockerfile
+          --platform=linux/amd64
+          --severity-threshold=high
+          --fail-on=upgradable
 
   security-summary:
     name: Security Scan Summary
@@ -167,5 +174,5 @@ jobs:
           echo "- Node.js: ${{ needs.snyk-dependency-scan.result }}" >> $GITHUB_STEP_SUMMARY
           echo "- Python: ${{ needs.snyk-python-scan.result }}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "### Container Security" >> $GITHUB_STEP_SUMMARY
-          echo "- Status: ${{ needs.container-scan.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "### Container Base Image Security" >> $GITHUB_STEP_SUMMARY
+          echo "- Status: ${{ needs.container-scan.result }} (daemonless remote base-image scan)" >> $GITHUB_STEP_SUMMARY
