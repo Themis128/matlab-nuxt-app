@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { resolve, normalize } from 'path';
+import { resolve, normalize, sep } from 'path';
 
 /**
  * Path validation utility functions
@@ -12,7 +12,7 @@ function validatePath(pathToCheck: string, baseDir: string): string | null {
     const decoded = decodeURIComponent(pathToCheck);
     const resolved = resolve(baseDir, decoded);
     const normalized = normalize(resolved);
-    const normalizedBase = normalize(baseDir);
+    const normalizedBase = normalize(resolve(baseDir));
 
     if (!normalized.startsWith(normalizedBase)) {
       return null;
@@ -35,7 +35,7 @@ function validateFilePath(filePath: string, rootDir: string): string | null {
     const resolvedRoot = resolve(rootDir);
 
     // Ensure the resolved path is within the root directory
-    if (!resolved.startsWith(resolvedRoot + '/') && resolved !== resolvedRoot) {
+    if (!resolved.startsWith(resolvedRoot + sep) && resolved !== resolvedRoot) {
       return null;
     }
 
@@ -74,7 +74,7 @@ describe('Path Validation Functions', () => {
     it('should accept valid relative paths', () => {
       const result = validatePath('subfolder/file.txt', baseDir);
       expect(result).not.toBeNull();
-      expect(result).toContain('subfolder/file.txt');
+      expect(result).toContain(['subfolder', 'file.txt'].join(sep));
     });
 
     it('should reject path traversal with ..', () => {
