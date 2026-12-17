@@ -57,8 +57,10 @@ import {
 } from '@heroicons/vue/24/outline';
 import { onMounted, ref, watchEffect } from 'vue';
 
+type ThemePreference = 'light' | 'dark' | 'system';
+
 // Theme state
-const currentTheme = ref('system');
+const currentTheme = ref<ThemePreference>('system');
 const isDarkMode = ref(false);
 
 const options = [
@@ -71,7 +73,7 @@ const options = [
 // component only reads state and writes the preference.
 const { theme, preferences, setTheme } = useUI();
 
-const selectTheme = (newTheme: 'light' | 'dark' | 'system') => {
+const selectTheme = (newTheme: ThemePreference) => {
   if (typeof window === 'undefined') return;
 
   setTheme(newTheme);
@@ -86,8 +88,9 @@ const selectTheme = (newTheme: 'light' | 'dark' | 'system') => {
 
 // Kept for existing tests/e2e hooks: cycles light → dark → system.
 const toggleTheme = async () => {
-  const order: Array<'light' | 'dark' | 'system'> = ['light', 'dark', 'system'];
-  const next = order[(order.indexOf(currentTheme.value as never) + 1) % order.length];
+  const order: ThemePreference[] = ['light', 'dark', 'system'];
+  const currentIndex = order.indexOf(currentTheme.value);
+  const next = order[(currentIndex + 1) % order.length] ?? 'system';
   selectTheme(next);
 };
 

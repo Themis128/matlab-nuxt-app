@@ -7,10 +7,12 @@ import asyncio
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.append(str(Path(__file__).parent))
 
-async def test_pipeline_execution():
-    """Test the enhanced data pipeline execution"""
+async def run_pipeline_execution() -> bool:
+    """Run the enhanced data pipeline and report whether it succeeded."""
     print("=" * 60)
     print("TESTING PIPELINE EXECUTION")
     print("=" * 60)
@@ -99,9 +101,15 @@ async def test_pipeline_execution():
         traceback.print_exc()
         return False
 
+@pytest.mark.asyncio
+async def test_pipeline_execution():
+    """Exercise the enhanced data pipeline as a pytest-asyncio test."""
+    assert await run_pipeline_execution()
+
+
 def main():
     """Run pipeline execution test"""
-    success = asyncio.run(test_pipeline_execution())
+    success = asyncio.run(run_pipeline_execution())
 
     print("\n" + "=" * 60)
     if success:
