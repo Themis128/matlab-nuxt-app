@@ -147,12 +147,16 @@ export default defineNuxtConfig({
     },
   },
 
-  // Icon configuration
+  // Icon configuration — local bundle: @iconify-json/heroicons is installed,
+  // so SSR inlines SVGs at build time instead of fetching api.iconify.design
+  // at runtime (was thousands of failed network fetches under load).
   icon: {
     provider: 'iconify',
-    // @ts-ignore - serverBundle.enabled is valid but not in type definitions
     serverBundle: {
-      // Disable server bundle to avoid module loading issues
+      collections: ['heroicons'],
+    },
+    clientBundle: {
+      scan: true,
     },
   },
 
