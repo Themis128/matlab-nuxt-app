@@ -196,14 +196,12 @@ export default defineNuxtConfig({
           // Apply the stored theme override to <meta name="color-scheme">
           // before first paint to avoid a flash of the wrong scheme.
           innerHTML:
-            "try{var t=localStorage.getItem('ui-theme');var m=document.querySelector('meta[name=\"color-scheme\"]');if(m){m.content=(t==='dark'||t==='light')?t:'light dark';}}catch(e){}",
+            "try{var t=localStorage.getItem('nuxt-color-mode');var m=document.querySelector('meta[name=\"color-scheme\"]');if(m){m.content=(t==='dark'||t==='light')?t:'light dark';}}catch(e){}",
         },
       ],
       link: [
-        // Canonical URL (will be set dynamically per page)
-        // Favicon - using data URI to avoid 404 error
-        // Favicon temporarily removed to debug HTML parsing issue
-        // { rel: 'icon', type: 'image/svg+xml', href: 'data:image/svg+xml,...' },
+        { rel: 'icon', type: 'image/png', href: '/brand/cloud-icon.png' },
+        { rel: 'apple-touch-icon', href: '/brand/cloud-icon.png' },
         // Cloudless brand fonts: Instrument Sans (headings), Work Sans (body), Geist Mono (code)
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },

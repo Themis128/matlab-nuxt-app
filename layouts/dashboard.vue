@@ -10,11 +10,7 @@
               <Icon name="heroicons:bars-3" class="h-6 w-6" />
             </button>
             <div class="flex items-center gap-2">
-              <img
-                src="/brand/profile-logo.jpg"
-                alt=""
-                class="h-9 w-9 rounded-full object-cover ring-2 ring-primary/30"
-              />
+              <BrandLogo :size="26" />
               <div>
                 <div class="text-lg font-bold text-base-content">Mobile Price Intelligence</div>
                 <div class="text-xs opacity-70">Dashboard</div>

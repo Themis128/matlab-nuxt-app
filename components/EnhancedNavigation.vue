@@ -19,13 +19,7 @@
             }
           "
         >
-          <div class="relative">
-            <img
-              src="/brand/profile-logo.jpg"
-              alt=""
-              class="h-9 w-9 rounded-full object-cover ring-2 ring-primary/30 transition-transform duration-200 group-hover:scale-110"
-            >
-          </div>
+          <BrandLogo :size="28" />
           <div class="flex flex-col">
             <span class="text-lg font-bold text-base-content sm:text-xl">
               {{ t('common.app.name') }}

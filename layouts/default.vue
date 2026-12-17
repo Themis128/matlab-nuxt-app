@@ -55,11 +55,7 @@
           <!-- Company Info -->
           <div class="md:col-span-2">
             <div class="mb-4 flex items-center gap-3">
-              <img
-                src="/brand/profile-logo.jpg"
-                alt=""
-                class="h-9 w-9 rounded-full object-cover ring-2 ring-primary/30"
-              >
+              <BrandLogo :size="28" />
               <div>
                 <div class="text-lg font-bold text-primary">
                   Mobile Price Intelligence
@@ -163,7 +159,14 @@
           <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div class="text-center md:text-left text-base-content opacity-70">
               <p class="text-sm">
-                © {{ currentYear }} Mobile Price Intelligence. All rights reserved.
+                © {{ currentYear }}
+                <a
+                  href="https://cloudless.gr"
+                  target="_blank"
+                  rel="noopener"
+                  class="font-medium text-primary hover:underline"
+                >Cloudless</a>
+                — Mobile Price Intelligence. All rights reserved.
               </p>
               <p class="mt-1 text-xs">
                 Built with scikit-learn • XGBoost • FastAPI • Nuxt
