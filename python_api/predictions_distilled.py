@@ -4,10 +4,10 @@ Clean Distilled Model Prediction Endpoint
 
 Production-ready distilled decision tree with NO data leakage.
 
-Performance (clean features):
-- 12× faster than GBM teacher
-- 97.6% smaller (14.5 KB vs 605.5 KB)
-- 71.1% accuracy retention (RMSE $32k vs $25k teacher)
+Performance (clean features, retrained 2026-12):
+- Sub-millisecond inference (depth-8 decision tree)
+- ~8.7 KB model size
+- 79% accuracy retention vs GBM teacher (RMSE $240 vs $199, R² 0.72)
 
 Features (18 clean, leakage removed):
 - 5 base: RAM, Battery, Screen, Weight, Year

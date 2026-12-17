@@ -1,6 +1,6 @@
 """
 FastAPI endpoints for distilled model predictions
-Production-ready endpoint: 10x faster, 98% smaller, 100% accuracy retention
+Production-ready endpoint: sub-ms inference, ~8.7 KB model, 79% teacher retention
 """
 
 from typing import Optional
@@ -75,10 +75,10 @@ async def predict_price_distilled_endpoint(request: DistilledPriceRequest):
     """
     Predict mobile price using distilled decision tree model
 
-    **Performance:**
-    - 10x faster than teacher GBM (0.069ms vs 0.694ms)
-    - 98% smaller model size (7.8 KB vs 446 KB)
-    - 100% accuracy retention (identical RMSE)
+    **Performance (retrained 2026-12, clean features):**
+    - Sub-millisecond inference (depth-8 decision tree)
+    - ~8.7 KB model size
+    - 79% accuracy retention vs GBM teacher (RMSE $240 vs $199, R² 0.72)
 
     **Example:**
     ```json
@@ -120,10 +120,10 @@ async def predict_price_distilled_endpoint(request: DistilledPriceRequest):
             predicted_price=predicted,
             scale_warning=scale_warning,
             model=result["model"],
-            speedup="10x faster than GBM teacher",
-            accuracy_retention="100% (identical RMSE)",
-            model_size="7.8 KB (98% smaller)",
-            latency_ms="0.069ms average",
+            speedup="sub-millisecond inference (depth-8 tree)",
+            accuracy_retention="79% (RMSE $240 vs $199 teacher, R2 0.72)",
+            model_size="8.7 KB",
+            latency_ms="<1ms",
             features_used=result.get("features_used", 18),
             leakage_removed=result.get("leakage_removed", True),
         )
