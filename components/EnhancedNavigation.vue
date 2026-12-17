@@ -10,7 +10,7 @@
         <!-- Logo Section -->
         <NuxtLink
           to="/"
-          class="group -m-2 flex items-center gap-3 rounded-lg p-2 transition-all duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2"
+          class="group -m-2 flex items-center gap-3 rounded-lg p-2 transition-all duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           :aria-label="t('common.app.name')"
           style="pointer-events: auto; z-index: 10; cursor: pointer"
           @click="
@@ -24,16 +24,11 @@
               src="/brand/profile-logo.jpg"
               alt=""
               class="h-9 w-9 rounded-full object-cover ring-2 ring-primary/30 transition-transform duration-200 group-hover:scale-110"
-            />
+            >
           </div>
           <div class="flex flex-col">
-            <span
-              class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-lg font-bold text-transparent sm:text-xl"
-            >
+            <span class="text-lg font-bold text-base-content sm:text-xl">
               {{ t('common.app.name') }}
-            </span>
-            <span class="-mt-1 text-xs text-base-content/60">
-              {{ t('common.app.tagline') }}
             </span>
           </div>
         </NuxtLink>
@@ -53,7 +48,7 @@
               class="input w-full rounded-xl bg-base-200/50 py-2.5 pl-10 pr-16 text-sm transition-all duration-200 focus:border-primary focus:bg-base-100 focus:ring-2 focus:ring-primary/20"
               :aria-label="t('common.actions.search')"
               @keyup.enter="performSearch"
-            />
+            >
             <div
               class="absolute right-3 top-1/2 hidden -translate-y-1/2 text-xs text-gray-400 sm:block"
             >
@@ -77,7 +72,10 @@
               aria-label="Navigation Home"
               data-testid="nav-home-link"
             >
-              <Icon name="heroicons:home" class="h-5 w-5" />
+              <Icon
+                name="heroicons:home"
+                class="h-5 w-5"
+              />
               <span class="hidden xl:inline">{{ t('common.navigation.home') }}</span>
             </NuxtLink>
 
@@ -87,7 +85,10 @@
               :class="{ 'nav-button-active': route.path === '/search' }"
               :aria-label="t('common.navigation.search')"
             >
-              <Icon name="heroicons:funnel" class="h-5 w-5" />
+              <Icon
+                name="heroicons:funnel"
+                class="h-5 w-5"
+              />
               <span class="hidden xl:inline">{{ t('common.navigation.search') }}</span>
             </NuxtLink>
 
@@ -97,7 +98,10 @@
               :class="{ 'nav-button-active': route.path === '/compare' }"
               :aria-label="t('common.navigation.compare')"
             >
-              <Icon name="heroicons:scale" class="h-5 w-5" />
+              <Icon
+                name="heroicons:scale"
+                class="h-5 w-5"
+              />
               <span class="hidden xl:inline">{{ t('common.navigation.compare') }}</span>
             </NuxtLink>
           </div>
@@ -105,17 +109,32 @@
           <!-- Secondary Navigation (More Tools) -->
           <div class="flex items-center gap-1 border-l border-base-300 pl-2">
             <div class="dropdown dropdown-end">
-              <label tabindex="0" class="btn btn-ghost btn-sm nav-button">
+              <label
+                tabindex="0"
+                class="btn btn-ghost btn-sm nav-button"
+              >
                 <span class="hidden xl:inline">{{ t('common.navigation.tools') }}</span>
-                <Icon name="heroicons:chevron-down" class="ml-1 h-4 w-4" />
+                <Icon
+                  name="heroicons:chevron-down"
+                  class="ml-1 h-4 w-4"
+                />
               </label>
               <ul
                 tabindex="0"
                 class="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow"
               >
-                <li v-for="item in secondaryNavItems" :key="item.label">
-                  <NuxtLink :to="item.to" class="nav-button">
-                    <Icon :name="item.icon" class="h-5 w-5" />
+                <li
+                  v-for="item in secondaryNavItems"
+                  :key="item.label"
+                >
+                  <NuxtLink
+                    :to="item.to"
+                    class="nav-button"
+                  >
+                    <Icon
+                      :name="item.icon"
+                      class="h-5 w-5"
+                    />
                     {{ item.label }}
                   </NuxtLink>
                 </li>
@@ -124,17 +143,53 @@
           </div>
 
           <!-- User Actions -->
-          <div class="ml-2 flex items-center gap-2 border-l border-base-300 pl-3">
+          <div class="ml-2 flex items-center gap-1 border-l border-base-300 pl-3">
             <NotificationDropdown />
-            <LanguageSwitcher />
-            <button
-              class="btn btn-ghost btn-sm nav-button"
-              :aria-label="t('common.navigation.settings')"
-              @click="openPreferences"
-            >
-              <Icon name="heroicons:cog-6-tooth" class="h-5 w-5" />
-            </button>
             <ThemeToggle />
+            <div class="dropdown dropdown-end">
+              <label
+                tabindex="0"
+                class="btn btn-ghost btn-sm nav-button"
+                :aria-label="t('common.navigation.settings')"
+              >
+                <Icon
+                  name="heroicons:cog-6-tooth"
+                  class="h-5 w-5"
+                />
+              </label>
+              <ul
+                tabindex="0"
+                class="dropdown-content menu bg-base-100 rounded-box z-[1] w-56 border border-base-300 p-2 shadow-lg"
+              >
+                <li class="menu-title">
+                  <span>{{ t('common.navigation.settings') }}</span>
+                </li>
+                <li>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-2">
+                      <Icon
+                        name="heroicons:language"
+                        class="h-5 w-5"
+                      />
+                      {{ t('common.labels.selectLanguage') }}
+                    </span>
+                    <LanguageSwitcher />
+                  </div>
+                </li>
+                <li>
+                  <button
+                    class="flex items-center gap-2"
+                    @click="openPreferences"
+                  >
+                    <Icon
+                      name="heroicons:adjustments-horizontal"
+                      class="h-5 w-5"
+                    />
+                    {{ t('common.navigation.settings') }}
+                  </button>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -148,15 +203,6 @@
             :aria-label="mobileSearchOpen ? t('common.actions.close') : t('common.actions.search')"
             @click="toggleMobileSearch"
           />
-
-          <!-- Notifications (Mobile) -->
-          <NotificationDropdown />
-
-          <!-- Language Switcher (Mobile) -->
-          <LanguageSwitcher />
-
-          <!-- Theme Toggle (Mobile) -->
-          <ThemeToggle />
 
           <!-- Mobile Menu Toggle -->
           <DButton
@@ -184,7 +230,10 @@
         leave-from-class="opacity-100 translate-y-0"
         leave-to-class="opacity-0 -translate-y-2"
       >
-        <div v-if="mobileSearchOpen" class="pb-4 md:hidden">
+        <div
+          v-if="mobileSearchOpen"
+          class="pb-4 md:hidden"
+        >
           <div class="relative">
             <Icon
               name="heroicons:magnifying-glass"
@@ -199,7 +248,7 @@
               class="input w-full rounded-lg bg-base-200 py-3 pl-10 pr-4 text-base focus:border-primary focus:ring-2 focus:ring-primary/20"
               :aria-label="t('common.actions.search')"
               @keyup.enter="performSearch"
-            />
+            >
           </div>
         </div>
       </Transition>
@@ -224,13 +273,20 @@
           <div class="mb-4 border-b border-base-300 pb-4">
             <div class="flex items-center gap-3 px-2">
               <div
-                class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-purple-500 to-blue-600"
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-content"
               >
-                <Icon name="heroicons:user" class="h-5 w-5 text-white" />
+                <Icon
+                  name="heroicons:device-phone-mobile"
+                  class="h-5 w-5"
+                />
               </div>
               <div>
-                <div class="font-medium text-base-content">MATLAB Analytics</div>
-                <div class="text-sm text-base-content/60">Deep Learning Platform</div>
+                <div class="font-medium text-base-content">
+                  {{ t('common.app.name') }}
+                </div>
+                <div class="text-sm text-base-content/60">
+                  {{ t('common.app.tagline') }}
+                </div>
               </div>
             </div>
           </div>
@@ -248,7 +304,10 @@
               role="menuitem"
               @click="closeMobileMenu"
             >
-              <Icon :name="item.icon" class="h-5 w-5" />
+              <Icon
+                :name="item.icon"
+                class="h-5 w-5"
+              />
               {{ item.label }}
             </NuxtLink>
           </div>
@@ -266,7 +325,10 @@
               role="menuitem"
               @click="closeMobileMenu"
             >
-              <Icon :name="item.icon" class="h-5 w-5" />
+              <Icon
+                :name="item.icon"
+                class="h-5 w-5"
+              />
               {{ item.label }}
             </NuxtLink>
           </div>
@@ -276,12 +338,28 @@
             <h3 class="px-2 text-xs font-semibold uppercase tracking-wider text-base-content/50">
               {{ t('common.navigation.quickActions') }}
             </h3>
+            <div class="flex items-center justify-between rounded-lg px-3 py-2">
+              <span class="flex items-center gap-2 font-medium">
+                <Icon
+                  name="heroicons:language"
+                  class="h-5 w-5"
+                />
+                {{ t('common.labels.selectLanguage') }}
+              </span>
+              <div class="flex items-center gap-1">
+                <LanguageSwitcher />
+                <ThemeToggle />
+              </div>
+            </div>
             <button
               class="btn btn-ghost btn-block justify-start mobile-nav-item"
               role="menuitem"
               @click="openPreferences"
             >
-              <Icon name="heroicons:cog-6-tooth" class="h-5 w-5" />
+              <Icon
+                name="heroicons:cog-6-tooth"
+                class="h-5 w-5"
+              />
               {{ t('common.navigation.settings') }}
             </button>
             <button
@@ -289,7 +367,10 @@
               role="menuitem"
               @click="openHelp"
             >
-              <Icon name="heroicons:question-mark-circle" class="h-5 w-5" />
+              <Icon
+                name="heroicons:question-mark-circle"
+                class="h-5 w-5"
+              />
               {{ t('common.navigation.help') }}
             </button>
           </div>
@@ -537,19 +618,19 @@ onUnmounted(() => {
 }
 
 .nav-button:hover {
-  background-color: hsl(var(--b2));
+  background-color: var(--color-base-200);
 }
 
 .nav-button:focus {
   outline: none;
   box-shadow:
-    0 0 0 2px rgba(147, 51, 234, 0.5),
-    0 0 0 4px rgba(147, 51, 234, 0.2);
+    0 0 0 2px color-mix(in oklab, var(--color-primary) 50%, transparent),
+    0 0 0 4px color-mix(in oklab, var(--color-primary) 20%, transparent);
 }
 
 .nav-button-active {
-  background-color: hsl(var(--p) / 0.2);
-  color: hsl(var(--p));
+  background-color: color-mix(in oklab, var(--color-primary) 15%, transparent);
+  color: var(--color-primary);
 }
 
 .nav-dropdown :deep(.dropdown-menu) {
@@ -584,13 +665,13 @@ onUnmounted(() => {
 }
 
 .mobile-nav-item:hover {
-  background-color: hsl(var(--b2));
+  background-color: var(--color-base-200);
 }
 
 /* Search input focus styles */
 input:focus {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(147, 51, 234, 0.2);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-primary) 25%, transparent);
 }
 
 /* Smooth transitions - only for navigation elements */
