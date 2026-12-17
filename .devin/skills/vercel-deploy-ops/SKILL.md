@@ -120,3 +120,25 @@ npx vue-tsc --noEmit     # optional; typecheck was historically broken, don't bl
 - **`/api/advanced/predict` sklearn_* types delegate** to `predictions_sklearn` (packaged-dict pkls + real feature pipeline). xgboost/ensemble/currency still return mock fallback — their 60-feature spec (one-hot company ×19 + regional price ratios) is not recoverable at inference.
 - **ram/battery sklearn models expect 60 features** (one-hot company + price_india/china/pakistan ratios unavailable at inference) → they stay on heuristic fallback. Known limitation, not a regression.
 - **Algolia `/api/algolia/search` 500s** — `ALGOLIA_*` credentials never configured on Vercel; UI gates on `algoliaAppId` so users don't hit it. Pre-existing.
+
+## Production deploys — the manual-alias procedure (verified 2026-12-17)
+
+The project's production branch in Vercel is still bound to the retired
+`claude/fix-issues-*` branch, so merges to `main` build as **preview**
+(`target: null`) and can NOT be promoted (`422 unprocessable_entity` —
+"You can promote only deployments with target production"). There is no
+`productionBranch` field in `update_project`; the reliable path is moving
+the production alias directly:
+
+1. `open_deployments` (or `list_deployments`) → find the READY merge-sha
+   deployment on branch `main`.
+2. `assign_alias` with `id` = the deployment id, `requestBody` =
+   `{"alias": "matlab-nuxt-app.vercel.app"}` — the alias moves off the old
+   deployment atomically.
+3. Verify: `curl https://matlab-nuxt-app.vercel.app/` serves the new
+   content within seconds (CDN alias swap, no rebuild).
+
+Permanent fix (one human click in the dashboard, no API path found):
+Project Settings → Git → Production Branch → `main`. After that, merges to
+`main` build with `target: production` and the manual alias step is no
+longer needed.
