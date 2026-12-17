@@ -98,7 +98,7 @@ const getOptionValue = (option: any): string | number | null => {
 
 const getOptionKey = (option: any, index: number): string | number => {
   const value = getOptionValue(option);
-  // Null/undefined are valid option values but cannot identify a vnode key.
-  return value === null || value === undefined ? `option-${index}` : value;
+  // Null is a valid option value but cannot identify a vnode key.
+  return value === null ? `option-${index}` : value;
 };
 </script>
