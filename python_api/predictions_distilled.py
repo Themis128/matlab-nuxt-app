@@ -299,7 +299,7 @@ class DistilledPredictor:
 
         elif feat_name == "temporal_decay":
             if "year" in input_data:
-                age_months = (2025 - input_data["year"]) * 12
+                age_months = max(0, (2025 - input_data["year"]) * 12)
                 return float(np.exp(-age_months / 24))
 
         elif feat_name.endswith("_weight_ratio"):

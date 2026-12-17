@@ -128,7 +128,7 @@ def _predict_currency(request, model_type: str) -> Optional[float]:
         weight,
         front_camera,
         back_camera,
-        2025.0 - year,                       # phone_age
+        max(0.0, 2025.0 - year),              # phone_age (clamped: 2026+ phones are "new")
         ram / (battery / 1000.0),            # ram_battery_ratio
         screen / (weight / 100.0),           # screen_weight_ratio
         front_camera + back_camera,          # total_camera
@@ -176,7 +176,7 @@ class AdvancedPredictionRequest(BaseModel):
     battery: float = Field(..., description="Battery capacity in mAh", ge=2000, le=7000)
     screen: float = Field(..., description="Screen size in inches", ge=4, le=8)
     weight: float = Field(..., description="Weight in grams", ge=100, le=300)
-    year: int = Field(..., description="Launch year", ge=2020, le=2025)
+    year: int = Field(..., description="Launch year", ge=2020, le=2030)
     company: str = Field(..., description="Company name")
     front_camera: Optional[float] = Field(None, description="Front camera in MP", ge=0, le=100)
     back_camera: Optional[float] = Field(None, description="Back camera in MP", ge=0, le=200)
