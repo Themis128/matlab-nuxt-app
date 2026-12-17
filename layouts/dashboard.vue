@@ -16,7 +16,7 @@
                 class="h-9 w-9 rounded-full object-cover ring-2 ring-primary/30"
               />
               <div>
-                <div class="text-lg font-bold text-base-content">ML Analytics</div>
+                <div class="text-lg font-bold text-base-content">Mobile Price Intelligence</div>
                 <div class="text-xs opacity-70">Dashboard</div>
               </div>
             </div>

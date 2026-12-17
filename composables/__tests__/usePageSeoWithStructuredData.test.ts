@@ -17,7 +17,7 @@ describe('usePageSeoWithStructuredData', () => {
     // Mock useRuntimeConfig globally
     vi.stubGlobal('useRuntimeConfig', () => ({
       public: {
-        siteUrl: 'https://matlab-analytics.com',
+        siteUrl: 'https://matlab-nuxt-app.vercel.app',
       },
     }));
 

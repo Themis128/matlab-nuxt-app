@@ -8,7 +8,7 @@ const mockUseRoute = vi.fn(() => ({
 }));
 const mockUseRuntimeConfig = vi.fn(() => ({
   public: {
-    siteUrl: 'https://matlab-analytics.com',
+    siteUrl: 'https://matlab-nuxt-app.vercel.app',
   },
 }));
 
@@ -39,7 +39,7 @@ describe('usePageSeo', () => {
     mockUseRoute.mockReturnValue({ path: '/test-page' });
     mockUseRuntimeConfig.mockReturnValue({
       public: {
-        siteUrl: 'https://matlab-analytics.com',
+        siteUrl: 'https://matlab-nuxt-app.vercel.app',
       },
     });
   });
@@ -73,7 +73,7 @@ describe('usePageSeo', () => {
       description: 'Product page',
     });
 
-    expect(result.url).toBe('https://matlab-analytics.com/products');
+    expect(result.url).toBe('https://matlab-nuxt-app.vercel.app/products');
   });
 
   it('should use provided URL if given', () => {
@@ -93,7 +93,7 @@ describe('usePageSeo', () => {
       image: '/images/test.jpg',
     });
 
-    expect(result.image).toBe('https://matlab-analytics.com/images/test.jpg');
+    expect(result.image).toBe('https://matlab-nuxt-app.vercel.app/images/test.jpg');
   });
 
   it('should use absolute image URL as-is', () => {
@@ -112,7 +112,7 @@ describe('usePageSeo', () => {
       description: 'Test',
     });
 
-    expect(result.image).toBe('https://matlab-analytics.com/og-image.jpg');
+    expect(result.image).toBe('https://matlab-nuxt-app.vercel.app/og-image.jpg');
   });
 
   it('should include keywords in meta tags', () => {

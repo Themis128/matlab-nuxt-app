@@ -26,7 +26,13 @@ export function useUI() {
   // Reactive state
   const currentLocale = ref('en');
   const localeLoading = ref(false);
-  const theme = ref<'light' | 'dark' | 'system'>('system');
+  // Theme preference is owned by @nuxtjs/color-mode (SSR-correct, persisted,
+  // system-watch reactive) — delegating keeps every consumer on one truth
+  // instead of the per-call refs that previously split the DOM state.
+  const colorMode = useColorMode();
+  const theme = computed<'light' | 'dark' | 'system'>(
+    () => (colorMode.preference as 'light' | 'dark' | 'system') || 'system'
+  );
   const sidebarOpen = ref(false);
 
   // Available locales
@@ -113,35 +119,19 @@ export function useUI() {
     }
   };
 
-  /**
-   * Resolve a theme preference to the effective theme. 'system' maps to the
-   * OS preference — data-theme only understands 'light'/'dark'.
-   */
-  const resolveTheme = (t: 'light' | 'dark' | 'system'): 'light' | 'dark' => {
-    if (t !== 'system') return t;
-    if (typeof window === 'undefined') return 'light';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  };
-
-  const resolvedTheme = computed(() => resolveTheme(theme.value));
+  // color-mode resolves 'system' against the OS preference reactively and
+  // maintains data-theme + the dark class on <html> itself.
+  const resolvedTheme = computed(() => colorMode.value as 'light' | 'dark');
 
   /**
    * Set theme
    */
   const setTheme = (newTheme: 'light' | 'dark' | 'system') => {
-    theme.value = newTheme;
+    // Single write — color-mode persists (nuxt-color-mode key), applies
+    // data-theme/class reactively, and tracks OS changes for 'system'.
+    colorMode.preference = newTheme;
 
     if (typeof window !== 'undefined') {
-      localStorage.setItem('ui-theme', newTheme);
-
-      // Apply theme to document
-      const root = document.documentElement;
-      const resolved = resolveTheme(newTheme);
-      root.classList.toggle('dark', resolved === 'dark');
-      // DaisyUI theme vars are declared on [data-theme='light'|'dark'] — the
-      // literal 'system' matches neither and leaves every --color-* unset.
-      root.setAttribute('data-theme', resolved);
-
       // Reflect the override in <meta name="color-scheme"> so CSS color-scheme
       // (and native UI) follows it; 'light dark' means "follow the system".
       let colorSchemeMeta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
@@ -167,11 +157,15 @@ export function useUI() {
   const initialize = async () => {
     await initializeLocale();
 
-    // Load theme from localStorage
+    // One-time migration: the pre-unification theme key. color-mode's own
+    // storage is authoritative afterwards.
     if (typeof window !== 'undefined') {
-      const savedTheme = localStorage.getItem('ui-theme') as 'light' | 'dark' | 'system' | null;
-      if (savedTheme) {
-        setTheme(savedTheme);
+      const legacyTheme = localStorage.getItem('ui-theme') as 'light' | 'dark' | 'system' | null;
+      if (legacyTheme) {
+        if (!localStorage.getItem('nuxt-color-mode')) {
+          setTheme(legacyTheme);
+        }
+        localStorage.removeItem('ui-theme');
       }
     }
   };
@@ -219,7 +213,7 @@ export function useUI() {
     setStorageFilters: () => {},
     toggleBrandFilter: () => {},
     resetPreferences: () => {
-      theme.value = 'system';
+      setTheme('system');
       currentLocale.value = 'en';
     },
 

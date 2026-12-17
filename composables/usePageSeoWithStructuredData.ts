@@ -13,7 +13,7 @@ import {
  */
 export const usePageSeoWithStructuredData = (options: PageSeoWithStructuredDataOptions) => {
   const config = useRuntimeConfig();
-  const siteUrl = (config.public?.siteUrl as string) || 'https://matlab-analytics.com';
+  const siteUrl = (config.public?.siteUrl as string) || 'https://matlab-nuxt-app.vercel.app';
 
   // Set basic SEO meta tags
   const seoResult = usePageSeo(options);

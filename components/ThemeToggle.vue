@@ -67,51 +67,16 @@ const options = [
   { value: 'system' as const, label: 'System', icon: ComputerDesktopIcon },
 ];
 
-// 'system' is a preference, not a theme — [data-theme='light'|'dark'] selectors
-// match only resolved values, so resolve before writing.
-const applyThemeToDocument = (theme: string) => {
-  if (typeof window === 'undefined') return; // Skip on server
-
-  const resolved =
-    theme === 'system'
-      ? window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light'
-      : theme;
-
-  document.documentElement.setAttribute('data-theme', resolved);
-
-  if (resolved === 'dark') {
-    document.documentElement.classList.add('dark');
-  } else {
-    document.documentElement.classList.remove('dark');
-  }
-};
-
-// Nuxt 4: Use unified UI composable (auto-imported)
+// DOM application is owned by @nuxtjs/color-mode through useUI — this
+// component only reads state and writes the preference.
 const { theme, preferences, setTheme } = useUI();
 
 const selectTheme = (newTheme: 'light' | 'dark' | 'system') => {
   if (typeof window === 'undefined') return;
 
-  try {
-    setTheme(newTheme);
-    const resolvedTheme = theme.value;
-    applyThemeToDocument(resolvedTheme);
-    currentTheme.value = newTheme;
-    isDarkMode.value = resolvedTheme === 'dark';
-  } catch {
-    // Fallback: apply directly to the DOM
-    applyThemeToDocument(newTheme);
-    const resolved =
-      newTheme === 'system'
-        ? window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light'
-        : newTheme;
-    currentTheme.value = newTheme;
-    isDarkMode.value = resolved === 'dark';
-  }
+  setTheme(newTheme);
+  currentTheme.value = newTheme;
+  isDarkMode.value = theme.value === 'dark';
 
   // Close the dropdown (DaisyUI dropdowns close on focus loss)
   if (typeof document !== 'undefined') {
@@ -131,20 +96,12 @@ const initializeTheme = async () => {
   if (typeof window === 'undefined') return;
 
   try {
-    const storeTheme = preferences.value.theme;
-    const resolvedTheme = theme.value;
-
-    currentTheme.value = storeTheme;
-    isDarkMode.value = resolvedTheme === 'dark';
-    applyThemeToDocument(resolvedTheme);
+    currentTheme.value = preferences.value.theme;
+    isDarkMode.value = theme.value === 'dark';
 
     watchEffect(() => {
-      const newStoreTheme = preferences.value.theme;
-      const newResolvedTheme = theme.value;
-
-      currentTheme.value = newStoreTheme;
-      isDarkMode.value = newResolvedTheme === 'dark';
-      applyThemeToDocument(newResolvedTheme);
+      currentTheme.value = preferences.value.theme;
+      isDarkMode.value = theme.value === 'dark';
     });
 
     // Expose toggleTheme to window for testing
@@ -153,13 +110,11 @@ const initializeTheme = async () => {
     }
   } catch {
     const logger = useSentryLogger();
-    logger.warn('Theme composable not available, using fallback theme detection', {
+    logger.warn('Theme composable not available, using system theme detection', {
       component: 'ThemeToggle',
     });
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     currentTheme.value = 'system';
-    isDarkMode.value = prefersDark;
-    applyThemeToDocument(prefersDark ? 'dark' : 'light');
+    isDarkMode.value = window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
 };
 

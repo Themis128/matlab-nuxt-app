@@ -19,7 +19,7 @@ interface PageSeoOptions {
 export const usePageSeo = (options: PageSeoOptions) => {
   const config = useRuntimeConfig();
   const route = useRoute();
-  const siteUrl = (config.public?.siteUrl as string) || 'https://matlab-analytics.com';
+  const siteUrl = (config.public?.siteUrl as string) || 'https://matlab-nuxt-app.vercel.app';
 
   // Construct full URL
   const fullUrl = options.url || `${siteUrl}${route.path}`;

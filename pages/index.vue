@@ -390,7 +390,7 @@ const apiLatency = computed(() => {
 
 // Page SEO meta tags with structured data
 usePageSeoWithStructuredData({
-  title: 'Mobile Price Intelligence - ML Analytics for Mobile Datasets',
+  title: 'Mobile Price Intelligence - Phone Price Analytics & Predictions',
   description:
     'Explore machine learning models, analyze mobile phone datasets, compare devices, and predict prices. ML analytics platform for mobile datasets built on scikit-learn and XGBoost.',
   keywords: [
