@@ -64,6 +64,7 @@ class DistilledPredictor:
 
     def __init__(self):
         self.model = None
+        self.scaler = None
         self.feature_names = None
         self.categorical_encoders = None
         self.metadata = None
@@ -105,6 +106,7 @@ class DistilledPredictor:
 
             if isinstance(model_package, dict):
                 self.model = model_package["model"]
+                self.scaler = model_package.get("scaler")
                 self.feature_names = model_package.get("feature_names", [])
                 self.metadata = model_package.get("metadata", {})
             else:
@@ -205,8 +207,11 @@ class DistilledPredictor:
             if feature_values is None:
                 return {"error": "Feature build failed"}
 
-            # Predict
+            # Predict — apply the package scaler when the model was trained
+            # on standardized features (older packages did; scaler=None is a no-op)
             X = np.array(feature_values).reshape(1, -1)
+            if self.scaler is not None:
+                X = self.scaler.transform(X)
             price_prediction = float(self.model.predict(X)[0])
 
             return {
