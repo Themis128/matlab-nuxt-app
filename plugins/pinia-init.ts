@@ -8,7 +8,6 @@ import { useStoreSync } from '../composables/useStoreSync';
 // Import feature-based composables manually since they're not auto-imported
 import { useApi } from '../infrastructure/api/composables/useApi';
 import { usePredictions } from '../application/features/predictions/composables/usePredictions';
-import { useUI } from '../application/features/ui/composables/useUI';
 
 /**
  * Plugin to initialize stores and composables after Pinia is fully initialized by @pinia/nuxt

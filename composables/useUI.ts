@@ -75,6 +75,7 @@ export function useUI() {
       // Persist to localStorage
       if (typeof window !== 'undefined') {
         localStorage.setItem('ui-locale', localeCode);
+        document.documentElement.lang = localeCode;
       }
 
       // Here you would typically update the i18n instance
