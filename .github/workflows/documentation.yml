@@ -6,12 +6,12 @@ on:
     branches: [master, main]
     paths:
       - '**.md'
-      - mobiles-dataset-docs/**
+      - docs/**
   pull_request:
     branches: [master, main]
     paths:
       - '**.md'
-      - mobiles-dataset-docs/**
+      - docs/**
 
 jobs:
   docs:
@@ -26,7 +26,7 @@ jobs:
           echo "Checking documentation..."
           test -f "README.md" || exit 1
           test -f "CONTRIBUTING.md" || exit 1
-          test -f "mobiles-dataset-docs/README.md" || exit 1
+          test -f "docs/README.md" || exit 1
           echo "✓ Required documentation files exist"
 
       - name: Validate markdown links

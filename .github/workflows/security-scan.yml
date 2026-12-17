@@ -33,18 +33,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Setup Snyk CLI
+        uses: snyk/actions/setup@master
+
       - name: Run Snyk Code Scan
-        uses: snyk/actions/node@master
         continue-on-error: true
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        with:
-          args: --severity-threshold=high --fail-on=upgradable
+        run: snyk code test --sarif-file-output=snyk-code-results.sarif --severity-threshold=high --fail-on=upgradable
         id: snyk-code
 
       - name: Upload Snyk Code results to GitHub Security
         uses: github/codeql-action/upload-sarif@v4
-        if: always()
+        if: ${{ always() && hashFiles('snyk-code-results.sarif') != '' }}
         with:
           sarif_file: snyk-code-results.sarif
           wait-for-processing: true
@@ -71,18 +72,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Setup Snyk CLI
+        uses: snyk/actions/setup@master
+
       - name: Run Snyk Dependency Scan
-        uses: snyk/actions/node@master
         continue-on-error: true
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        with:
-          command: test
-          args: --severity-threshold=high --fail-on=upgradable
+        run: snyk test --sarif-file-output=snyk-results.sarif --severity-threshold=high --fail-on=upgradable
 
       - name: Upload Snyk results to GitHub Security
         uses: github/codeql-action/upload-sarif@v4
-        if: always()
+        if: ${{ always() && hashFiles('snyk-results.sarif') != '' }}
         with:
           sarif_file: snyk-results.sarif
           wait-for-processing: true
@@ -111,14 +112,14 @@ jobs:
         run: |
           pip install -r ../requirements.txt
 
+      - name: Setup Snyk CLI
+        uses: snyk/actions/setup@master
+
       - name: Run Snyk Python Scan
-        uses: snyk/actions/python@master
         continue-on-error: true
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        with:
-          command: test
-          args: --severity-threshold=high --fail-on=upgradable
+        run: snyk test --file=requirements.txt --severity-threshold=high --fail-on=upgradable
 
   container-scan:
     name: Docker Container Scan
