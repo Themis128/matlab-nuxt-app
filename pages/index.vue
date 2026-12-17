@@ -16,7 +16,7 @@
               class="bg-primary/20 mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-primary shadow-sm"
             >
               <Icon name="heroicons:cpu-chip" class="h-4 w-4" />
-              MATLAB Deep Learning Platform
+              Machine Learning Price Intelligence
             </div>
 
             <h1
@@ -28,9 +28,7 @@
             </h1>
 
             <p class="text-base-content/70 mx-auto mb-8 max-w-lg text-lg leading-relaxed lg:mx-0">
-              Harness the power of MATLAB's deep learning capabilities to analyze mobile phone
-              datasets, extract meaningful insights, and build predictive models with modern web
-              technologies.
+              Use machine learning to analyze mobile phone datasets, compare devices, and predict prices — built on scikit-learn, XGBoost, and modern web technologies.
             </p>
 
             <div class="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
@@ -98,15 +96,15 @@
           <div class="flex flex-wrap items-center justify-center gap-8 opacity-60">
             <div class="flex items-center space-x-2">
               <Icon name="heroicons:cpu-chip" class="h-6 w-6 text-primary" />
-              <span class="text-base-content/70 font-medium">MATLAB</span>
+              <span class="text-base-content/70 font-medium">scikit-learn</span>
             </div>
             <div class="flex items-center space-x-2">
               <Icon name="heroicons:chart-bar" class="h-6 w-6 text-info" />
-              <span class="text-base-content/70 font-medium">TensorFlow</span>
+              <span class="text-base-content/70 font-medium">XGBoost</span>
             </div>
             <div class="flex items-center space-x-2">
               <Icon name="heroicons:cloud" class="h-6 w-6 text-success" />
-              <span class="text-base-content/70 font-medium">PyTorch</span>
+              <span class="text-base-content/70 font-medium">FastAPI</span>
             </div>
             <div class="flex items-center space-x-2">
               <Icon name="heroicons:globe-alt" class="h-6 w-6 text-warning" />
@@ -243,7 +241,7 @@
             </div>
             <p class="text-base-content/70 mb-6 text-base leading-relaxed">
               Interactive charts and visualizations for better data understanding with
-              MATLAB-powered insights and predictions.
+              ML-powered insights and predictions.
             </p>
             <NuxtLink to="/search">
               <button
@@ -308,17 +306,17 @@ function getCellColor(index: number): string {
 
 // Page SEO meta tags with structured data
 usePageSeoWithStructuredData({
-  title: 'Home - MATLAB Deep Learning & Mobile Dataset Analysis',
+  title: 'Mobile Price Intelligence - ML Analytics for Mobile Datasets',
   description:
-    'Explore deep learning models, analyze mobile phone datasets, and discover insights with MATLAB and modern web technologies. Advanced AI analytics platform for mobile datasets.',
+    'Explore machine learning models, analyze mobile phone datasets, compare devices, and predict prices. ML analytics platform for mobile datasets built on scikit-learn and XGBoost.',
   keywords: [
-    'MATLAB',
-    'deep learning',
+    'machine learning',
+    'price prediction',
     'mobile datasets',
     'AI analytics',
-    'machine learning',
+    'phone comparison',
     'data analysis',
-    'neural networks',
+    'scikit-learn',
     'predictive models',
   ],
   type: 'website',

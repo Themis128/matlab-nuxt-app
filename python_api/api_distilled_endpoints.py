@@ -11,6 +11,11 @@ from pydantic import BaseModel, ConfigDict, Field
 
 router = APIRouter(prefix="/api/distilled", tags=["Distilled Model (Production)"])
 
+# Maximum plausible retail price for a consumer phone in USD. Values far above
+# this ceiling mean the model was almost certainly trained on a non-USD price
+# column (the dataset carries Pakistan/India/China/USA/Dubai columns).
+USD_PRICE_SANITY_CEILING = 5000.0
+
 
 class DistilledPriceRequest(BaseModel):
     """Request model for distilled price prediction"""
@@ -42,6 +47,10 @@ class DistilledPriceResponse(BaseModel):
     latency_ms: str = Field(..., description="Average prediction latency")
     features_used: int = Field(..., description="Number of features used in prediction")
     leakage_removed: bool = Field(..., description="Whether data leakage features were removed")
+    scale_warning: Optional[str] = Field(
+        None,
+        description="Set when the prediction is implausible as a USD retail price (likely trained on a non-USD price column)",
+    )
 
 
 class DistilledModelInfoResponse(BaseModel):
@@ -98,8 +107,18 @@ async def predict_price_distilled_endpoint(request: DistilledPriceRequest):
         if "error" in result:
             raise HTTPException(status_code=500, detail=result["error"])
 
+        predicted = float(result["predicted_price"])
+        scale_warning = None
+        if predicted > USD_PRICE_SANITY_CEILING:
+            scale_warning = (
+                f"Predicted price of ${predicted:,.0f} is implausible as a USD retail phone price. "
+                "The model was likely trained on a non-USD price column (e.g. India/Pakistan) — "
+                "treat this value as unreliable until the models are retrained on USD targets."
+            )
+
         return DistilledPriceResponse(
-            predicted_price=result["predicted_price"],
+            predicted_price=predicted,
+            scale_warning=scale_warning,
             model=result["model"],
             speedup="10x faster than GBM teacher",
             accuracy_retention="100% (identical RMSE)",

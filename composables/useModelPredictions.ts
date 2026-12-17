@@ -35,9 +35,34 @@ export interface PredictionResponse {
   accuracy_info?: {
     r2_score?: number;
     note?: string;
+    mock?: boolean;
   };
   currency?: string;
   currency_symbol?: string;
+  /** True when the backend could not load a real model and returned a heuristic mock */
+  mock?: boolean;
+  /** Set when the predicted value is implausible as a USD retail price (likely a currency-units bug upstream) */
+  scale_warning?: string;
+}
+
+/**
+ * Normalize the different backend response shapes into one consistent shape.
+ * The distilled endpoint returns `predicted_price` while the advanced/basic
+ * endpoints return `price`; without this, consumers reading `.price` silently
+ * got `undefined` for the default (distilled) model.
+ */
+function normalizePredictionResponse(raw: Record<string, unknown> | null): PredictionResponse {
+  if (!raw) {
+    throw new Error('Empty prediction response');
+  }
+  const normalized = { ...(raw as unknown as PredictionResponse) };
+  if (normalized.price == null && typeof raw.predicted_price === 'number') {
+    normalized.price = raw.predicted_price as number;
+  }
+  if (!normalized.model_used && typeof raw.model === 'string') {
+    normalized.model_used = raw.model as string;
+  }
+  return normalized;
 }
 
 export type ModelType =
@@ -199,7 +224,7 @@ export function useModelPredictions() {
         throw new Error(`Distilled prediction failed: ${error.value.message}`);
       }
 
-      return data.value as PredictionResponse;
+      return normalizePredictionResponse(data.value as unknown as Record<string, unknown>);
     }
 
     // Use advanced endpoint for other models
@@ -220,7 +245,7 @@ export function useModelPredictions() {
       throw new Error(`Prediction failed: ${error.value.message}`);
     }
 
-    return data.value as PredictionResponse;
+    return normalizePredictionResponse(data.value as unknown as Record<string, unknown>);
   }
 
   /**
@@ -247,7 +272,7 @@ export function useModelPredictions() {
       throw new Error(`RAM prediction failed: ${error.value.message}`);
     }
 
-    return data.value as PredictionResponse;
+    return normalizePredictionResponse(data.value as unknown as Record<string, unknown>);
   }
 
   /**
@@ -277,7 +302,7 @@ export function useModelPredictions() {
       throw new Error(`Battery prediction failed: ${error.value.message}`);
     }
 
-    return data.value as PredictionResponse;
+    return normalizePredictionResponse(data.value as unknown as Record<string, unknown>);
   }
 
   /**
@@ -307,7 +332,7 @@ export function useModelPredictions() {
       throw new Error(`Brand prediction failed: ${error.value.message}`);
     }
 
-    return data.value as PredictionResponse;
+    return normalizePredictionResponse(data.value as unknown as Record<string, unknown>);
   }
 
   /**

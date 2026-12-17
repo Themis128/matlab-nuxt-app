@@ -123,4 +123,83 @@ describe('useModelPredictions', () => {
 
     expect(Object.keys(result)).toHaveLength(2);
   });
+
+  it('should normalize distilled-shaped responses (predicted_price -> price)', async () => {
+    // The distilled endpoint returns `predicted_price` instead of `price`.
+    // Without normalization, consumers reading `.price` silently got undefined
+    // and fell back to client-side heuristics even when the API succeeded.
+    mockUseFetch.mockReturnValue({
+      data: {
+        value: {
+          predicted_price: 799,
+          model: 'distilled_decision_tree_clean',
+        },
+      },
+      error: { value: null },
+    });
+
+    const predictions = useModelPredictions();
+    const result = await predictions.predictPrice(
+      {
+        ram: 8,
+        battery: 4000,
+        screen: 6.1,
+        weight: 200,
+        year: 2023,
+        company: 'Apple',
+      },
+      'distilled'
+    );
+
+    expect(result.price).toBe(799);
+    expect(result.model_used).toBe('distilled_decision_tree_clean');
+  });
+
+  it('should preserve mock and scale_warning flags from the backend', async () => {
+    mockUseFetch.mockReturnValue({
+      data: {
+        value: {
+          price: 17706.85,
+          model_used: 'distilled',
+          mock: false,
+          scale_warning: 'implausible USD price',
+        },
+      },
+      error: { value: null },
+    });
+
+    const predictions = useModelPredictions();
+    const result = await predictions.predictPrice(
+      {
+        ram: 8,
+        battery: 4000,
+        screen: 6.1,
+        weight: 200,
+        year: 2023,
+        company: 'Apple',
+      },
+      'distilled'
+    );
+
+    expect(result.scale_warning).toBe('implausible USD price');
+  });
+
+  it('should throw on empty prediction responses instead of passing null through', async () => {
+    mockUseFetch.mockReturnValue({
+      data: { value: null },
+      error: { value: null },
+    });
+
+    const predictions = useModelPredictions();
+    await expect(
+      predictions.predictPrice({
+        ram: 8,
+        battery: 4000,
+        screen: 6.1,
+        weight: 200,
+        year: 2023,
+        company: 'Apple',
+      })
+    ).rejects.toThrow();
+  });
 });
