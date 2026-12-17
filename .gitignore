@@ -108,3 +108,8 @@ tsconf-out.json
 # SQLite sidecars (price_database.db is committed; WAL/SHM are runtime)
 *.db-shm
 *.db-wal
+
+# Local dev checkout of the upstream lancedb MCP server — never commit as a
+# gitlink again (ghost submodule entry broke actions/checkout post-job
+# cleanup on the self-hosted runner, 2026-12-17)
+mcp-servers/lancedb-mcp-server/
