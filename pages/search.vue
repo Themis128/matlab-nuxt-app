@@ -1,268 +1,138 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-b from-base-200 via-base-100 to-base-200">
-    <!-- Hero Section with Enhanced Styling -->
-    <section class="relative overflow-hidden py-20">
-      <!-- Background Pattern -->
-      <div class="bg-grid-pattern absolute inset-0 opacity-5" />
-      <div
-        class="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-blue-500/10 to-pink-500/10"
-      />
+  <!-- Loading state -->
+  <div
+    v-if="pending"
+    class="col-span-full flex justify-center py-16"
+  >
+    <span class="loading loading-spinner loading-lg text-primary" />
+  </div>
 
-      <div class="container relative mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-12 text-center">
-          <div
-            class="mb-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary/20 to-secondary/20 px-4 py-2 text-sm font-semibold text-primary shadow-sm"
-          >
-            <Icon name="heroicons:funnel" class="h-4 w-4" />
-            Advanced Search
-          </div>
-          <h1
-            class="mb-4 bg-gradient-to-r from-base-content to-base-content/70 bg-clip-text text-5xl font-extrabold text-transparent sm:text-6xl"
-          >
-            Find Your Perfect
-            <span
-              class="block bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"
-              >Mobile Phone</span
-            >
-          </h1>
-          <p class="mx-auto max-w-2xl text-xl text-base-content/70">
-            Search through our comprehensive database of mobile phones with advanced filters and
-            specifications.
-          </p>
-        </div>
+  <!-- Empty state -->
+  <div
+    v-if="!pending && paginatedPhones.length === 0"
+    class="col-span-full flex flex-col items-center justify-center py-16 text-center"
+  >
+    <Icon
+      name="heroicons:magnifying-glass"
+      class="mb-3 h-10 w-10 text-base-content/30"
+    />
+    <p class="font-medium text-base-content">
+      No phones match your criteria
+    </p>
+    <p class="text-sm text-base-content/60">
+      Try adjusting your search or filters.
+    </p>
+  </div>
 
-        <!-- Enhanced Search Card -->
-        <div class="mx-auto max-w-5xl">
-          <div class="card bg-base-100 border-2 shadow-2xl">
-            <div class="card-body space-y-8">
-              <!-- Enhanced Search Input -->
-              <div>
-                <div class="join w-full">
-                  <input
-                    v-model="filters.searchQuery"
-                    type="text"
-                    placeholder="Search phones by name, brand, model..."
-                    class="input input-lg join-item w-full"
-                    @input="handleSearch"
-                  />
-                  <button class="btn btn-square btn-lg join-item">
-                    <Icon name="heroicons:magnifying-glass" class="h-5 w-5" />
-                  </button>
-                </div>
-              </div>
-
-              <!-- Enhanced Filters Grid -->
-              <div class="grid grid-cols-1 gap-6 md:grid-cols-3" data-testid="search-filters">
-                <DSelect
-                  v-model="filters.brand"
-                  label="Brand"
-                  placeholder="All Brands"
-                  :options="brandOptions"
-                  data-testid="brand-select"
-                  @update:model-value="handleFilterChange"
-                />
-                <DInput
-                  v-model="filters.ram"
-                  label="RAM (GB)"
-                  type="number"
-                  placeholder="Min RAM"
-                  data-testid="ram-input"
-                  @update:model-value="handleFilterChange"
-                />
-                <DInput
-                  v-model="filters.battery"
-                  label="Battery (mAh)"
-                  type="number"
-                  placeholder="Min Battery"
-                  data-testid="battery-input"
-                  @update:model-value="handleFilterChange"
-                />
-              </div>
-
-              <!-- Enhanced Action Buttons -->
-              <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <DButton
-                  v-if="hasActiveFilters"
-                  variant="ghost"
-                  size="md"
-                  class="transition-all duration-200 hover:scale-105"
-                  @click="clearFilters"
-                >
-                  <Icon name="heroicons:x-mark" class="h-4 w-4" />
-                  Clear Filters
-                </DButton>
-                <div class="flex flex-col gap-3 sm:ml-auto sm:flex-row">
-                  <DButton
-                    variant="outline"
-                    size="md"
-                    class="transition-all duration-200 hover:scale-105 hover:shadow-md"
-                    @click="handleExport"
-                  >
-                    <Icon name="heroicons:arrow-down-tray" class="h-4 w-4" />
-                    Export Results
-                  </DButton>
-                  <DButton
-                    variant="primary"
-                    size="lg"
-                    :loading="pending"
-                    class="font-semibold shadow-lg transition-all duration-200 hover:scale-105 hover:shadow-xl"
-                    data-testid="search-button"
-                    @click="handleSearch"
-                  >
-                    <Icon name="heroicons:magnifying-glass" class="h-5 w-5" />
-                    Search Phones
-                  </DButton>
-                </div>
-              </div>
-            </div>
-          </div>
+  <!-- Result cards (the catalog layout supplies the grid wrapper) -->
+  <div
+    v-for="phone in paginatedPhones"
+    :key="phone.id"
+    class="card border border-base-300 bg-base-100 shadow-sm transition-colors duration-200 hover:border-primary/50"
+  >
+    <div class="p-4">
+      <!-- Image -->
+      <div class="mb-3 flex justify-center">
+        <div class="relative h-36 w-full overflow-hidden rounded-lg bg-base-200">
+          <OptimizedImage
+            :src="normalizeImageUrl(phone, '/mobile_images/default-phone.svg')"
+            :alt="phone.name || phone.model_name || 'Phone'"
+            class="h-full w-full object-contain p-3"
+          />
         </div>
       </div>
-    </section>
 
-    <!-- Enhanced Results Section -->
-    <section class="py-20">
-      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-12 text-center">
-          <h2 class="mb-4 text-4xl font-bold text-base-content">Search Results</h2>
-          <div class="badge badge-lg gap-2">
-            <Icon name="heroicons:chart-bar" class="h-5 w-5 text-primary" />
-            <p v-if="filteredData.length > 0" class="text-lg font-semibold">
-              {{ filtered }} of {{ total }} phones found
+      <!-- Identity + price -->
+      <div class="mb-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <h3 class="truncate text-base font-semibold text-base-content">
+              {{ phone.name }}
+            </h3>
+            <p class="text-sm text-base-content/60">
+              {{ phone.brand }}
             </p>
-            <p v-else-if="!pending" class="text-lg opacity-70">
-              No phones found matching your criteria
-            </p>
-            <p v-else class="text-lg opacity-70">Searching...</p>
           </div>
+          <span class="font-mono text-base font-semibold text-base-content">
+            ${{ phone.price }}
+          </span>
         </div>
+      </div>
 
-        <!-- Enhanced Results Grid -->
-        <div
-          v-if="filteredData.length > 0"
-          v-auto-animate
-          class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+      <!-- Key specs -->
+      <div class="mb-3 grid grid-cols-2 gap-2 rounded-lg bg-base-200 p-2.5 text-sm">
+        <div class="flex items-center gap-1.5">
+          <Icon
+            name="heroicons:cpu-chip"
+            class="h-4 w-4 text-base-content/50"
+          />
+          <span class="font-mono text-base-content">{{ phone.ram }}GB</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <Icon
+            name="heroicons:battery-100"
+            class="h-4 w-4 text-base-content/50"
+          />
+          <span class="font-mono text-base-content">{{ phone.battery }}mAh</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex gap-2">
+        <DButton
+          variant="primary"
+          size="sm"
+          class="flex-1"
+          @click="navigateTo(`/search?q=${encodeURIComponent(phone.name)}`)"
         >
-          <div
-            v-for="phone in paginatedPhones"
-            :key="phone.id"
-            class="card bg-base-100 border-2 border-base-300 shadow-xl transition-all duration-300 hover:-translate-y-2 hover:border-primary hover:shadow-2xl"
-          >
-            <!-- Card Content with Enhanced Layout -->
-            <div class="p-6">
-              <!-- Image Section -->
-              <div class="mb-4 flex justify-center">
-                <div
-                  class="relative h-48 w-full overflow-hidden rounded-xl bg-gradient-to-br from-base-200 to-base-300"
-                >
-                  <OptimizedImage
-                    :src="normalizeImageUrl(phone, '/mobile_images/default-phone.svg')"
-                    :alt="phone.name || phone.model_name || 'Phone'"
-                    class="h-full w-full object-contain p-4 transition-transform duration-300 group-hover:scale-110"
-                  />
-                </div>
-              </div>
-
-              <!-- Phone Info -->
-              <div class="mb-4">
-                <div class="mb-2 flex items-start justify-between">
-                  <div class="flex-1">
-                    <h3 class="card-title mb-1 text-xl">
-                      {{ phone.name }}
-                    </h3>
-                    <p class="text-sm font-medium text-primary">
-                      {{ phone.brand }}
-                    </p>
-                  </div>
-                  <span
-                    :class="[
-                      'badge ml-2 text-base font-bold shadow-md',
-                      phone.price > 500 ? 'badge-success' : 'badge-info',
-                    ]"
-                  >
-                    ${{ phone.price }}
-                  </span>
-                </div>
-
-                <!-- Specifications Grid -->
-                <div class="mb-4 grid grid-cols-2 gap-3 rounded-lg bg-base-200 p-3">
-                  <div class="flex items-center gap-2">
-                    <Icon name="heroicons:cpu-chip" class="h-4 w-4 text-primary" />
-                    <div>
-                      <span class="block text-xs opacity-70">RAM</span>
-                      <span class="font-bold text-base-content">{{ phone.ram }}GB</span>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <Icon name="heroicons:battery-100" class="h-4 w-4 text-success" />
-                    <div>
-                      <span class="block text-xs opacity-70">Battery</span>
-                      <span class="font-bold text-base-content">{{ phone.battery }}mAh</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Action Buttons -->
-              <div class="card-actions flex gap-2">
-                <DButton
-                  variant="primary"
-                  size="sm"
-                  class="flex-1 font-semibold shadow-md transition-all duration-200 hover:scale-105"
-                  @click="navigateTo(`/search?q=${encodeURIComponent(phone.name)}`)"
-                >
-                  <Icon name="heroicons:eye" class="h-4 w-4" />
-                  View Details
-                </DButton>
-                <DButton
-                  variant="outline"
-                  size="sm"
-                  class="font-semibold transition-all duration-200 hover:scale-105 hover:shadow-md"
-                  @click="addToComparison(phone)"
-                >
-                  <Icon name="heroicons:arrows-right-left" class="h-4 w-4" />
-                  Compare
-                </DButton>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pagination -->
-        <div v-if="filteredData.length > 0" class="mt-12 flex justify-center">
-          <div class="join">
-            <DButton
-              class="join-item"
-              size="sm"
-              variant="outline"
-              :disabled="currentPage === 1"
-              @click="currentPage = Math.max(1, currentPage - 1)"
-            >
-              «
-            </DButton>
-            <DButton
-              v-for="page in visiblePages"
-              :key="page"
-              class="join-item"
-              size="sm"
-              :variant="currentPage === page ? 'primary' : 'outline'"
-              @click="currentPage = page"
-            >
-              {{ page }}
-            </DButton>
-            <DButton
-              class="join-item"
-              size="sm"
-              variant="outline"
-              :disabled="currentPage === totalPages"
-              @click="currentPage = Math.min(totalPages, currentPage + 1)"
-            >
-              »
-            </DButton>
-          </div>
-        </div>
+          Details
+        </DButton>
+        <DButton
+          variant="ghost"
+          size="sm"
+          @click="addToComparison(phone)"
+        >
+          Compare
+        </DButton>
       </div>
-    </section>
+    </div>
+  </div>
+
+  <!-- Pagination (spans the results grid) -->
+  <div
+    v-if="totalPages > 1"
+    class="col-span-full mt-4 flex justify-center"
+  >
+    <div class="join">
+      <DButton
+        class="join-item"
+        size="sm"
+        variant="outline"
+        :disabled="currentPage === 1"
+        @click="currentPage = Math.max(1, currentPage - 1)"
+      >
+        «
+      </DButton>
+      <DButton
+        v-for="page in visiblePages"
+        :key="page"
+        class="join-item"
+        size="sm"
+        :variant="currentPage === page ? 'primary' : 'outline'"
+        @click="currentPage = page"
+      >
+        {{ page }}
+      </DButton>
+      <DButton
+        class="join-item"
+        size="sm"
+        variant="outline"
+        :disabled="currentPage === totalPages"
+        @click="currentPage = Math.min(totalPages, currentPage + 1)"
+      >
+        »
+      </DButton>
+    </div>
   </div>
 </template>
 
@@ -274,14 +144,11 @@ definePageMeta({
 
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useState } from '#app';
-import dayjs from 'dayjs';
 import type { AlgoliaRecord } from '~/types/algolia';
 // Explicit imports needed since auto-import doesn't work from app/pages/
 // Using relative paths for reliable SSR and client-side resolution
 import { usePageSeoWithStructuredData } from '../composables/usePageSeoWithStructuredData';
 import { useDatasetFilters } from '../composables/useDatasetFilters';
-import { useDatasetStatistics } from '../composables/useDatasetStatistics';
-import { useDataExport } from '../composables/useDataExport';
 import { useModelComparison } from '../composables/useModelComparison';
 import { useAnalytics } from '../composables/useAnalytics';
 import { usePerformance } from '../composables/usePerformance';
@@ -314,8 +181,7 @@ usePageSeoWithStructuredData({
 });
 
 // Use Nuxt 4 composables
-const { filters, getQueryParams, clearFilters, hasActiveFilters } = useDatasetFilters();
-const { exportDataset } = useDataExport();
+const { filters, getQueryParams } = useDatasetFilters();
 const { addModel } = useModelComparison();
 const analytics = useAnalytics();
 const performance = usePerformance();
@@ -364,6 +230,14 @@ watch(
   },
   { deep: true }
 );
+
+// Layout header search input + sort dropdown share state the same way
+const catalogSearchQuery = useState<string>('catalogSearchQuery', () => '');
+watch(catalogSearchQuery, (q) => {
+  filters.value.searchQuery = q || '';
+  currentPage.value = 1;
+});
+const catalogSortBy = useState<string>('catalogSortBy', () => 'relevance');
 
 const { data: apiData, pending: apiPending } = await useFetch('/api/products', {
   query: computed(() => ({
@@ -504,7 +378,7 @@ const filteredData = computed(() => {
     return algoliaData.value.data;
   }
   if (!apiData.value?.data) return [];
-  return apiData.value.data.filter((phone: any) => {
+  const filtered = apiData.value.data.filter((phone: any) => {
     if (filters.value.ram && phone.ram !== filters.value.ram) return false;
     if (filters.value.battery && phone.battery !== filters.value.battery) return false;
     if (filters.value.priceRange) {
@@ -513,6 +387,24 @@ const filteredData = computed(() => {
     }
     return true;
   });
+
+  // Sort dropdown from the catalog layout header
+  const sorted = [...filtered];
+  switch (catalogSortBy.value) {
+    case 'price-asc':
+      sorted.sort((a: any, b: any) => a.price - b.price);
+      break;
+    case 'price-desc':
+      sorted.sort((a: any, b: any) => b.price - a.price);
+      break;
+    case 'newest':
+      sorted.sort((a: any, b: any) => (b.year || 0) - (a.year || 0));
+      break;
+    case 'name-asc':
+      sorted.sort((a: any, b: any) => String(a.name).localeCompare(String(b.name)));
+      break;
+  }
+  return sorted;
 });
 
 const total = computed(() => {
@@ -522,7 +414,6 @@ const total = computed(() => {
   return apiData.value?.total || 0;
 });
 
-const filtered = computed(() => filteredData.value.length);
 const pending = computed(() => (useAlgolia.value ? algoliaPending.value : apiPending.value));
 
 // Feed the catalog layout's "N devices found" counter
@@ -535,13 +426,6 @@ watch(
   { immediate: true }
 );
 
-// Brand options from statistics
-const { statistics, getStatistics } = useDatasetStatistics();
-getStatistics();
-const brandOptions = computed(() => {
-  const brands = statistics.value?.companies || [];
-  return brands.map((brand) => ({ label: brand, value: brand }));
-});
 
 // Paginated phones (only needed for API fallback, Algolia handles pagination)
 const paginatedPhones = computed(() => {
@@ -584,27 +468,17 @@ const totalPages = computed(() => {
 // User activity tracking
 const { trackSearch, trackView } = useUserActivity();
 
-// Handlers
-const handleSearch = async () => {
-  analytics.trackDatasetAction('search', { query: filters.value.searchQuery });
-
-  // Track user activity
-  if (filters.value.searchQuery) {
-    await trackSearch(filters.value.searchQuery, filteredData.value.length);
+// Analytics tracking for search input changes (the catalog layout owns the input)
+watch(
+  () => filters.value.searchQuery,
+  async (q) => {
+    analytics.trackDatasetAction('search', { query: q });
+    if (q) {
+      await trackSearch(q, filteredData.value.length);
+    }
   }
+);
 
-  currentPage.value = 1;
-};
-
-const handleFilterChange = () => {
-  analytics.trackDatasetAction('filter', filters.value);
-  currentPage.value = 1;
-};
-
-const handleExport = () => {
-  exportDataset(filteredData.value, 'csv', `mobile-search-${dayjs().format('YYYY-MM-DD')}.csv`);
-  analytics.trackDatasetAction('export', { format: 'csv', count: filteredData.value.length });
-};
 
 const addToComparison = (phone: any) => {
   addModel({

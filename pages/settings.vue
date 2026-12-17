@@ -669,7 +669,7 @@ onMounted(async () => {
 
 // SEO meta tags
 usePageSeo({
-  title: 'Settings - MATLAB Analytics',
-  description: 'Manage your MATLAB Analytics account preferences, notifications, and display options.',
+  title: 'Settings - Mobile Price Intelligence',
+  description: 'Manage your Mobile Price Intelligence account preferences, notifications, and display options.',
 });
 </script>

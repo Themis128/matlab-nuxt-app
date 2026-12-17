@@ -55,7 +55,7 @@ interface ArticleSchema {
  */
 export const useOrganizationSchema = (options: OrganizationSchema) => {
   const config = useRuntimeConfig();
-  const siteUrl = (config.public?.siteUrl as string) || 'https://matlab-analytics.com';
+  const siteUrl = (config.public?.siteUrl as string) || 'https://matlab-nuxt-app.vercel.app';
 
   return {
     '@context': 'https://schema.org',
@@ -107,7 +107,7 @@ export const useBreadcrumbSchema = (items: BreadcrumbItem[]) => {
  */
 export const useArticleSchema = (options: ArticleSchema) => {
   const config = useRuntimeConfig();
-  const siteUrl = (config.public?.siteUrl as string) || 'https://matlab-analytics.com';
+  const siteUrl = (config.public?.siteUrl as string) || 'https://matlab-nuxt-app.vercel.app';
 
   return {
     '@context': 'https://schema.org',

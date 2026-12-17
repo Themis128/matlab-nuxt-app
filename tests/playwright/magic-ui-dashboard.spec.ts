@@ -24,7 +24,7 @@ test.describe('Homepage Tests', () => {
   });
 
   test('should load the homepage with correct title', async ({ page }) => {
-    await expect(page).toHaveTitle(/MATLAB/);
+    await expect(page).toHaveTitle(/Mobile Price Intelligence/);
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('h1')).toContainText(/Advanced AI Analytics/i);
   });
@@ -90,7 +90,7 @@ test.describe('Homepage Tests', () => {
 
   test('should have footer', async ({ page }) => {
     // Check footer content directly (footer might be rendered as contentinfo role)
-    const footerContent = page.locator('text=/© 2025 MATLAB Analytics Platform/i');
+    const footerContent = page.locator('text=/© 2025 Mobile Price Intelligence Platform/i');
     await expect(footerContent).toBeVisible({ timeout: 5000 });
 
     // Also check for contentinfo role

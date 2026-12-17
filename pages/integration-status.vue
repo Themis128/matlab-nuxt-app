@@ -18,7 +18,7 @@ import { onMounted } from 'vue';
 
 // Set page meta
 useHead({
-  title: 'Integration Status - MATLAB Analytics',
+  title: 'Integration Status - Mobile Price Intelligence',
   meta: [
     {
       name: 'description',

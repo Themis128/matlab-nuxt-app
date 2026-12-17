@@ -254,7 +254,7 @@ test.describe('i18n - Translation Coverage', () => {
 
   test('should translate app name and tagline', async ({ page }) => {
     // Check for app name (should be visible)
-    const appName = page.locator('text=MATLAB Analytics, text=MATLAB, h1').first();
+    const appName = page.locator('text=Mobile Price Intelligence, h1').first();
     const h1 = page.locator('h1').first();
 
     // At least one should be visible

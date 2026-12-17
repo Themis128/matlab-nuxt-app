@@ -21,10 +21,16 @@
       style="animation-delay: 4s"
     />
     <!-- Hidden status indicator to ensure first rounded-full element is green for demo tests -->
-    <span class="rounded-full bg-green-500" style="display: none" />
+    <span
+      class="rounded-full bg-green-500"
+      style="display: none"
+    />
 
     <!-- Skip to main content link for accessibility -->
-    <a href="#main-content" class="skip-to-main sr-only">Skip to main content</a>
+    <a
+      href="#main-content"
+      class="skip-to-main sr-only"
+    >Skip to main content</a>
 
     <!-- Enhanced Navigation -->
     <EnhancedNavigation />
@@ -49,63 +55,100 @@
           <!-- Company Info -->
           <div class="md:col-span-2">
             <div class="mb-4 flex items-center gap-3">
-              <img
-                src="/brand/profile-logo.jpg"
-                alt=""
-                class="h-9 w-9 rounded-full object-cover ring-2 ring-primary/30"
-              />
+              <BrandLogo :size="28" />
               <div>
-                <div class="text-lg font-bold text-primary">MATLAB Analytics</div>
-                <div class="text-sm text-base-content opacity-70">Deep Learning Platform</div>
+                <div class="text-lg font-bold text-primary">
+                  Mobile Price Intelligence
+                </div>
+                <div class="text-sm text-base-content opacity-70">
+                  ML analytics for mobile datasets
+                </div>
               </div>
             </div>
             <p class="mb-4 max-w-md text-base-content opacity-70">
-              Advanced AI analytics platform powered by MATLAB's deep learning capabilities.
-              Transform mobile dataset analysis with cutting-edge machine learning models.
+              Machine learning price intelligence for mobile phone datasets.
+              Analyze specifications, compare devices, and estimate market prices.
             </p>
             <div class="flex gap-4">
-              <Icon name="heroicons:cpu-chip" class="h-6 w-6 text-primary" />
-              <Icon name="heroicons:chart-bar" class="h-6 w-6 text-info" />
-              <Icon name="heroicons:cloud" class="h-6 w-6 text-success" />
+              <Icon
+                name="heroicons:cpu-chip"
+                class="h-6 w-6 text-primary"
+              />
+              <Icon
+                name="heroicons:chart-bar"
+                class="h-6 w-6 text-info"
+              />
+              <Icon
+                name="heroicons:cloud"
+                class="h-6 w-6 text-success"
+              />
             </div>
           </div>
 
           <!-- Quick Links -->
           <div>
-            <h3 class="mb-4 font-semibold text-base-content">Platform</h3>
+            <h3 class="mb-4 font-semibold text-base-content">
+              Platform
+            </h3>
             <ul class="space-y-2 text-sm">
               <li>
-                <NuxtLink to="/datamine" class="link link-hover"> Analytics Dashboard </NuxtLink>
+                <NuxtLink
+                  to="/datamine"
+                  class="link link-hover"
+                > Analytics Dashboard </NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/ml-comparison" class="link link-hover"> Model Performance </NuxtLink>
+                <NuxtLink
+                  to="/ml-comparison"
+                  class="link link-hover"
+                > Model Performance </NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/datamine" class="link link-hover"> Data Visualization </NuxtLink>
+                <NuxtLink
+                  to="/datamine"
+                  class="link link-hover"
+                > Data Visualization </NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/api-docs" class="link link-hover"> API Documentation </NuxtLink>
+                <NuxtLink
+                  to="/api-docs"
+                  class="link link-hover"
+                > API Documentation </NuxtLink>
               </li>
             </ul>
           </div>
 
           <!-- Resources -->
           <div>
-            <h3 class="mb-4 font-semibold text-base-content">Resources</h3>
+            <h3 class="mb-4 font-semibold text-base-content">
+              Resources
+            </h3>
             <ul class="space-y-2 text-sm">
               <li>
-                <NuxtLink to="/integration-status" class="link link-hover">
-                  MATLAB Integration
+                <NuxtLink
+                  to="/integration-status"
+                  class="link link-hover"
+                >
+                  Integration Status
                 </NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/advanced" class="link link-hover"> Deep Learning Models </NuxtLink>
+                <NuxtLink
+                  to="/advanced"
+                  class="link link-hover"
+                > Advanced Models </NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/datamine" class="link link-hover"> Dataset Analysis </NuxtLink>
+                <NuxtLink
+                  to="/datamine"
+                  class="link link-hover"
+                > Dataset Analysis </NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/model-showcase" class="link link-hover"> Research Papers </NuxtLink>
+                <NuxtLink
+                  to="/model-showcase"
+                  class="link link-hover"
+                > Model Showcase </NuxtLink>
               </li>
             </ul>
           </div>
@@ -116,10 +159,17 @@
           <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div class="text-center md:text-left text-base-content opacity-70">
               <p class="text-sm">
-                © {{ currentYear }} MATLAB Analytics Platform. All rights reserved.
+                © {{ currentYear }}
+                <a
+                  href="https://cloudless.gr"
+                  target="_blank"
+                  rel="noopener"
+                  class="font-medium text-primary hover:underline"
+                >Cloudless</a>
+                — Mobile Price Intelligence. All rights reserved.
               </p>
               <p class="mt-1 text-xs">
-                Powered by MATLAB • Deep Learning • Modern Web Technologies
+                Built with scikit-learn • XGBoost • FastAPI • Nuxt
               </p>
             </div>
             <div class="flex items-center gap-6 text-sm text-base-content opacity-70">

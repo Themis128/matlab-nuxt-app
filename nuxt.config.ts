@@ -147,43 +147,47 @@ export default defineNuxtConfig({
     },
   },
 
-  // Icon configuration
+  // Icon configuration — local bundle: @iconify-json/heroicons is installed,
+  // so SSR inlines SVGs at build time instead of fetching api.iconify.design
+  // at runtime (was thousands of failed network fetches under load).
   icon: {
     provider: 'iconify',
-    // @ts-ignore - serverBundle.enabled is valid but not in type definitions
     serverBundle: {
-      // Disable server bundle to avoid module loading issues
+      collections: ['heroicons'],
+    },
+    clientBundle: {
+      scan: true,
     },
   },
 
   // App configuration
   app: {
     head: {
-      title: 'MATLAB Deep Learning & Mobile Dataset Analysis',
+      title: 'Mobile Price Intelligence',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
           content:
-            'Explore deep learning models, analyze mobile phone datasets, and discover insights with MATLAB and modern web technologies',
+            'Analyze mobile phone prices and specifications, compare devices, and estimate market prices with machine learning',
         },
         // Open Graph tags
-        { property: 'og:title', content: 'MATLAB Deep Learning & Mobile Dataset Analysis' },
+        { property: 'og:title', content: 'Mobile Price Intelligence' },
         {
           property: 'og:description',
           content:
-            'Explore deep learning models, analyze mobile phone datasets, and discover insights with MATLAB and modern web technologies',
+            'Analyze mobile phone prices and specifications, compare devices, and estimate market prices with machine learning',
         },
         { property: 'og:type', content: 'website' },
         { property: 'og:image', content: '/og-image.png' },
         // Twitter Card
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: 'MATLAB Deep Learning & Mobile Dataset Analysis' },
+        { name: 'twitter:title', content: 'Mobile Price Intelligence' },
         {
           name: 'twitter:description',
           content:
-            'Explore deep learning models, analyze mobile phone datasets, and discover insights with MATLAB and modern web technologies',
+            'Analyze mobile phone prices and specifications, compare devices, and estimate market prices with machine learning',
         },
         // Theme color (Cloudless brand teal)
         { name: 'theme-color', content: '#0a7785' },
@@ -196,14 +200,12 @@ export default defineNuxtConfig({
           // Apply the stored theme override to <meta name="color-scheme">
           // before first paint to avoid a flash of the wrong scheme.
           innerHTML:
-            "try{var t=localStorage.getItem('ui-theme');var m=document.querySelector('meta[name=\"color-scheme\"]');if(m){m.content=(t==='dark'||t==='light')?t:'light dark';}}catch(e){}",
+            "try{var t=localStorage.getItem('nuxt-color-mode');var m=document.querySelector('meta[name=\"color-scheme\"]');if(m){m.content=(t==='dark'||t==='light')?t:'light dark';}}catch(e){}",
         },
       ],
       link: [
-        // Canonical URL (will be set dynamically per page)
-        // Favicon - using data URI to avoid 404 error
-        // Favicon temporarily removed to debug HTML parsing issue
-        // { rel: 'icon', type: 'image/svg+xml', href: 'data:image/svg+xml,...' },
+        { rel: 'icon', type: 'image/png', href: '/brand/cloud-icon.png' },
+        { rel: 'apple-touch-icon', href: '/brand/cloud-icon.png' },
         // Cloudless brand fonts: Instrument Sans (headings), Work Sans (body), Geist Mono (code)
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },

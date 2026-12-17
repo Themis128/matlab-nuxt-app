@@ -13,7 +13,7 @@ import {
  */
 export const usePageSeoWithStructuredData = (options: PageSeoWithStructuredDataOptions) => {
   const config = useRuntimeConfig();
-  const siteUrl = (config.public?.siteUrl as string) || 'https://matlab-analytics.com';
+  const siteUrl = (config.public?.siteUrl as string) || 'https://matlab-nuxt-app.vercel.app';
 
   // Set basic SEO meta tags
   const seoResult = usePageSeo(options);
@@ -26,7 +26,7 @@ export const usePageSeoWithStructuredData = (options: PageSeoWithStructuredDataO
     if (options.structuredData.organization !== false) {
       schemas.push(
         useOrganizationSchema({
-          name: 'MATLAB Analytics',
+          name: 'Mobile Price Intelligence',
           url: siteUrl,
           logo: '/logo.png',
           description: 'Advanced AI analytics platform for mobile datasets',
@@ -38,7 +38,7 @@ export const usePageSeoWithStructuredData = (options: PageSeoWithStructuredDataO
     if (options.structuredData.website) {
       schemas.push(
         useWebSiteSchema({
-          name: 'MATLAB Analytics',
+          name: 'Mobile Price Intelligence',
           url: siteUrl,
           description: options.description,
           potentialAction: {
@@ -75,7 +75,7 @@ export const usePageSeoWithStructuredData = (options: PageSeoWithStructuredDataO
             : undefined,
           publisher: {
             '@type': 'Organization',
-            name: 'MATLAB Analytics',
+            name: 'Mobile Price Intelligence',
             logo: {
               '@type': 'ImageObject',
               url: `${siteUrl}/logo.png`,

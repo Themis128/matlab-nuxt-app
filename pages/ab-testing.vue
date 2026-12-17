@@ -262,7 +262,7 @@ import { ref, onMounted } from 'vue';
 
 // Page meta
 onMounted(() => {
-  document.title = 'A/B Testing Dashboard - MATLAB Deep Learning Platform';
+  document.title = 'A/B Testing Dashboard - Mobile Price Intelligence';
   const existing = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
   const content = 'Design, monitor, and analyze A/B tests for model performance and optimization';
   if (existing) existing.content = content;
@@ -432,7 +432,7 @@ function getSignificanceColor(sig: number) {
 
 // SEO meta tags
 usePageSeo({
-  title: 'A/B Testing - MATLAB Analytics',
+  title: 'A/B Testing - Mobile Price Intelligence',
   description: 'A/B testing dashboard for evaluating ML model variants and UI experiments.',
 });
 </script>

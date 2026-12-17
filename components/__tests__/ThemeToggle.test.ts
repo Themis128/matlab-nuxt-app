@@ -32,9 +32,9 @@ describe('ThemeToggle', () => {
       },
     });
 
-    const button = wrapper.find('button[role="switch"]');
+    const button = wrapper.find('button[title="Change theme"]');
     expect(button.exists()).toBe(true);
-    expect(button.attributes('aria-label')).toBe('Toggle theme');
+    expect(button.attributes('aria-label')).toContain('Open theme menu');
   });
 
   it('should have correct accessibility attributes', () => {
@@ -47,10 +47,12 @@ describe('ThemeToggle', () => {
       },
     });
 
-    const button = wrapper.find('button[role="switch"]');
-    expect(button.attributes('role')).toBe('switch');
-    expect(button.attributes('aria-label')).toBe('Toggle theme');
+    const button = wrapper.find('button[title="Change theme"]');
+    expect(button.attributes('aria-label')).toContain('Open theme menu');
     expect(button.attributes('tabindex')).toBe('0');
+    // Dropdown menu offers the three explicit modes
+    const labels = wrapper.findAll('.dropdown-content button span').map((el) => el.text());
+    expect(labels).toEqual(['Light', 'Dark', 'System']);
   });
 
   it('should be a Vue instance', () => {

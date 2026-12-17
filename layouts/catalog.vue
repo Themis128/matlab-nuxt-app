@@ -6,10 +6,17 @@
         <div class="flex h-16 items-center justify-between gap-4">
           <!-- Logo/Title -->
           <div class="flex items-center gap-3">
-            <Icon name="heroicons:device-phone-mobile" class="h-8 w-8 text-primary" />
+            <Icon
+              name="heroicons:device-phone-mobile"
+              class="h-8 w-8 text-primary"
+            />
             <div>
-              <h1 class="text-lg font-bold text-base-content">Device Browser</h1>
-              <p class="text-xs opacity-70">Explore mobile phones</p>
+              <h1 class="text-lg font-bold text-base-content">
+                Device Browser
+              </h1>
+              <p class="text-xs opacity-70">
+                Explore mobile phones
+              </p>
             </div>
           </div>
 
@@ -26,7 +33,11 @@
 
           <!-- Actions -->
           <div class="flex items-center gap-2">
-            <DButton variant="ghost" icon="heroicons:scale" @click="navigateTo('/compare')">
+            <DButton
+              variant="ghost"
+              icon="heroicons:scale"
+              @click="navigateTo('/compare')"
+            >
               Compare
             </DButton>
             <ThemeToggle />
@@ -41,8 +52,15 @@
         <aside class="hidden w-64 flex-shrink-0 lg:block">
           <div class="sticky top-24 rounded-lg border border-base-300 bg-base-100 p-4 shadow-lg">
             <div class="mb-4 flex items-center justify-between">
-              <h2 class="text-lg font-semibold text-base-content">Filters</h2>
-              <DButton v-if="hasActiveFilters" size="xs" variant="ghost" @click="clearFilters">
+              <h2 class="text-lg font-semibold text-base-content">
+                Filters
+              </h2>
+              <DButton
+                v-if="hasActiveFilters"
+                size="xs"
+                variant="ghost"
+                @click="clearFilters"
+              >
                 Clear
               </DButton>
             </div>
@@ -74,8 +92,18 @@
                     Price Range
                   </label>
                   <div class="grid grid-cols-2 gap-2">
-                    <DInput v-model="filters.minPrice" placeholder="Min" type="number" size="sm" />
-                    <DInput v-model="filters.maxPrice" placeholder="Max" type="number" size="sm" />
+                    <DInput
+                      v-model="filters.minPrice"
+                      placeholder="Min"
+                      type="number"
+                      size="sm"
+                    />
+                    <DInput
+                      v-model="filters.maxPrice"
+                      placeholder="Max"
+                      type="number"
+                      size="sm"
+                    />
                   </div>
                 </div>
               </div>
@@ -93,7 +121,9 @@
                 devices found
               </div>
               <template #fallback>
-                <div class="text-sm opacity-70">&nbsp;</div>
+                <div class="text-sm opacity-70">
+&nbsp;
+                </div>
               </template>
             </ClientOnly>
             <div class="flex items-center gap-2">
@@ -113,7 +143,12 @@
                 />
               </div>
               <!-- Sort -->
-              <DSelect v-model="sortBy" :options="sortOptions" size="sm" class="w-40" />
+              <DSelect
+                v-model="sortBy"
+                :options="sortOptions"
+                size="sm"
+                class="w-40"
+              />
             </div>
           </div>
 
@@ -157,13 +192,28 @@
       :class="['drawer drawer-end lg:hidden', { 'drawer-open': mobileFiltersOpen }]"
       @click.self="mobileFiltersOpen = false"
     >
-      <input id="drawer-toggle" v-model="mobileFiltersOpen" type="checkbox" class="drawer-toggle" />
+      <input
+        id="drawer-toggle"
+        v-model="mobileFiltersOpen"
+        type="checkbox"
+        class="drawer-toggle"
+      >
       <div class="drawer-side">
-        <label for="drawer-toggle" class="drawer-overlay" />
+        <label
+          for="drawer-toggle"
+          class="drawer-overlay"
+        />
         <div class="drawer-content flex flex-col bg-base-100 p-4">
           <div class="mb-4 flex items-center justify-between">
-            <h2 class="text-lg font-semibold">Filters</h2>
-            <DButton v-if="hasActiveFilters" size="xs" variant="ghost" @click="clearFilters">
+            <h2 class="text-lg font-semibold">
+              Filters
+            </h2>
+            <DButton
+              v-if="hasActiveFilters"
+              size="xs"
+              variant="ghost"
+              @click="clearFilters"
+            >
               Clear All
             </DButton>
             <DButton
@@ -186,9 +236,11 @@
 import { useState } from '#app';
 import { useDatasetStatistics } from '../composables/useDatasetStatistics';
 
-const searchQuery = ref('');
+// Shared with the page via useState — layouts cannot emit to pages,
+// so the header search input writes here and pages watch it.
+const searchQuery = useState<string>('catalogSearchQuery', () => '');
 const viewMode = ref<'grid' | 'list'>('grid');
-const sortBy = ref('relevance');
+const sortBy = useState<string>('catalogSortBy', () => 'relevance');
 const mobileFiltersOpen = ref(false);
 
 // Shared with pages (e.g. search.vue) so sidebar filters actually filter results

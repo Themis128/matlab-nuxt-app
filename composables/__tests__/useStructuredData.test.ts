@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 // Mock Nuxt composables
 const mockUseRuntimeConfig = vi.fn(() => ({
   public: {
-    siteUrl: 'https://matlab-analytics.com',
+    siteUrl: 'https://matlab-nuxt-app.vercel.app',
   },
 }));
 
@@ -26,7 +26,7 @@ describe('useStructuredData', () => {
     vi.clearAllMocks();
     mockUseRuntimeConfig.mockReturnValue({
       public: {
-        siteUrl: 'https://matlab-analytics.com',
+        siteUrl: 'https://matlab-nuxt-app.vercel.app',
       },
     });
   });
@@ -51,7 +51,7 @@ describe('useStructuredData', () => {
         logo: '/logo.png',
       });
 
-      expect(schema.logo).toBe('https://matlab-analytics.com/logo.png');
+      expect(schema.logo).toBe('https://matlab-nuxt-app.vercel.app/logo.png');
     });
 
     it('should use absolute logo URL as-is', () => {
@@ -157,7 +157,7 @@ describe('useStructuredData', () => {
         image: '/article.jpg',
       });
 
-      expect(schema.image).toBe('https://matlab-analytics.com/article.jpg');
+      expect(schema.image).toBe('https://matlab-nuxt-app.vercel.app/article.jpg');
     });
 
     it('should include dates when provided', () => {
@@ -203,7 +203,7 @@ describe('useStructuredData', () => {
       });
 
       expect(schema.publisher).toBeDefined();
-      expect(schema.publisher!.logo!.url).toBe('https://matlab-analytics.com/logo.png');
+      expect(schema.publisher!.logo!.url).toBe('https://matlab-nuxt-app.vercel.app/logo.png');
     });
   });
 

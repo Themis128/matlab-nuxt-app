@@ -1,22 +1,15 @@
 <template>
   <div class="bg-background min-h-screen">
     <!-- Hero Section -->
-    <section class="bg-gradient-to-br from-primary/10 to-secondary/10 py-16">
+    <section class="py-8 sm:py-10">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-12 text-center">
-          <div
-            class="mb-6 inline-flex items-center gap-2 rounded-full bg-primary/20 px-3 py-1 text-sm font-medium text-primary"
-          >
-            <Icon name="heroicons:sparkles" class="h-4 w-4" />
-            AI Predictions Demo
-          </div>
-          <h1 class="mb-4 text-4xl font-bold text-base-content sm:text-5xl">
-            Experience AI-Powered
-            <span class="text-primary">Phone Predictions</span>
+        <div class="mb-8">
+          <h1 class="mb-2 text-2xl font-bold text-base-content sm:text-3xl">
+            Price prediction
           </h1>
-          <p class="mx-auto max-w-2xl text-lg opacity-70">
-            See our machine learning models in action. Enter phone specifications and
-            get instant predictions on performance, pricing, and market trends.
+          <p class="max-w-2xl text-base-content/60">
+            Enter phone specifications and get a price estimate from the machine learning
+            models, with performance and market context.
           </p>
         </div>
 
@@ -24,10 +17,14 @@
         <div class="mx-auto max-w-6xl">
           <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <!-- Input Panel -->
-            <DCard class="bg-base-100/80 p-6 backdrop-blur-sm">
+            <DCard class="border border-base-300 bg-base-100 p-6 shadow-sm">
               <template #header>
-                <h2 class="card-title">Input Specifications</h2>
-                <p class="text-sm opacity-70">Enter phone details for AI analysis</p>
+                <h2 class="card-title">
+                  Input Specifications
+                </h2>
+                <p class="text-sm opacity-70">
+                  Enter phone details for AI analysis
+                </p>
               </template>
 
               <div class="space-y-6">
@@ -43,7 +40,10 @@
                   </div>
                   <div>
                     <label class="fieldset-label">Model Name</label>
-                    <DInput v-model="demoData.modelName" placeholder="e.g., Galaxy S24" />
+                    <DInput
+                      v-model="demoData.modelName"
+                      placeholder="e.g., Galaxy S24"
+                    />
                   </div>
                 </div>
 
@@ -51,29 +51,47 @@
                 <div class="grid grid-cols-2 gap-4">
                   <div>
                     <label class="fieldset-label">Display Size (inches)</label>
-                    <DInput v-model="demoData.displaySize" type="number" placeholder="6.1" />
+                    <DInput
+                      v-model="demoData.displaySize"
+                      type="number"
+                      placeholder="6.1"
+                    />
                   </div>
                   <div>
                     <label class="fieldset-label">RAM (GB)</label>
-                    <DSelect v-model="demoData.ram" :options="ramOptions" />
+                    <DSelect
+                      v-model="demoData.ram"
+                      :options="ramOptions"
+                    />
                   </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
                   <div>
                     <label class="fieldset-label">Storage (GB)</label>
-                    <DSelect v-model="demoData.storage" :options="storageOptions" />
+                    <DSelect
+                      v-model="demoData.storage"
+                      :options="storageOptions"
+                    />
                   </div>
                   <div>
                     <label class="fieldset-label">Main Camera (MP)</label>
-                    <DInput v-model="demoData.mainCamera" type="number" placeholder="50" />
+                    <DInput
+                      v-model="demoData.mainCamera"
+                      type="number"
+                      placeholder="50"
+                    />
                   </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
                   <div>
                     <label class="fieldset-label">Battery (mAh)</label>
-                    <DInput v-model="demoData.battery" type="number" placeholder="4000" />
+                    <DInput
+                      v-model="demoData.battery"
+                      type="number"
+                      placeholder="4000"
+                    />
                   </div>
                   <div>
                     <label class="fieldset-label">Processor</label>
@@ -106,11 +124,20 @@
                     :loading="isPredicting"
                     @click="runPrediction"
                   >
-                    <Icon name="i-heroicons-sparkles" class="mr-2 h-5 w-5" />
+                    <Icon
+                      name="i-heroicons-sparkles"
+                      class="mr-2 h-5 w-5"
+                    />
                     {{ isPredicting ? 'Analyzing...' : 'Run AI Prediction' }}
                   </DButton>
-                  <DButton variant="outline" @click="resetForm">
-                    <Icon name="i-heroicons-arrow-path" class="mr-2 h-5 w-5" />
+                  <DButton
+                    variant="outline"
+                    @click="resetForm"
+                  >
+                    <Icon
+                      name="i-heroicons-arrow-path"
+                      class="mr-2 h-5 w-5"
+                    />
                     Reset
                   </DButton>
                 </div>
@@ -118,34 +145,47 @@
             </DCard>
 
             <!-- Results Panel -->
-            <DCard class="bg-base-100/80 p-6 backdrop-blur-sm">
+            <DCard class="border border-base-300 bg-base-100 p-6 shadow-sm">
               <template #header>
-                <h2 class="card-title">AI Predictions</h2>
-                <p class="text-sm opacity-70">Real-time analysis results</p>
+                <h2 class="card-title">
+                  AI Predictions
+                </h2>
+                <p class="text-sm opacity-70">
+                  Real-time analysis results
+                </p>
               </template>
 
-              <div v-if="!predictionResults" class="py-12 text-center">
+              <div
+                v-if="!predictionResults"
+                class="py-12 text-center"
+              >
                 <UIcon
                   name="i-heroicons-cpu-chip"
-                  class="mx-auto mb-4 h-16 w-16 text-gray-300 dark:text-gray-600"
+                  class="mx-auto mb-4 h-16 w-16 text-base-content/20"
                 />
-                <h3 class="mb-2 text-lg font-medium text-gray-900 dark:text-white">
-                  Ready for Analysis
+                <h3 class="mb-2 text-lg font-medium text-base-content">
+                  Ready for analysis
                 </h3>
-                <p class="text-gray-600 dark:text-gray-400">
+                <p class="text-base-content/60">
                   Fill in the specifications and click "Run AI Prediction" to see the ML models in
                   action.
                 </p>
               </div>
 
-              <div v-else class="space-y-6">
+              <div
+                v-else
+                class="space-y-6"
+              >
                 <!-- Honesty banners: never present heuristics/mocks as real model output -->
                 <div
                   v-if="predictionResults.isEstimate"
                   class="alert alert-warning text-sm"
                   role="alert"
                 >
-                  <UIcon name="i-heroicons-exclamation-triangle" class="h-5 w-5" />
+                  <UIcon
+                    name="i-heroicons-exclamation-triangle"
+                    class="h-5 w-5"
+                  />
                   <span>
                     The prediction service is unavailable, so this is a rough heuristic estimate
                     computed in your browser — <strong>not</strong> an ML model prediction.
@@ -156,7 +196,10 @@
                   class="alert alert-warning text-sm"
                   role="alert"
                 >
-                  <UIcon name="i-heroicons-exclamation-triangle" class="h-5 w-5" />
+                  <UIcon
+                    name="i-heroicons-exclamation-triangle"
+                    class="h-5 w-5"
+                  />
                   <span>
                     The server could not load its trained models, so this is a mock prediction —
                     treat it as a demo, not a real estimate.
@@ -167,81 +210,94 @@
                   class="alert alert-error text-sm"
                   role="alert"
                 >
-                  <UIcon name="i-heroicons-exclamation-circle" class="h-5 w-5" />
+                  <UIcon
+                    name="i-heroicons-exclamation-circle"
+                    class="h-5 w-5"
+                  />
                   <span>{{ predictionResults.scaleWarning }}</span>
                 </div>
 
                 <!-- Price Prediction -->
-                <div
-                  class="rounded-lg bg-gradient-to-r from-green-50 to-emerald-50 p-4 dark:from-green-900/20 dark:to-emerald-900/20"
-                >
+                <div class="rounded-lg border border-base-300 bg-base-100 p-4">
                   <div class="mb-2 flex items-center gap-3">
-                    <UIcon name="i-heroicons-currency-dollar" class="h-5 w-5 text-green-600" />
-                    <h3 class="font-semibold text-gray-900 dark:text-white">Predicted Price</h3>
+                    <UIcon
+                      name="i-heroicons-currency-dollar"
+                      class="h-5 w-5 text-success"
+                    />
+                    <h3 class="font-semibold text-base-content">
+                      Predicted price
+                    </h3>
                   </div>
-                  <div class="mb-1 text-3xl font-bold text-green-600 dark:text-green-400">
+                  <div class="mb-1 font-mono text-3xl font-bold text-base-content">
                     ${{ predictionResults.price }}
                   </div>
                   <div
                     v-if="predictionResults.priceConfidence != null"
-                    class="text-sm text-gray-600 dark:text-gray-400"
+                    class="text-sm text-base-content/60"
                   >
                     Confidence: {{ predictionResults.priceConfidence }}%
                   </div>
                   <div
                     v-else-if="predictionResults.isEstimate"
-                    class="text-sm font-medium text-amber-600 dark:text-amber-400"
+                    class="text-sm font-medium text-warning"
                   >
                     Heuristic estimate — no model confidence available
                   </div>
                 </div>
 
                 <!-- Performance Score -->
-                <div
-                  class="rounded-lg bg-gradient-to-r from-blue-50 to-indigo-50 p-4 dark:from-blue-900/20 dark:to-indigo-900/20"
-                >
+                <div class="rounded-lg border border-base-300 bg-base-100 p-4">
                   <div class="mb-2 flex items-center gap-3">
-                    <UIcon name="i-heroicons-chart-bar" class="h-5 w-5 text-blue-600" />
-                    <h3 class="font-semibold text-gray-900 dark:text-white">Performance Score</h3>
+                    <UIcon
+                      name="i-heroicons-chart-bar"
+                      class="h-5 w-5 text-info"
+                    />
+                    <h3 class="font-semibold text-base-content">
+                      Performance score
+                    </h3>
                   </div>
                   <div class="flex items-center gap-4">
-                    <div class="h-3 flex-1 rounded-full bg-gray-200 dark:bg-gray-700">
+                    <div class="h-2 flex-1 rounded-full bg-base-300">
                       <div
-                        class="h-3 rounded-full bg-gradient-to-r from-blue-400 to-blue-600 transition-all duration-1000"
+                        class="h-2 rounded-full bg-primary transition-all duration-700"
                         :style="{ width: predictionResults.performanceScore + '%' }"
                       />
                     </div>
-                    <span class="font-bold text-blue-600 dark:text-blue-400"
-                      >{{ predictionResults.performanceScore }}/100</span
-                    >
+                    <span class="font-mono font-semibold text-base-content">{{ predictionResults.performanceScore }}/100</span>
                   </div>
                 </div>
 
                 <!-- Market Position -->
-                <div
-                  class="rounded-lg bg-gradient-to-r from-purple-50 to-pink-50 p-4 dark:from-purple-900/20 dark:to-pink-900/20"
-                >
+                <div class="rounded-lg border border-base-300 bg-base-100 p-4">
                   <div class="mb-2 flex items-center gap-3">
-                    <UIcon name="i-heroicons-trophy" class="h-5 w-5 text-purple-600" />
-                    <h3 class="font-semibold text-gray-900 dark:text-white">Market Position</h3>
+                    <UIcon
+                      name="i-heroicons-trophy"
+                      class="h-5 w-5 text-secondary"
+                    />
+                    <h3 class="font-semibold text-base-content">
+                      Market position
+                    </h3>
                   </div>
-                  <div class="mb-1 text-xl font-bold text-purple-600 dark:text-purple-400">
+                  <div class="mb-1 text-lg font-semibold text-base-content">
                     {{ predictionResults.marketPosition }}
                   </div>
-                  <div class="text-sm text-gray-600 dark:text-gray-400">
+                  <div class="text-sm text-base-content/60">
                     {{ predictionResults.marketDescription }}
                   </div>
                 </div>
 
                 <!-- Key Insights -->
-                <div
-                  class="rounded-lg bg-gradient-to-r from-orange-50 to-yellow-50 p-4 dark:from-orange-900/20 dark:to-yellow-900/20"
-                >
+                <div class="rounded-lg border border-base-300 bg-base-100 p-4">
                   <div class="mb-3 flex items-center gap-3">
-                    <UIcon name="i-heroicons-light-bulb" class="h-5 w-5 text-orange-600" />
-                    <h3 class="font-semibold text-gray-900 dark:text-white">AI Insights</h3>
+                    <UIcon
+                      name="i-heroicons-light-bulb"
+                      class="h-5 w-5 text-warning"
+                    />
+                    <h3 class="font-semibold text-base-content">
+                      Insights
+                    </h3>
                   </div>
-                  <ul class="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                  <ul class="space-y-2 text-sm text-base-content/80">
                     <li
                       v-for="insight in predictionResults.insights"
                       :key="insight"
@@ -249,7 +305,7 @@
                     >
                       <UIcon
                         name="i-heroicons-check-circle"
-                        class="mt-0.5 h-4 w-4 flex-shrink-0 text-green-500"
+                        class="mt-0.5 h-4 w-4 flex-shrink-0 text-success"
                       />
                       {{ insight }}
                     </li>
@@ -257,9 +313,11 @@
                 </div>
 
                 <!-- Model Confidence -->
-                <div class="rounded-lg bg-gray-50 p-4 text-center dark:bg-gray-800">
-                  <div class="mb-2 text-sm text-gray-600 dark:text-gray-400">Model Confidence</div>
-                  <div class="text-2xl font-bold text-gray-900 dark:text-white">
+                <div class="rounded-lg bg-base-200 p-4 text-center">
+                  <div class="mb-2 text-sm text-base-content/60">
+                    Model confidence
+                  </div>
+                  <div class="font-mono text-2xl font-bold text-base-content">
                     {{
                       predictionResults.overallConfidence != null
                         ? predictionResults.overallConfidence + '%'
@@ -268,13 +326,13 @@
                   </div>
                   <div
                     v-if="predictionResults.modelUsed"
-                    class="mt-1 text-xs font-medium text-gray-700 dark:text-gray-300"
+                    class="mt-1 text-xs font-medium text-base-content/70"
                   >
                     Model: {{ predictionResults.modelUsed }}
                   </div>
                   <div
                     v-if="predictionResults.trainingSamples"
-                    class="mt-1 text-xs text-gray-500"
+                    class="mt-1 text-xs text-base-content/50"
                   >
                     Based on {{ predictionResults.trainingSamples }} training samples
                   </div>
@@ -287,13 +345,13 @@
     </section>
 
     <!-- How It Works -->
-    <section class="bg-gray-50 py-20 dark:bg-gray-900/50">
+    <section class="bg-base-200 py-16">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-16 text-center">
-          <h2 class="mb-4 text-3xl font-bold text-gray-900 dark:text-white">
-            How Our AI Prediction Works
+          <h2 class="mb-4 text-3xl font-bold text-base-content">
+            How the prediction works
           </h2>
-          <p class="mx-auto max-w-2xl text-lg text-gray-600 dark:text-gray-300">
+          <p class="mx-auto max-w-2xl text-lg text-base-content/60">
             Our Python-based machine learning models (scikit-learn, XGBoost, distilled trees) analyze thousands of phone specifications to
             provide accurate predictions and market insights.
           </p>
@@ -301,49 +359,60 @@
 
         <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
           <DCard
-            class="group text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            class="border border-base-300 bg-base-100 text-center shadow-sm"
           >
             <div
-              class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 p-4 dark:bg-blue-900/30"
+              class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 p-3"
             >
-              <Icon name="i-heroicons-server-stack" class="h-8 w-8 text-blue-600" />
+              <Icon
+                name="i-heroicons-server-stack"
+                class="h-6 w-6 text-primary"
+              />
             </div>
-            <h3 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
-              Data Processing
+            <h3 class="mb-3 text-xl font-semibold text-base-content">
+              Data processing
             </h3>
-            <p class="text-gray-600 dark:text-gray-300">
+            <p class="text-base-content/60">
               Advanced feature engineering and preprocessing of phone specifications with a
               Python data pipeline.
             </p>
           </DCard>
 
           <DCard
-            class="group text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            class="border border-base-300 bg-base-100 text-center shadow-sm"
           >
             <div
-              class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-purple-100 p-4 dark:bg-purple-900/30"
+              class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 p-3"
             >
-              <Icon name="i-heroicons-cpu-chip" class="h-8 w-8 text-purple-600" />
+              <Icon
+                name="i-heroicons-cpu-chip"
+                class="h-6 w-6 text-primary"
+              />
             </div>
-            <h3 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">Deep Learning</h3>
-            <p class="text-gray-600 dark:text-gray-300">
-              Ensemble of neural networks trained on comprehensive mobile phone datasets for
-              accurate predictions.
+            <h3 class="mb-3 text-xl font-semibold text-base-content">
+              Machine learning
+            </h3>
+            <p class="text-base-content/60">
+              Tree-based ensemble models (scikit-learn, XGBoost) trained on mobile phone
+              datasets for price estimation.
             </p>
           </DCard>
 
           <DCard
-            class="group text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            class="border border-base-300 bg-base-100 text-center shadow-sm"
           >
             <div
-              class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 p-4 dark:bg-green-900/30"
+              class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 p-3"
             >
-              <Icon name="i-heroicons-chart-bar" class="h-8 w-8 text-green-600" />
+              <Icon
+                name="i-heroicons-chart-bar"
+                class="h-6 w-6 text-primary"
+              />
             </div>
-            <h3 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
-              Market Analysis
+            <h3 class="mb-3 text-xl font-semibold text-base-content">
+              Market analysis
             </h3>
-            <p class="text-gray-600 dark:text-gray-300">
+            <p class="text-base-content/60">
               Real-time market trend analysis and competitive positioning based on current market
               data.
             </p>
@@ -382,7 +451,7 @@ interface PredictionResult {
 
 // Page meta (fallback for environments without Nuxt auto-imports)
 onMounted(async () => {
-  document.title = 'AI Predictions Demo - MATLAB Analytics';
+  document.title = 'AI Predictions Demo - Mobile Price Intelligence';
   const existing = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
   const content =
     'Experience AI-powered phone price predictions using machine learning models';

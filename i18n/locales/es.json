@@ -2,9 +2,9 @@
   "$schema": "../loccy.config.json",
   "common": {
     "app": {
-      "name": "MATLAB Analytics",
-      "tagline": "Plataforma de Aprendizaje Profundo",
-      "description": "Explora modelos de aprendizaje profundo, analiza conjuntos de datos de teléfonos móviles y descubre información con MATLAB y tecnologías web modernas"
+      "name": "Mobile Price Intelligence",
+      "tagline": "Analítica ML para conjuntos de datos móviles",
+      "description": "Analice precios y especificaciones de teléfonos móviles, compare dispositivos y estime precios de mercado con aprendizaje automático"
     },
     "navigation": {
       "home": "Inicio",
@@ -74,7 +74,7 @@
   },
   "dashboard": {
     "title": "Panel de Control",
-    "welcome": "Bienvenido a MATLAB Analytics",
+    "welcome": "Bienvenido a Mobile Price Intelligence",
     "sidebar": {
       "dashboard": "Panel de Control",
       "viewSite": "Ver Sitio",

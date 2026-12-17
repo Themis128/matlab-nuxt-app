@@ -8,7 +8,7 @@ const mockUseRoute = vi.fn(() => ({
 }));
 const mockUseRuntimeConfig = vi.fn(() => ({
   public: {
-    siteUrl: 'https://matlab-analytics.com',
+    siteUrl: 'https://matlab-nuxt-app.vercel.app',
   },
 }));
 
@@ -39,7 +39,7 @@ describe('usePageSeo', () => {
     mockUseRoute.mockReturnValue({ path: '/test-page' });
     mockUseRuntimeConfig.mockReturnValue({
       public: {
-        siteUrl: 'https://matlab-analytics.com',
+        siteUrl: 'https://matlab-nuxt-app.vercel.app',
       },
     });
   });
@@ -52,17 +52,17 @@ describe('usePageSeo', () => {
 
     expect(mockUseSeoMeta).toHaveBeenCalled();
     expect(mockUseHead).toHaveBeenCalled();
-    expect(result.title).toBe('Test Page - MATLAB Analytics');
+    expect(result.title).toBe('Test Page - Mobile Price Intelligence');
     expect(result.description).toBe('Test description');
   });
 
   it('should not add site name if title already contains it', () => {
     const result = usePageSeo({
-      title: 'Test Page - MATLAB Analytics',
+      title: 'Test Page - Mobile Price Intelligence',
       description: 'Test description',
     });
 
-    expect(result.title).toBe('Test Page - MATLAB Analytics');
+    expect(result.title).toBe('Test Page - Mobile Price Intelligence');
   });
 
   it('should construct full URL from route path', () => {
@@ -73,7 +73,7 @@ describe('usePageSeo', () => {
       description: 'Product page',
     });
 
-    expect(result.url).toBe('https://matlab-analytics.com/products');
+    expect(result.url).toBe('https://matlab-nuxt-app.vercel.app/products');
   });
 
   it('should use provided URL if given', () => {
@@ -93,7 +93,7 @@ describe('usePageSeo', () => {
       image: '/images/test.jpg',
     });
 
-    expect(result.image).toBe('https://matlab-analytics.com/images/test.jpg');
+    expect(result.image).toBe('https://matlab-nuxt-app.vercel.app/images/test.jpg');
   });
 
   it('should use absolute image URL as-is', () => {
@@ -112,7 +112,7 @@ describe('usePageSeo', () => {
       description: 'Test',
     });
 
-    expect(result.image).toBe('https://matlab-analytics.com/og-image.jpg');
+    expect(result.image).toBe('https://matlab-nuxt-app.vercel.app/og-image.jpg');
   });
 
   it('should include keywords in meta tags', () => {
@@ -149,9 +149,9 @@ describe('usePageSeo', () => {
     });
 
     const call = mockUseSeoMeta.mock.calls[0]![0];
-    expect(call.ogTitle).toBe('Test - MATLAB Analytics');
+    expect(call.ogTitle).toBe('Test - Mobile Price Intelligence');
     expect(call.ogDescription).toBe('Test description');
     expect(call.twitterCard).toBe('summary_large_image');
-    expect(call.twitterTitle).toBe('Test - MATLAB Analytics');
+    expect(call.twitterTitle).toBe('Test - Mobile Price Intelligence');
   });
 });

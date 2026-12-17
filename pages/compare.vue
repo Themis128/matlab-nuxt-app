@@ -4,7 +4,7 @@
     <section class="relative overflow-hidden py-20">
       <div class="bg-grid-pattern absolute inset-0 opacity-5 dark:opacity-10" />
       <div
-        class="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-indigo-500/10 to-purple-500/10"
+        class="absolute inset-0 bg-primary/5"
       />
 
       <div class="container relative mx-auto px-4 sm:px-6 lg:px-8">
@@ -12,7 +12,10 @@
           <div
             class="mb-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-100 to-indigo-100 px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm dark:from-blue-900/30 dark:to-indigo-900/30 dark:text-blue-300"
           >
-            <Icon name="heroicons:scale" class="h-4 w-4" />
+            <Icon
+              name="heroicons:scale"
+              class="h-4 w-4"
+            />
             Phone Comparison
           </div>
           <h1 class="mb-4 text-5xl font-extrabold text-base-content sm:text-6xl">
@@ -28,14 +31,20 @@
         <div class="mx-auto max-w-5xl">
           <DCard class="border-2 border-base-300 bg-base-100/90 p-8 shadow-2xl backdrop-blur-xl">
             <div class="mb-8 text-center">
-              <h2 class="mb-3 text-3xl font-bold text-base-content">Select Phones to Compare</h2>
+              <h2 class="mb-3 text-3xl font-bold text-base-content">
+                Select Phones to Compare
+              </h2>
               <p class="text-lg opacity-70">
                 Choose up to 4 phones to compare their specifications
               </p>
             </div>
 
             <div class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-              <div v-for="(model, index) in models" :key="index" class="space-y-3">
+              <div
+                v-for="(model, index) in models"
+                :key="index"
+                class="space-y-3"
+              >
                 <label class="fieldset-label">Phone {{ index + 1 }}</label>
                 <DSelect
                   :model-value="model?.name || ''"
@@ -47,15 +56,34 @@
                     (value: any) => handlePhoneSelect(String(value || ''), index)
                   "
                 />
-                <DButton v-if="model" size="xs" variant="error" @click="removeModel(index)">
-                  <Icon name="heroicons:x-mark" class="h-4 w-4" />
+                <DButton
+                  v-if="model"
+                  size="xs"
+                  variant="error"
+                  @click="removeModel(index)"
+                >
+                  <Icon
+                    name="heroicons:x-mark"
+                    class="h-4 w-4"
+                  />
                   Remove
                 </DButton>
               </div>
-              <div v-if="canAddMore" class="space-y-3">
+              <div
+                v-if="canAddMore"
+                class="space-y-3"
+              >
                 <label class="fieldset-label">Add Phone</label>
-                <DButton size="lg" variant="outline" class="w-full" @click="addEmptySlot">
-                  <Icon name="heroicons:plus" class="h-5 w-5" />
+                <DButton
+                  size="lg"
+                  variant="outline"
+                  class="w-full"
+                  @click="addEmptySlot"
+                >
+                  <Icon
+                    name="heroicons:plus"
+                    class="h-5 w-5"
+                  />
                   Add Another
                 </DButton>
               </div>
@@ -66,21 +94,27 @@
                 v-if="models && models.length > 0"
                 size="md"
                 variant="ghost"
-                class="transition-all duration-200 hover:scale-105"
+                class="transition-all duration-200"
                 @click="clearComparison"
               >
-                <Icon name="heroicons:trash" class="h-4 w-4" />
+                <Icon
+                  name="heroicons:trash"
+                  class="h-4 w-4"
+                />
                 Clear All
               </DButton>
               <DButton
                 size="lg"
                 variant="primary"
-                class="font-semibold shadow-lg transition-all duration-200 hover:scale-105 hover:shadow-xl"
+                class="font-semibold shadow-lg transition-all duration-200"
                 :disabled="!models || models.length < 2"
                 :loading="isLoading"
                 @click="handleCompare"
               >
-                <Icon name="heroicons:arrow-right" class="mr-2 h-5 w-5" />
+                <Icon
+                  name="heroicons:arrow-right"
+                  class="mr-2 h-5 w-5"
+                />
                 Compare Selected Phones
               </DButton>
             </div>
@@ -100,7 +134,10 @@
           <div
             class="mb-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-info/20 to-secondary/20 px-4 py-2 text-sm font-semibold text-info shadow-sm"
           >
-            <Icon name="heroicons:chart-bar" class="h-4 w-4" />
+            <Icon
+              name="heroicons:chart-bar"
+              class="h-4 w-4"
+            />
             Comparison Results
           </div>
           <h2
@@ -113,11 +150,14 @@
           </p>
         </div>
 
-        <div v-auto-animate class="mb-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          v-auto-animate
+          class="mb-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+        >
           <DCard
             v-for="(phone, index) in comparisonData"
             :key="phone.id || index"
-            class="group relative overflow-hidden border-2 border-base-300/50 bg-base-100 p-6 text-center transition-all duration-300 hover:-translate-y-2 hover:border-info hover:shadow-2xl"
+            class="group relative overflow-hidden border-2 border-base-300/50 bg-base-100 p-6 text-center transition-all duration-300 hover:border-info"
           >
             <div class="relative mb-6 flex justify-center">
               <div
@@ -139,10 +179,13 @@
                 class="absolute -right-2 -top-2 h-8 w-8 rounded-full p-0 shadow-lg transition-all duration-200 hover:scale-110"
                 @click="removeModel(index)"
               >
-                <Icon name="heroicons:x-mark" class="h-4 w-4" />
+                <Icon
+                  name="heroicons:x-mark"
+                  class="h-4 w-4"
+                />
               </DButton>
             </div>
-            <h3 class="mb-2 text-xl font-bold text-gray-900 dark:text-white">
+            <h3 class="mb-2 text-xl font-bold text-base-content">
               {{ phone.name }}
             </h3>
             <p class="mb-3 text-sm font-medium text-blue-600 dark:text-blue-400">
@@ -160,16 +203,16 @@
         >
           <table class="w-full bg-white dark:bg-gray-800">
             <thead
-              class="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800"
+              class="bg-base-200"
             >
               <tr>
-                <th class="px-8 py-5 text-left text-base font-bold text-gray-900 dark:text-white">
+                <th class="px-8 py-5 text-left text-base font-bold text-base-content">
                   Specification
                 </th>
                 <th
                   v-for="phone in comparisonData"
                   :key="phone.id"
-                  class="min-w-48 px-8 py-5 text-center text-base font-bold text-gray-900 dark:text-white"
+                  class="min-w-48 px-8 py-5 text-center text-base font-bold text-base-content"
                 >
                   {{ phone.name }}
                 </th>
@@ -177,39 +220,37 @@
             </thead>
             <tbody class="divide-y-2 divide-gray-200 dark:divide-gray-700">
               <tr class="transition-colors duration-200 hover:bg-gray-50 dark:hover:bg-gray-700/50">
-                <td class="px-8 py-5 text-base font-semibold text-gray-900 dark:text-white">
+                <td class="px-8 py-5 text-base font-semibold text-base-content">
                   Price
                 </td>
                 <td
                   v-for="phone in comparisonData"
                   :key="phone.id"
-                  class="px-8 py-5 text-center text-base text-gray-600 dark:text-gray-300"
+                  class="px-8 py-5 text-center text-base text-base-content/60"
                 >
-                  <span class="font-bold text-green-600 dark:text-green-400"
-                    >${{ phone.price }}</span
-                  >
+                  <span class="font-bold text-green-600 dark:text-green-400">${{ phone.price }}</span>
                 </td>
               </tr>
               <tr class="transition-colors duration-200 hover:bg-gray-50 dark:hover:bg-gray-700/50">
-                <td class="px-8 py-5 text-base font-semibold text-gray-900 dark:text-white">
+                <td class="px-8 py-5 text-base font-semibold text-base-content">
                   Display
                 </td>
                 <td
                   v-for="phone in comparisonData"
                   :key="phone.id"
-                  class="px-6 py-4 text-center text-sm text-gray-600 dark:text-gray-300"
+                  class="px-6 py-4 text-center text-sm text-base-content/60"
                 >
                   {{ phone.display }} {{ phone.displayType }}
                 </td>
               </tr>
               <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
-                <td class="px-6 py-4 text-sm font-medium text-gray-900 dark:text-white">
+                <td class="px-6 py-4 text-sm font-medium text-base-content">
                   Processor
                 </td>
                 <td
                   v-for="phone in comparisonData"
                   :key="phone.id"
-                  class="px-6 py-4 text-center text-sm text-gray-600 dark:text-gray-300"
+                  class="px-6 py-4 text-center text-sm text-base-content/60"
                 >
                   {{ phone.processor }}
                 </td>
@@ -219,32 +260,59 @@
         </div>
 
         <div class="mt-12 flex flex-col justify-center gap-4 sm:flex-row">
-          <DButton size="lg" variant="outline" class="font-semibold" @click="handleExport">
-            <Icon name="i-heroicons-arrow-down-tray" class="mr-2 h-5 w-5" />
+          <DButton
+            size="lg"
+            variant="outline"
+            class="font-semibold"
+            @click="handleExport"
+          >
+            <Icon
+              name="i-heroicons-arrow-down-tray"
+              class="mr-2 h-5 w-5"
+            />
             Export Comparison
           </DButton>
-          <DButton size="lg" variant="info" class="font-semibold" @click="viewBestDeal">
-            <Icon name="i-heroicons-shopping-bag" class="mr-2 h-5 w-5" />
+          <DButton
+            size="lg"
+            variant="info"
+            class="font-semibold"
+            @click="viewBestDeal"
+          >
+            <Icon
+              name="i-heroicons-shopping-bag"
+              class="mr-2 h-5 w-5"
+            />
             View Best Deal
           </DButton>
         </div>
       </div>
     </section>
 
-    <section v-else class="bg-gray-50 py-20 dark:bg-gray-900/50">
+    <section
+      v-else
+      class="bg-gray-50 py-20 dark:bg-gray-900/50"
+    >
       <div class="container mx-auto px-4 text-center sm:px-6 lg:px-8">
         <Icon
           name="i-heroicons-scale"
           class="mx-auto mb-6 h-24 w-24 text-gray-300 dark:text-gray-600"
         />
-        <h2 class="mb-4 text-3xl font-bold text-gray-900 dark:text-white">
+        <h2 class="mb-4 text-3xl font-bold text-base-content">
           Ready to Compare Phones?
         </h2>
-        <p class="mx-auto mb-8 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
+        <p class="mx-auto mb-8 max-w-2xl text-lg text-base-content/60">
           Select at least 2 phones above to see a detailed side-by-side comparison.
         </p>
-        <DButton size="lg" variant="info" class="font-semibold" @click="scrollToTop">
-          <Icon name="i-heroicons-plus" class="mr-2 h-5 w-5" />
+        <DButton
+          size="lg"
+          variant="info"
+          class="font-semibold"
+          @click="scrollToTop"
+        >
+          <Icon
+            name="i-heroicons-plus"
+            class="mr-2 h-5 w-5"
+          />
           Add Phones to Compare
         </DButton>
       </div>
@@ -266,7 +334,7 @@ import { useUserActivity } from '../composables/useUserActivity';
 
 // Page SEO meta tags with structured data (set at top level for better SEO)
 usePageSeoWithStructuredData({
-  title: 'Compare Phones - MATLAB Analytics',
+  title: 'Compare Phones - Mobile Price Intelligence',
   description:
     'Compare mobile phones side by side with detailed specifications, features, and performance metrics. Make informed decisions with comprehensive phone comparison tools.',
   keywords: [

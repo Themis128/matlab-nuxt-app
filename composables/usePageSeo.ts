@@ -19,7 +19,7 @@ interface PageSeoOptions {
 export const usePageSeo = (options: PageSeoOptions) => {
   const config = useRuntimeConfig();
   const route = useRoute();
-  const siteUrl = (config.public?.siteUrl as string) || 'https://matlab-analytics.com';
+  const siteUrl = (config.public?.siteUrl as string) || 'https://matlab-nuxt-app.vercel.app';
 
   // Construct full URL
   const fullUrl = options.url || `${siteUrl}${route.path}`;
@@ -34,7 +34,7 @@ export const usePageSeo = (options: PageSeoOptions) => {
   // Set page title with site name
   const fullTitle = options.title.includes(' - ')
     ? options.title
-    : `${options.title} - MATLAB Analytics`;
+    : `${options.title} - Mobile Price Intelligence`;
 
   // Build keywords string
   const keywordsString = options.keywords?.join(', ') || '';
@@ -52,7 +52,7 @@ export const usePageSeo = (options: PageSeoOptions) => {
     ogImage: imageUrl,
     ogUrl: fullUrl,
     ogType: options.type === 'product' ? 'website' : options.type || 'website',
-    ogSiteName: 'MATLAB Analytics',
+    ogSiteName: 'Mobile Price Intelligence',
 
     // Twitter Card tags
     twitterCard: 'summary_large_image',
@@ -69,7 +69,7 @@ export const usePageSeo = (options: PageSeoOptions) => {
 
     // Additional meta tags
     robots: 'index, follow',
-    author: options.author || 'MATLAB Analytics',
+    author: options.author || 'Mobile Price Intelligence',
   });
 
   if (keywordsString) {

@@ -138,7 +138,7 @@ onMounted(() => {
 
 // SEO meta tags
 usePageSeo({
-  title: 'Notifications - MATLAB Analytics',
-  description: 'Your MATLAB Analytics notifications and alerts.',
+  title: 'Notifications - Mobile Price Intelligence',
+  description: 'Your Mobile Price Intelligence notifications and alerts.',
 });
 </script>
