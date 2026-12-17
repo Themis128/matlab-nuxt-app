@@ -1,8 +1,14 @@
 <!-- components/daisyui/DSelect.vue -->
 <template>
   <div class="fieldset w-full">
-    <legend v-if="label" class="fieldset-legend">
-      {{ label }}<span v-if="required" class="text-error"> *</span>
+    <legend
+      v-if="label"
+      class="fieldset-legend"
+    >
+      {{ label }}<span
+        v-if="required"
+        class="text-error"
+      > *</span>
     </legend>
     <select
       :value="modelValue"
@@ -10,7 +16,11 @@
       :class="selectClasses"
       @change="$emit('update:modelValue', ($event.target as HTMLSelectElement).value)"
     >
-      <option v-if="placeholder" disabled :selected="!modelValue">
+      <option
+        v-if="placeholder"
+        disabled
+        :selected="!modelValue"
+      >
         {{ placeholder }}
       </option>
       <option
@@ -21,7 +31,10 @@
         {{ getOptionLabel(option) }}
       </option>
     </select>
-    <p v-if="hint || error" :class="['label', { 'text-error': error }]">
+    <p
+      v-if="hint || error"
+      :class="['label', { 'text-error': error }]"
+    >
       {{ error || hint }}
     </p>
   </div>

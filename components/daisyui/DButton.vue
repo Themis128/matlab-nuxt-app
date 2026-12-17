@@ -6,8 +6,15 @@
     :type="type"
     @click="$emit('click', $event)"
   >
-    <span v-if="loading" class="loading loading-spinner loading-sm" />
-    <Icon v-else-if="icon" :name="icon" class="w-5 h-5" />
+    <span
+      v-if="loading"
+      class="loading loading-spinner loading-sm"
+    />
+    <Icon
+      v-else-if="icon"
+      :name="icon"
+      class="w-5 h-5"
+    />
     <slot />
   </button>
 </template>

@@ -44,10 +44,10 @@
               @keyup.enter="performSearch"
             >
             <div
-              class="absolute right-3 top-1/2 hidden -translate-y-1/2 text-xs text-gray-400 sm:block"
+              class="absolute right-3 top-1/2 hidden -translate-y-1/2 text-xs text-base-content/40 sm:block"
             >
               <kbd
-                class="rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 text-xs font-semibold text-gray-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400"
+                class="rounded border border-base-300 bg-base-200 px-1.5 py-0.5 text-xs font-semibold text-base-content/50 dark:border-gray-600 dark:bg-base-200 dark:text-base-content/40"
               >
                 ⏎
               </kbd>

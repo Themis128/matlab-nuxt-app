@@ -7,7 +7,7 @@
     class="toggle"
     :class="[`toggle-${color}`, size ? `toggle-${size}` : '', { 'toggle-disabled': disabled }]"
     @change="$emit('update:modelValue', ($event.target as HTMLInputElement).checked)"
-  />
+  >
 </template>
 
 <script setup lang="ts">

@@ -1,7 +1,9 @@
 <template>
   <div class="sentry-health-monitor">
     <div class="mb-4 flex items-center justify-between">
-      <h3 class="text-lg font-semibold">Sentry Health</h3>
+      <h3 class="text-lg font-semibold">
+        Sentry Health
+      </h3>
       <button
         :disabled="loading"
         class="text-sm text-blue-600 hover:text-blue-800 disabled:opacity-50"
@@ -12,12 +14,18 @@
     </div>
 
     <!-- Loading State -->
-    <div v-if="loading" class="py-4 text-center">
+    <div
+      v-if="loading"
+      class="py-4 text-center"
+    >
       <div class="inline-block h-6 w-6 animate-spin rounded-full border-b-2 border-blue-600" />
     </div>
 
     <!-- Health Status -->
-    <div v-else-if="health" class="space-y-4">
+    <div
+      v-else-if="health"
+      class="space-y-4"
+    >
       <!-- Overall Status -->
       <div :class="['rounded-lg border-2 p-4', statusClass]">
         <div class="flex items-center gap-2">
@@ -34,8 +42,10 @@
       </div>
 
       <!-- Configuration Checks -->
-      <div class="rounded-lg border border-gray-200 bg-gray-50 p-4">
-        <h4 class="mb-3 font-medium">Configuration</h4>
+      <div class="rounded-lg border border-base-300 bg-base-200 p-4">
+        <h4 class="mb-3 font-medium">
+          Configuration
+        </h4>
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-sm">DSN:</span>
@@ -67,28 +77,35 @@
           </div>
           <div class="flex items-center justify-between">
             <span class="text-sm">Environment:</span>
-            <span class="text-gray-600">{{ health.checks.configuration.environment }}</span>
+            <span class="text-base-content/60">{{ health.checks.configuration.environment }}</span>
           </div>
         </div>
       </div>
 
       <!-- API Status -->
-      <div class="rounded-lg border border-gray-200 bg-gray-50 p-4">
-        <h4 class="mb-3 font-medium">API Connection</h4>
+      <div class="rounded-lg border border-base-300 bg-base-200 p-4">
+        <h4 class="mb-3 font-medium">
+          API Connection
+        </h4>
         <div class="flex items-center justify-between">
           <span class="text-sm">Status:</span>
           <span :class="health.checks.api.accessible ? 'text-green-600' : 'text-red-600'">
             {{ health.checks.api.accessible ? '✓ Connected' : '✗ Failed' }}
           </span>
         </div>
-        <p v-if="health.checks.api.error" class="mt-2 text-xs text-red-600">
+        <p
+          v-if="health.checks.api.error"
+          class="mt-2 text-xs text-red-600"
+        >
           {{ health.checks.api.error }}
         </p>
       </div>
 
       <!-- Summary -->
       <div class="rounded-lg border border-blue-200 bg-blue-50 p-4">
-        <h4 class="mb-2 font-medium">Summary</h4>
+        <h4 class="mb-2 font-medium">
+          Summary
+        </h4>
         <div class="space-y-1 text-sm">
           <p>
             <span class="font-medium">Configured:</span>
@@ -112,14 +129,19 @@
       </div>
 
       <!-- Last Check -->
-      <p class="text-center text-xs text-gray-500">
+      <p class="text-center text-xs text-base-content/50">
         Last checked: {{ formatTimestamp(health.checks.timestamp) }}
       </p>
     </div>
 
     <!-- Error State -->
-    <div v-else class="rounded-lg border border-red-200 bg-red-50 p-4">
-      <p class="text-red-800">Failed to check Sentry health</p>
+    <div
+      v-else
+      class="rounded-lg border border-red-200 bg-red-50 p-4"
+    >
+      <p class="text-red-800">
+        Failed to check Sentry health
+      </p>
     </div>
   </div>
 </template>
@@ -158,7 +180,7 @@ const loading = ref(false);
 const health = ref<SentryHealthStatus | null>(null);
 
 const statusClass = computed(() => {
-  if (!health.value) return 'bg-gray-100 border-gray-300';
+  if (!health.value) return 'bg-base-200 border-base-300';
 
   switch (health.value.status) {
     case 'healthy':
@@ -243,6 +265,6 @@ onMounted(() => {
 
 <style scoped>
 .sentry-health-monitor {
-  @apply p-4 bg-white border border-gray-200 rounded-lg;
+  @apply p-4 bg-white border border-base-300 rounded-lg;
 }
 </style>

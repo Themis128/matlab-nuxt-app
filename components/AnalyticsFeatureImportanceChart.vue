@@ -1,21 +1,32 @@
 <template>
   <div
-    class="h-[350px] w-full rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
+    class="h-[350px] w-full rounded-lg border border-base-300 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-base-200"
   >
     <div class="mb-6 flex items-center justify-between">
-      <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Feature Importance</h3>
+      <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+        Feature Importance
+      </h3>
       <div class="flex items-center gap-2">
         <div class="h-3 w-3 rounded-full bg-amber-500" />
-        <span class="text-sm text-gray-600 dark:text-gray-400">Importance</span>
+        <span class="text-sm text-base-content/60 dark:text-base-content/40">Importance</span>
       </div>
     </div>
 
     <!-- Enhanced Bar Chart -->
     <div class="relative h-[250px] w-full">
-      <svg class="h-full w-full" viewBox="0 0 500 200" preserveAspectRatio="xMidYMid meet">
+      <svg
+        class="h-full w-full"
+        viewBox="0 0 500 200"
+        preserveAspectRatio="xMidYMid meet"
+      >
         <!-- Grid lines -->
         <defs>
-          <pattern id="barGrid" width="50" height="20" patternUnits="userSpaceOnUse">
+          <pattern
+            id="barGrid"
+            width="50"
+            height="20"
+            patternUnits="userSpaceOnUse"
+          >
             <path
               d="M 50 0 L 0 0 0 20"
               fill="none"
@@ -25,15 +36,39 @@
             />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#barGrid)" />
+        <rect
+          width="100%"
+          height="100%"
+          fill="url(#barGrid)"
+        />
 
         <!-- Y-axis labels -->
         <g class="y-axis-labels">
-          <text x="5" y="15" class="fill-gray-500 text-xs dark:fill-gray-400">100%</text>
-          <text x="5" y="65" class="fill-gray-500 text-xs dark:fill-gray-400">75%</text>
-          <text x="5" y="115" class="fill-gray-500 text-xs dark:fill-gray-400">50%</text>
-          <text x="5" y="165" class="fill-gray-500 text-xs dark:fill-gray-400">25%</text>
-          <text x="5" y="195" class="fill-gray-500 text-xs dark:fill-gray-400">0%</text>
+          <text
+            x="5"
+            y="15"
+            class="fill-gray-500 text-xs dark:fill-gray-400"
+          >100%</text>
+          <text
+            x="5"
+            y="65"
+            class="fill-gray-500 text-xs dark:fill-gray-400"
+          >75%</text>
+          <text
+            x="5"
+            y="115"
+            class="fill-gray-500 text-xs dark:fill-gray-400"
+          >50%</text>
+          <text
+            x="5"
+            y="165"
+            class="fill-gray-500 text-xs dark:fill-gray-400"
+          >25%</text>
+          <text
+            x="5"
+            y="195"
+            class="fill-gray-500 text-xs dark:fill-gray-400"
+          >0%</text>
         </g>
 
         <!-- Bar Chart Bars -->
@@ -96,7 +131,7 @@
       <!-- Tooltip -->
       <div
         v-if="hoveredBarIndex !== null"
-        class="pointer-events-none absolute z-10 rounded-lg bg-gray-900 px-3 py-2 text-sm text-white shadow-lg transition-all duration-200"
+        class="pointer-events-none absolute z-10 rounded-lg bg-base-300 px-3 py-2 text-sm text-white shadow-lg transition-all duration-200"
         :style="{
           left: selectedBar.x + selectedBar.width / 2 + 'px',
           top: selectedBar.y - 40 + 'px',
@@ -111,22 +146,28 @@
     </div>
 
     <!-- Feature Statistics -->
-    <div class="mt-4 border-t border-gray-200 pt-4 dark:border-gray-600">
+    <div class="mt-4 border-t border-base-300 pt-4 dark:border-gray-600">
       <div class="grid grid-cols-3 gap-4 text-center">
         <div>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Top Feature</p>
+          <p class="text-sm text-base-content/50 dark:text-base-content/40">
+            Top Feature
+          </p>
           <p class="text-lg font-semibold text-amber-600 dark:text-amber-400">
             {{ topFeature.label }}
           </p>
         </div>
         <div>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Avg Importance</p>
+          <p class="text-sm text-base-content/50 dark:text-base-content/40">
+            Avg Importance
+          </p>
           <p class="text-lg font-semibold text-amber-600 dark:text-amber-400">
             {{ (averageImportance * 100).toFixed(1) }}%
           </p>
         </div>
         <div>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Total Features</p>
+          <p class="text-sm text-base-content/50 dark:text-base-content/40">
+            Total Features
+          </p>
           <p class="text-lg font-semibold text-gray-900 dark:text-white">
             {{ Object.keys(importance).length }}
           </p>

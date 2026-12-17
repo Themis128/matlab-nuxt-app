@@ -6,13 +6,19 @@
   >
     <template #hero-actions>
       <span class="badge badge-success badge-lg mb-4">
-        <Icon name="heroicons:currency-dollar" class="h-3 w-3" />
+        <Icon
+          name="heroicons:currency-dollar"
+          class="h-3 w-3"
+        />
         Smart Recommendations
       </span>
     </template>
 
     <!-- Budget Selection Card -->
-    <ModernSection variant="light" :show-gradient="false">
+    <ModernSection
+      variant="light"
+      :show-gradient="false"
+    >
       <div class="mx-auto max-w-2xl">
         <DCard class="border-2 border-base-300 bg-base-100/90 p-8 shadow-2xl backdrop-blur-xl">
           <div class="space-y-6">
@@ -30,7 +36,7 @@
                     max="2000"
                     step="50"
                     class="range range-success"
-                  />
+                  >
                 </div>
                 <div>
                   <label class="fieldset-label">Max Budget: ${{ budgetRange[1] }}</label>
@@ -41,7 +47,7 @@
                     max="2000"
                     step="50"
                     class="range range-success"
-                  />
+                  >
                 </div>
               </div>
             </div>
@@ -54,7 +60,10 @@
                 :loading="isLoading"
                 @click="fetchRecommendations"
               >
-                <Icon name="heroicons:sparkles" class="h-5 w-5" />
+                <Icon
+                  name="heroicons:sparkles"
+                  class="h-5 w-5"
+                />
                 Get Recommendations
               </DButton>
             </div>
@@ -84,7 +93,7 @@
                 :alt="`${phone.brand} ${phone.name}`"
                 class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
                 @error="handleImageError"
-              />
+              >
             </div>
             <div class="absolute right-4 top-4">
               <span
@@ -101,7 +110,7 @@
           <div class="p-6">
             <div class="mb-4 flex items-start justify-between">
               <div>
-                <h3 class="mb-1 text-xl font-bold text-gray-900 dark:text-white">
+                <h3 class="mb-1 text-xl font-bold text-base-content">
                   {{ phone.name }}
                 </h3>
                 <p class="text-sm font-medium text-green-600 dark:text-green-400">
@@ -112,11 +121,13 @@
                 <div class="text-3xl font-extrabold text-green-600 dark:text-green-400">
                   ${{ phone.price }}
                 </div>
-                <div class="text-xs text-gray-500">MSRP</div>
+                <div class="text-xs text-base-content/50">
+                  MSRP
+                </div>
               </div>
             </div>
 
-            <p class="mb-6 text-base leading-relaxed text-gray-600 dark:text-gray-300">
+            <p class="mb-6 text-base leading-relaxed text-base-content/60">
               {{ phone.recommendationReason }}
             </p>
 
@@ -124,7 +135,7 @@
               <DButton
                 size="md"
                 variant="success"
-                class="flex-1 font-semibold shadow-md transition-all duration-200 hover:scale-105"
+                class="flex-1 font-semibold shadow-md transition-all duration-200"
                 @click="viewPhoneDetails(phone)"
               >
                 View Details
@@ -132,7 +143,7 @@
               <DButton
                 size="md"
                 variant="outline"
-                class="flex-1 font-semibold transition-all duration-200 hover:scale-105 hover:shadow-md"
+                class="flex-1 font-semibold transition-all duration-200 hover:shadow-md"
                 @click="addPhoneToComparison(phone)"
               >
                 Compare

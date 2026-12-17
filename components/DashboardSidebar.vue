@@ -3,7 +3,7 @@
     class="sticky top-0 h-screen shrink-0 border-r transition-all duration-300 ease-in-out"
     :class="[
       open ? 'w-64' : 'w-16',
-      'border-gray-200 bg-white p-2 shadow-sm dark:border-gray-800 dark:bg-gray-900',
+      'border-base-300 bg-white p-2 shadow-sm dark:border-gray-800 dark:bg-base-300',
     ]"
   >
     <!-- Title Section -->
@@ -24,9 +24,12 @@
     </div>
 
     <!-- Bottom Section (Account) -->
-    <div v-if="open" class="space-y-1 border-t border-gray-200 pt-4 dark:border-gray-800">
+    <div
+      v-if="open"
+      class="space-y-1 border-t border-base-300 pt-4 dark:border-gray-800"
+    >
       <div
-        class="px-3 py-2 text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400"
+        class="px-3 py-2 text-xs font-medium uppercase tracking-wide text-base-content/50 dark:text-base-content/40"
       >
         Account
       </div>
@@ -42,7 +45,10 @@
     </div>
 
     <!-- Toggle Button -->
-    <ToggleClose :open="open" @toggle="$emit('toggle')" />
+    <ToggleClose
+      :open="open"
+      @toggle="$emit('toggle')"
+    />
   </nav>
 </template>
 

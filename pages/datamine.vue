@@ -212,7 +212,7 @@
           <div
             v-for="pattern in frequentPatterns"
             :key="pattern.id"
-            class="flex items-center justify-between rounded-lg bg-gray-50 p-3 dark:bg-gray-700"
+            class="flex items-center justify-between rounded-lg bg-base-200 p-3 dark:bg-base-300"
           >
             <div class="flex items-center gap-3">
               <div
@@ -253,7 +253,7 @@
           <div
             v-for="rule in associationRules"
             :key="rule.id"
-            class="rounded-lg bg-gray-50 p-3 dark:bg-gray-700"
+            class="rounded-lg bg-base-200 p-3 dark:bg-base-300"
           >
             <div class="mb-2 flex items-center justify-between">
               <div class="font-medium text-base-content">
@@ -343,7 +343,7 @@
     </div>
 
     <!-- Data Exploration -->
-    <div class="rounded-2xl bg-white p-8 shadow-lg dark:bg-gray-800">
+    <div class="rounded-2xl bg-white p-8 shadow-lg dark:bg-base-200">
       <div class="mb-8 flex items-center justify-between">
         <h2 class="text-2xl font-bold text-base-content">
           Interactive Data Explorer
@@ -366,7 +366,7 @@
       <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div class="lg:col-span-2">
           <div
-            class="flex h-96 items-center justify-center rounded-lg bg-gray-100 p-6 dark:bg-gray-700"
+            class="flex h-96 items-center justify-center rounded-lg bg-base-200 p-6 dark:bg-base-300"
           >
             <div class="text-center">
               <Icon
@@ -388,7 +388,7 @@
             Dataset Statistics
           </h3>
           <div class="space-y-4">
-            <div class="rounded-lg bg-gray-50 p-3 dark:bg-gray-700">
+            <div class="rounded-lg bg-base-200 p-3 dark:bg-base-300">
               <div class="mb-1 text-sm text-base-content/60">
                 Total Features
               </div>
@@ -396,7 +396,7 @@
                 24
               </div>
             </div>
-            <div class="rounded-lg bg-gray-50 p-3 dark:bg-gray-700">
+            <div class="rounded-lg bg-base-200 p-3 dark:bg-base-300">
               <div class="mb-1 text-sm text-base-content/60">
                 Missing Values
               </div>
@@ -404,7 +404,7 @@
                 0.02%
               </div>
             </div>
-            <div class="rounded-lg bg-gray-50 p-3 dark:bg-gray-700">
+            <div class="rounded-lg bg-base-200 p-3 dark:bg-base-300">
               <div class="mb-1 text-sm text-base-content/60">
                 Data Quality Score
               </div>
@@ -412,7 +412,7 @@
                 98.5%
               </div>
             </div>
-            <div class="rounded-lg bg-gray-50 p-3 dark:bg-gray-700">
+            <div class="rounded-lg bg-base-200 p-3 dark:bg-base-300">
               <div class="mb-1 text-sm text-base-content/60">
                 Last Updated
               </div>

@@ -1,12 +1,21 @@
 <template>
   <div class="card bg-base-100 shadow-xl">
-    <div v-if="title || description || searchable || exportable" class="card-header">
+    <div
+      v-if="title || description || searchable || exportable"
+      class="card-header"
+    >
       <div class="flex items-center justify-between">
         <div>
-          <h3 v-if="title" class="card-title">
+          <h3
+            v-if="title"
+            class="card-title"
+          >
             {{ title }}
           </h3>
-          <p v-if="description" class="text-sm opacity-70 mt-1">
+          <p
+            v-if="description"
+            class="text-sm opacity-70 mt-1"
+          >
             {{ description }}
           </p>
         </div>
@@ -19,14 +28,24 @@
                 placeholder="Search..."
                 class="input input-sm join-item w-64"
                 @input="handleSearch"
-              />
+              >
               <button class="btn btn-square btn-sm join-item">
-                <Icon name="heroicons:magnifying-glass" class="h-4 w-4" />
+                <Icon
+                  name="heroicons:magnifying-glass"
+                  class="h-4 w-4"
+                />
               </button>
             </div>
           </div>
-          <button v-if="exportable" class="btn btn-ghost btn-sm" @click="handleExport">
-            <Icon name="heroicons:arrow-down-tray" class="h-4 w-4" />
+          <button
+            v-if="exportable"
+            class="btn btn-ghost btn-sm"
+            @click="handleExport"
+          >
+            <Icon
+              name="heroicons:arrow-down-tray"
+              class="h-4 w-4"
+            />
             Export
           </button>
         </div>
@@ -34,15 +53,28 @@
     </div>
 
     <div class="card-body">
-      <div v-if="error" class="alert alert-error">
-        <Icon name="heroicons:exclamation-triangle" class="h-6 w-6" />
+      <div
+        v-if="error"
+        class="alert alert-error"
+      >
+        <Icon
+          name="heroicons:exclamation-triangle"
+          class="h-6 w-6"
+        />
         <div>
-          <h3 class="font-bold">Error</h3>
+          <h3 class="font-bold">
+            Error
+          </h3>
           <div class="text-sm">
             {{ error }}
           </div>
         </div>
-        <button class="btn btn-sm btn-ghost" @click="$emit('refresh')">Try Again</button>
+        <button
+          class="btn btn-sm btn-ghost"
+          @click="$emit('refresh')"
+        >
+          Try Again
+        </button>
       </div>
 
       <DTable
@@ -53,13 +85,22 @@
         :empty-message="emptyState?.label || 'No data available'"
       >
         <!-- Custom slot support for columns -->
-        <template v-for="(_, slot) in $slots" #[slot]="scope">
-          <slot :name="slot" v-bind="scope" />
+        <template
+          v-for="(_, slot) in $slots"
+          #[slot]="scope"
+        >
+          <slot
+            :name="slot"
+            v-bind="scope"
+          />
         </template>
       </DTable>
 
       <!-- Pagination - DaisyUI pattern -->
-      <div v-if="paginated && totalPages > 1" class="flex items-center justify-between mt-4">
+      <div
+        v-if="paginated && totalPages > 1"
+        class="flex items-center justify-between mt-4"
+      >
         <div class="text-sm opacity-70">
           Showing
           <span class="font-medium">{{ (currentPage - 1) * pageSize + 1 }}</span>

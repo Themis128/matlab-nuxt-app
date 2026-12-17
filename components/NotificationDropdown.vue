@@ -8,10 +8,16 @@
       tabindex="0"
       role="button"
     >
-      <Icon name="heroicons:bell" class="h-5 w-5" />
+      <Icon
+        name="heroicons:bell"
+        class="h-5 w-5"
+      />
 
       <!-- Unread count badge -->
-      <div v-if="unreadCount > 0" class="badge badge-error badge-sm absolute -right-1 -top-1">
+      <div
+        v-if="unreadCount > 0"
+        class="badge badge-error badge-sm absolute -right-1 -top-1"
+      >
         {{ unreadCount > 9 ? '9+' : unreadCount }}
       </div>
     </DButton>
@@ -23,16 +29,29 @@
       <!-- Header -->
       <li class="border-b border-base-300 px-3 py-2">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-semibold text-base-content">Notifications</h3>
-          <DButton v-if="unreadCount > 0" variant="ghost" size="xs" @click="handleMarkAllAsRead">
+          <h3 class="text-sm font-semibold text-base-content">
+            Notifications
+          </h3>
+          <DButton
+            v-if="unreadCount > 0"
+            variant="ghost"
+            size="xs"
+            @click="handleMarkAllAsRead"
+          >
             Mark all read
           </DButton>
         </div>
       </li>
 
       <!-- Notifications -->
-      <template v-for="item in dropdownItems" :key="item.type">
-        <li v-if="item.type === 'notification'" class="px-3 py-2">
+      <template
+        v-for="item in dropdownItems"
+        :key="item.type"
+      >
+        <li
+          v-if="item.type === 'notification'"
+          class="px-3 py-2"
+        >
           <div
             class="notification-item -m-3 cursor-pointer rounded-lg p-3 transition-colors hover:bg-base-200"
             :class="{ 'bg-base-200': !item.notification.read }"
@@ -95,7 +114,10 @@
                     @click.stop="handleActionClick(item.notification)"
                   >
                     {{ item.notification.actionText }}
-                    <Icon name="heroicons:arrow-right" class="ml-1 h-3 w-3" />
+                    <Icon
+                      name="heroicons:arrow-right"
+                      class="ml-1 h-3 w-3"
+                    />
                   </DButton>
                 </div>
               </div>
@@ -111,14 +133,27 @@
       </template>
 
       <!-- Empty state -->
-      <li v-if="notifications.length === 0" class="px-3 py-8 text-center">
-        <Icon name="heroicons:bell-slash" class="mx-auto mb-2 h-8 w-8 text-base-content/40" />
-        <p class="text-sm text-base-content/60">No notifications yet</p>
+      <li
+        v-if="notifications.length === 0"
+        class="px-3 py-8 text-center"
+      >
+        <Icon
+          name="heroicons:bell-slash"
+          class="mx-auto mb-2 h-8 w-8 text-base-content/40"
+        />
+        <p class="text-sm text-base-content/60">
+          No notifications yet
+        </p>
       </li>
 
       <!-- Footer -->
       <li class="border-t border-base-300 px-3 py-2">
-        <DButton variant="ghost" size="sm" block @click="navigateTo('/notifications')">
+        <DButton
+          variant="ghost"
+          size="sm"
+          block
+          @click="navigateTo('/notifications')"
+        >
           View all notifications
         </DButton>
       </li>

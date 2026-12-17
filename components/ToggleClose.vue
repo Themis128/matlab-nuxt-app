@@ -1,10 +1,16 @@
 <template>
   <button
-    class="absolute -right-3 top-6 flex h-6 w-6 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-400 shadow-sm transition-colors hover:text-gray-600 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-500 dark:hover:text-gray-300"
+    class="absolute -right-3 top-6 flex h-6 w-6 items-center justify-center rounded-full border border-base-300 bg-white text-base-content/40 shadow-sm transition-colors hover:text-base-content/60 dark:border-gray-700 dark:bg-base-200 dark:text-base-content/50 dark:hover:text-gray-300"
     @click="$emit('toggle')"
   >
-    <ChevronLeftIcon v-if="open" class="h-4 w-4" />
-    <ChevronRightIcon v-else class="h-4 w-4" />
+    <ChevronLeftIcon
+      v-if="open"
+      class="h-4 w-4"
+    />
+    <ChevronRightIcon
+      v-else
+      class="h-4 w-4"
+    />
   </button>
 </template>
 

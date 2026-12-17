@@ -5,14 +5,25 @@
       <div class="container mx-auto px-4 py-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <Icon name="heroicons:scale" class="h-6 w-6 text-primary" />
+            <Icon
+              name="heroicons:scale"
+              class="h-6 w-6 text-primary"
+            />
             <div>
-              <h1 class="text-xl font-bold text-base-content">Compare Devices</h1>
-              <p class="text-sm opacity-70">Side-by-side comparison</p>
+              <h1 class="text-xl font-bold text-base-content">
+                Compare Devices
+              </h1>
+              <p class="text-sm opacity-70">
+                Side-by-side comparison
+              </p>
             </div>
           </div>
           <div class="flex items-center gap-2">
-            <DButton variant="ghost" icon="heroicons:arrow-left" @click="navigateTo('/search')">
+            <DButton
+              variant="ghost"
+              icon="heroicons:arrow-left"
+              @click="navigateTo('/search')"
+            >
               Back to Search
             </DButton>
             <DButton
@@ -36,7 +47,11 @@
         <slot name="selectors">
           <!-- Default device selector if none provided -->
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div v-for="(slot, index) in comparisonSlots" :key="index" class="space-y-2">
+            <div
+              v-for="(slot, index) in comparisonSlots"
+              :key="index"
+              class="space-y-2"
+            >
               <label class="fieldset-label">Device {{ index + 1 }}</label>
               <DSelect
                 :model-value="slot.device?.name || ''"
@@ -49,7 +64,12 @@
                   }
                 "
               />
-              <DButton v-if="slot.device" size="xs" variant="error" @click="removeDevice(index)">
+              <DButton
+                v-if="slot.device"
+                size="xs"
+                variant="error"
+                @click="removeDevice(index)"
+              >
                 Remove
               </DButton>
             </div>
@@ -58,7 +78,10 @@
       </div>
 
       <!-- Comparison Table -->
-      <div v-if="hasComparisons" class="overflow-x-auto">
+      <div
+        v-if="hasComparisons"
+        class="overflow-x-auto"
+      >
         <div class="min-w-full rounded-lg border border-base-300 bg-base-100 shadow-lg">
           <!-- Sticky Header -->
           <div class="sticky top-0 z-10 border-b border-base-300 bg-base-200">
@@ -108,11 +131,26 @@
       </div>
 
       <!-- Empty State -->
-      <div v-else class="py-12 text-center">
-        <Icon name="heroicons:scale" class="mx-auto mb-4 h-16 w-16 opacity-40" />
-        <h2 class="mb-2 text-xl font-semibold text-base-content">No devices selected</h2>
-        <p class="mb-6 opacity-70">Select devices above to start comparing</p>
-        <DButton variant="primary" @click="navigateTo('/search')"> Browse Devices </DButton>
+      <div
+        v-else
+        class="py-12 text-center"
+      >
+        <Icon
+          name="heroicons:scale"
+          class="mx-auto mb-4 h-16 w-16 opacity-40"
+        />
+        <h2 class="mb-2 text-xl font-semibold text-base-content">
+          No devices selected
+        </h2>
+        <p class="mb-6 opacity-70">
+          Select devices above to start comparing
+        </p>
+        <DButton
+          variant="primary"
+          @click="navigateTo('/search')"
+        >
+          Browse Devices
+        </DButton>
       </div>
     </main>
   </div>

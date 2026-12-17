@@ -1,8 +1,22 @@
 <template>
   <div :class="containerClasses">
-    <div v-if="type === 'spinner'" :class="spinnerClasses">
-      <svg class="animate-spin" fill="none" viewBox="0 0 24 24">
-        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+    <div
+      v-if="type === 'spinner'"
+      :class="spinnerClasses"
+    >
+      <svg
+        class="animate-spin"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="opacity-25"
+          cx="12"
+          cy="12"
+          r="10"
+          stroke="currentColor"
+          stroke-width="4"
+        />
         <path
           class="opacity-75"
           fill="currentColor"
@@ -11,7 +25,10 @@
       </svg>
     </div>
 
-    <div v-else-if="type === 'dots'" class="flex space-x-1">
+    <div
+      v-else-if="type === 'dots'"
+      class="flex space-x-1"
+    >
       <div
         v-for="i in 3"
         :key="i"
@@ -20,15 +37,24 @@
       />
     </div>
 
-    <div v-else-if="type === 'pulse'" :class="pulseClasses" />
+    <div
+      v-else-if="type === 'pulse'"
+      :class="pulseClasses"
+    />
 
-    <div v-else-if="type === 'skeleton'" class="space-y-3">
-      <div class="h-4 w-3/4 animate-pulse rounded bg-gray-200 dark:bg-gray-700" />
-      <div class="h-4 w-1/2 animate-pulse rounded bg-gray-200 dark:bg-gray-700" />
-      <div class="h-4 w-5/6 animate-pulse rounded bg-gray-200 dark:bg-gray-700" />
+    <div
+      v-else-if="type === 'skeleton'"
+      class="space-y-3"
+    >
+      <div class="h-4 w-3/4 animate-pulse rounded bg-gray-200 dark:bg-base-300" />
+      <div class="h-4 w-1/2 animate-pulse rounded bg-gray-200 dark:bg-base-300" />
+      <div class="h-4 w-5/6 animate-pulse rounded bg-gray-200 dark:bg-base-300" />
     </div>
 
-    <div v-else-if="type === 'bars'" class="flex items-end space-x-1">
+    <div
+      v-else-if="type === 'bars'"
+      class="flex items-end space-x-1"
+    >
       <div
         v-for="i in 4"
         :key="i"
@@ -41,7 +67,10 @@
     </div>
 
     <!-- Loading Text -->
-    <p v-if="showText" :class="textClasses">
+    <p
+      v-if="showText"
+      :class="textClasses"
+    >
       {{ loadingText }}
     </p>
   </div>
@@ -106,7 +135,7 @@ const colorClasses = {
   red: 'text-red-600 dark:text-red-400',
   yellow: 'text-yellow-600 dark:text-yellow-400',
   purple: 'text-purple-600 dark:text-purple-400',
-  gray: 'text-gray-600 dark:text-gray-400',
+  gray: 'text-base-content/60 dark:text-base-content/40',
 };
 
 const dotColors = {
@@ -125,7 +154,7 @@ const containerClasses = computed(() => [
     'fixed inset-0 z-50': props.fullScreen,
     'absolute inset-0': props.overlay && !props.fullScreen,
     'min-h-screen': props.centered && !props.fullScreen && !props.overlay,
-    'bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg': props.overlay || props.fullScreen,
+    'bg-white/95 dark:bg-base-300/95 backdrop-blur-lg': props.overlay || props.fullScreen,
   },
 ]);
 

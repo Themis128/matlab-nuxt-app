@@ -1,13 +1,25 @@
 <template>
   <!-- DaisyUI Modal per migration guide -->
   <Teleport to="body">
-    <dialog :class="{ 'modal-open': isOpen }" class="modal" @click.self="closeDialog">
+    <dialog
+      :class="{ 'modal-open': isOpen }"
+      class="modal"
+      @click.self="closeDialog"
+    >
       <div class="modal-box max-w-md">
         <!-- Animated background pattern -->
         <div class="absolute inset-0 overflow-hidden rounded-2xl opacity-5">
-          <svg class="absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg">
+          <svg
+            class="absolute inset-0 h-full w-full"
+            xmlns="http://www.w3.org/2000/svg"
+          >
             <defs>
-              <pattern id="modal-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <pattern
+                id="modal-grid"
+                width="20"
+                height="20"
+                patternUnits="userSpaceOnUse"
+              >
                 <path
                   d="M 20 0 L 0 0 0 20"
                   fill="none"
@@ -17,7 +29,11 @@
                 />
               </pattern>
             </defs>
-            <rect width="100%" height="100%" fill="url(#modal-grid)" />
+            <rect
+              width="100%"
+              height="100%"
+              fill="url(#modal-grid)"
+            />
           </svg>
         </div>
 
@@ -34,7 +50,7 @@
               User Preferences
             </h3>
           </div>
-          <p class="text-sm text-gray-600 dark:text-gray-400">
+          <p class="text-sm text-base-content/60 dark:text-base-content/40">
             Customize your experience with these settings
           </p>
         </div>
@@ -58,8 +74,17 @@
                     handlePreferenceChange('theme', ($event.target as HTMLSelectElement).value)
                   "
                 >
-                  <option disabled selected>Select theme</option>
-                  <option v-for="option in themeOptions" :key="option.value" :value="option.value">
+                  <option
+                    disabled
+                    selected
+                  >
+                    Select theme
+                  </option>
+                  <option
+                    v-for="option in themeOptions"
+                    :key="option.value"
+                    :value="option.value"
+                  >
                     {{ option.label }}
                   </option>
                 </select>
@@ -75,9 +100,9 @@
                 <label class="font-semibold text-gray-800 dark:text-gray-200">Animations</label>
               </div>
               <div
-                class="flex items-center justify-between rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-slate-700 dark:bg-slate-800/50"
+                class="flex items-center justify-between rounded-xl border border-base-300 bg-base-200 p-3 dark:border-slate-700 dark:bg-slate-800/50"
               >
-                <span class="text-sm text-gray-600 dark:text-gray-400">
+                <span class="text-sm text-base-content/60 dark:text-base-content/40">
                   {{ localPreferences.animations ? 'Enabled' : 'Disabled' }}
                 </span>
                 <!-- Custom Toggle Switch -->
@@ -120,9 +145,9 @@
                 <label class="font-semibold text-gray-800 dark:text-gray-200">Compact Mode</label>
               </div>
               <div
-                class="flex items-center justify-between rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-slate-700 dark:bg-slate-800/50"
+                class="flex items-center justify-between rounded-xl border border-base-300 bg-base-200 p-3 dark:border-slate-700 dark:bg-slate-800/50"
               >
-                <span class="text-sm text-gray-600 dark:text-gray-400">
+                <span class="text-sm text-base-content/60 dark:text-base-content/40">
                   {{ localPreferences.compactMode ? 'Enabled' : 'Disabled' }}
                 </span>
                 <div
@@ -164,9 +189,9 @@
                 <label class="font-semibold text-gray-800 dark:text-gray-200">Auto Refresh</label>
               </div>
               <div
-                class="flex items-center justify-between rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-slate-700 dark:bg-slate-800/50"
+                class="flex items-center justify-between rounded-xl border border-base-300 bg-base-200 p-3 dark:border-slate-700 dark:bg-slate-800/50"
               >
-                <span class="text-sm text-gray-600 dark:text-gray-400">
+                <span class="text-sm text-base-content/60 dark:text-base-content/40">
                   {{ localPreferences.autoRefresh ? 'Enabled' : 'Disabled' }}
                 </span>
                 <div
@@ -202,16 +227,28 @@
 
           <!-- Enhanced Footer -->
           <div class="modal-action mt-8 flex justify-between gap-3 border-t pt-6">
-            <button class="btn btn-ghost" @click="resetToDefaults">
+            <button
+              class="btn btn-ghost"
+              @click="resetToDefaults"
+            >
               <ArrowPathIcon class="h-4 w-4" />
               Reset to Defaults
             </button>
-            <button class="btn btn-primary" @click="closeDialog">Close</button>
+            <button
+              class="btn btn-primary"
+              @click="closeDialog"
+            >
+              Close
+            </button>
           </div>
         </div>
       </div>
       <!-- DaisyUI modal backdrop -->
-      <form method="dialog" class="modal-backdrop" @click="closeDialog">
+      <form
+        method="dialog"
+        class="modal-backdrop"
+        @click="closeDialog"
+      >
         <button>close</button>
       </form>
     </dialog>

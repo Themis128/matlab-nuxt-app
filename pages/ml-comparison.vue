@@ -134,7 +134,7 @@
               <div class="w-20 text-sm font-medium opacity-70">
                 {{ model.name }}
               </div>
-              <div class="h-2 flex-1 rounded-full bg-gray-200 dark:bg-gray-700">
+              <div class="h-2 flex-1 rounded-full bg-gray-200 dark:bg-base-300">
                 <div
                   class="h-2 rounded-full transition-all duration-500"
                   :class="model.color.replace('bg-', 'bg-')"
@@ -161,7 +161,7 @@
               <div class="w-20 text-sm font-medium opacity-70">
                 {{ model.name }}
               </div>
-              <div class="h-2 flex-1 rounded-full bg-gray-200 dark:bg-gray-700">
+              <div class="h-2 flex-1 rounded-full bg-gray-200 dark:bg-base-300">
                 <div
                   class="h-2 rounded-full transition-all duration-500"
                   :class="model.color.replace('bg-', 'bg-')"
@@ -189,7 +189,7 @@
             v-for="recommendation in recommendations"
             :key="recommendation.id"
           >
-            <div class="rounded-lg bg-white p-6 shadow-sm dark:bg-gray-800">
+            <div class="rounded-lg bg-white p-6 shadow-sm dark:bg-base-200">
               <div class="text-center">
                 <div
                   class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full"

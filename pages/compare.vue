@@ -199,9 +199,9 @@
 
         <!-- Enhanced Comparison Table -->
         <div
-          class="overflow-x-auto rounded-2xl border-2 border-gray-200/50 shadow-2xl dark:border-gray-700/50"
+          class="overflow-x-auto rounded-2xl border-2 border-base-300/50 shadow-2xl dark:border-gray-700/50"
         >
-          <table class="w-full bg-white dark:bg-gray-800">
+          <table class="w-full bg-white dark:bg-base-200">
             <thead
               class="bg-base-200"
             >
@@ -219,7 +219,7 @@
               </tr>
             </thead>
             <tbody class="divide-y-2 divide-gray-200 dark:divide-gray-700">
-              <tr class="transition-colors duration-200 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+              <tr class="transition-colors duration-200 hover:bg-base-200 dark:hover:bg-base-300/50">
                 <td class="px-8 py-5 text-base font-semibold text-base-content">
                   Price
                 </td>
@@ -231,7 +231,7 @@
                   <span class="font-bold text-green-600 dark:text-green-400">${{ phone.price }}</span>
                 </td>
               </tr>
-              <tr class="transition-colors duration-200 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+              <tr class="transition-colors duration-200 hover:bg-base-200 dark:hover:bg-base-300/50">
                 <td class="px-8 py-5 text-base font-semibold text-base-content">
                   Display
                 </td>
@@ -243,7 +243,7 @@
                   {{ phone.display }} {{ phone.displayType }}
                 </td>
               </tr>
-              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+              <tr class="hover:bg-base-200 dark:hover:bg-base-300">
                 <td class="px-6 py-4 text-sm font-medium text-base-content">
                   Processor
                 </td>
@@ -290,12 +290,12 @@
 
     <section
       v-else
-      class="bg-gray-50 py-20 dark:bg-gray-900/50"
+      class="bg-base-200 py-20 dark:bg-base-300/50"
     >
       <div class="container mx-auto px-4 text-center sm:px-6 lg:px-8">
         <Icon
           name="i-heroicons-scale"
-          class="mx-auto mb-6 h-24 w-24 text-gray-300 dark:text-gray-600"
+          class="mx-auto mb-6 h-24 w-24 text-gray-300 dark:text-base-content/60"
         />
         <h2 class="mb-4 text-3xl font-bold text-base-content">
           Ready to Compare Phones?

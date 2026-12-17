@@ -397,7 +397,7 @@ const updateSystemMetrics = async () => {
 };
 
 const scrollToConfig = () => {
-  const configSection = document.querySelector('.rounded-2xl.bg-gray-50');
+  const configSection = document.querySelector('.rounded-2xl.bg-base-200');
   if (configSection) {
     configSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

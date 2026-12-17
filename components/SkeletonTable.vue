@@ -1,6 +1,9 @@
 <template>
   <DCard>
-    <template v-if="showHeader" #header>
+    <template
+      v-if="showHeader"
+      #header
+    >
       <div class="flex items-center justify-between">
         <div class="h-6 w-1/4 animate-pulse rounded bg-base-300" />
         <div class="h-4 w-32 animate-pulse rounded bg-base-300" />
@@ -10,21 +13,38 @@
       <table class="table table-zebra w-full">
         <thead>
           <tr>
-            <th v-for="i in columns" :key="i" class="px-4 py-3 text-left">
+            <th
+              v-for="i in columns"
+              :key="i"
+              class="px-4 py-3 text-left"
+            >
               <div class="h-4 w-20 animate-pulse rounded bg-base-300" />
             </th>
           </tr>
         </thead>
         <tbody>
-          <tr v-for="i in rows" :key="i">
-            <td v-for="j in columns" :key="j" class="px-4 py-3">
-              <div class="h-4 animate-pulse rounded bg-base-300" :class="getCellWidth(j)" />
+          <tr
+            v-for="i in rows"
+            :key="i"
+          >
+            <td
+              v-for="j in columns"
+              :key="j"
+              class="px-4 py-3"
+            >
+              <div
+                class="h-4 animate-pulse rounded bg-base-300"
+                :class="getCellWidth(j)"
+              />
             </td>
           </tr>
         </tbody>
       </table>
     </div>
-    <template v-if="showPagination" #footer>
+    <template
+      v-if="showPagination"
+      #footer
+    >
       <div class="flex items-center justify-between">
         <div class="h-4 w-32 animate-pulse rounded bg-base-300" />
         <div class="flex gap-2">

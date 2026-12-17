@@ -1,10 +1,15 @@
 <template>
   <div class="space-y-4">
     <!-- Performance Status -->
-    <div v-if="currentWebVitals || performanceScore !== null" class="card bg-base-100 shadow-xl">
+    <div
+      v-if="currentWebVitals || performanceScore !== null"
+      class="card bg-base-100 shadow-xl"
+    >
       <div class="card-header">
         <div class="flex items-center justify-between">
-          <h3 class="card-title">Performance Metrics</h3>
+          <h3 class="card-title">
+            Performance Metrics
+          </h3>
           <div class="flex items-center gap-2">
             <span
               v-if="performanceGrade"
@@ -12,14 +17,20 @@
             >
               Grade: {{ performanceGrade }}
             </span>
-            <span v-if="performanceScore !== null" class="text-sm opacity-70">
+            <span
+              v-if="performanceScore !== null"
+              class="text-sm opacity-70"
+            >
               Score: {{ performanceScore }}/100
             </span>
           </div>
         </div>
       </div>
 
-      <div v-if="currentWebVitals" class="card-body space-y-2">
+      <div
+        v-if="currentWebVitals"
+        class="card-body space-y-2"
+      >
         <div class="flex items-center justify-between text-sm">
           <span class="opacity-70">LCP (Largest Contentful Paint)</span>
           <span class="font-medium">{{ formatMetric(currentWebVitals.lcp, 'ms') }}</span>
@@ -38,7 +49,9 @@
     <!-- Analytics Status -->
     <div class="card bg-base-100 shadow-xl">
       <div class="card-header">
-        <h3 class="card-title">Analytics</h3>
+        <h3 class="card-title">
+          Analytics
+        </h3>
       </div>
 
       <div class="card-body space-y-2">
@@ -73,9 +86,14 @@
     <div class="card bg-base-100 shadow-xl">
       <div class="card-header">
         <div class="flex items-center justify-between">
-          <h3 class="card-title">Error Tracking</h3>
+          <h3 class="card-title">
+            Error Tracking
+          </h3>
           <div class="flex items-center gap-2">
-            <span v-if="errorCount > 0" class="badge badge-error">
+            <span
+              v-if="errorCount > 0"
+              class="badge badge-error"
+            >
               {{ errorCount }} Error{{ errorCount !== 1 ? 's' : '' }}
             </span>
             <Icon
@@ -100,7 +118,10 @@
           <span class="opacity-70">Critical Errors</span>
           <span class="font-medium">{{ criticalErrorsCount }}</span>
         </div>
-        <div v-if="userContext" class="flex items-center justify-between text-sm">
+        <div
+          v-if="userContext"
+          class="flex items-center justify-between text-sm"
+        >
           <span class="opacity-70">User ID</span>
           <span class="font-medium">{{ userContext.id || 'N/A' }}</span>
         </div>
@@ -111,7 +132,9 @@
     <div class="card bg-base-100 shadow-xl">
       <div class="card-header">
         <div class="flex items-center justify-between">
-          <h3 class="card-title">Chrome DevTools MCP</h3>
+          <h3 class="card-title">
+            Chrome DevTools MCP
+          </h3>
           <div class="flex items-center gap-2">
             <span :class="['badge', getConnectionStatusBadge(connectionStatus.status)]">
               {{ connectionStatus.status }}
@@ -125,7 +148,10 @@
           <span class="opacity-70">Connection</span>
           <span class="font-medium">{{ connectionStatus.message }}</span>
         </div>
-        <div v-if="browserUrl" class="flex items-center justify-between text-sm">
+        <div
+          v-if="browserUrl"
+          class="flex items-center justify-between text-sm"
+        >
           <span class="opacity-70">Browser URL</span>
           <span class="font-mono text-xs">{{ browserUrl }}</span>
         </div>
@@ -133,7 +159,10 @@
           <span class="opacity-70">Debug Port</span>
           <span class="font-medium">{{ debugPort }}</span>
         </div>
-        <div v-if="lastConnectedAt" class="flex items-center justify-between text-sm">
+        <div
+          v-if="lastConnectedAt"
+          class="flex items-center justify-between text-sm"
+        >
           <span class="opacity-70">Last Connected</span>
           <span class="font-medium">{{ formatTime(lastConnectedAt) }}</span>
         </div>
@@ -158,7 +187,12 @@
           >
             Connect
           </DButton>
-          <DButton v-if="isConnected" variant="error" size="sm" @click="handleDisconnect">
+          <DButton
+            v-if="isConnected"
+            variant="error"
+            size="sm"
+            @click="handleDisconnect"
+          >
             Disconnect
           </DButton>
           <DButton
@@ -169,7 +203,12 @@
           >
             Start Monitoring
           </DButton>
-          <DButton v-if="isMonitoring" variant="warning" size="sm" @click="handleStopMonitoring">
+          <DButton
+            v-if="isMonitoring"
+            variant="warning"
+            size="sm"
+            @click="handleStopMonitoring"
+          >
             Stop Monitoring
           </DButton>
         </div>

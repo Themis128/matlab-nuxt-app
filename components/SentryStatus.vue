@@ -1,5 +1,8 @@
 <template>
-  <div v-if="showStatus" class="fixed bottom-4 right-4 z-50 max-w-sm">
+  <div
+    v-if="showStatus"
+    class="fixed bottom-4 right-4 z-50 max-w-sm"
+  >
     <div :class="['rounded-lg border p-3', statusClass]">
       <div class="flex items-center gap-2">
         <span class="text-lg">{{ statusIcon }}</span>
@@ -7,17 +10,31 @@
           <p class="text-sm font-medium">
             {{ statusText }}
           </p>
-          <p v-if="statusMessage" class="mt-1 text-xs opacity-75">
+          <p
+            v-if="statusMessage"
+            class="mt-1 text-xs opacity-75"
+          >
             {{ statusMessage }}
           </p>
         </div>
-        <button v-if="showDetails" @click="toggleDetails" class="text-xs underline">
+        <button
+          v-if="showDetails"
+          class="text-xs underline"
+          @click="toggleDetails"
+        >
           {{ showDetails ? 'Hide' : 'Show' }} Details
         </button>
       </div>
 
-      <div v-if="showDetails && details" class="mt-3 space-y-1 border-t pt-3 text-xs">
-        <div v-for="(value, key) in details" :key="key" class="flex justify-between">
+      <div
+        v-if="showDetails && details"
+        class="mt-3 space-y-1 border-t pt-3 text-xs"
+      >
+        <div
+          v-for="(value, key) in details"
+          :key="key"
+          class="flex justify-between"
+        >
           <span class="font-medium">{{ key }}:</span>
           <span>{{ value }}</span>
         </div>

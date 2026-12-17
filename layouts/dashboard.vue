@@ -6,14 +6,24 @@
         <div class="flex h-16 items-center justify-between">
           <!-- Logo and Title -->
           <div class="flex items-center gap-3">
-            <button class="btn btn-ghost btn-square lg:hidden" @click="sidebarOpen = !sidebarOpen">
-              <Icon name="heroicons:bars-3" class="h-6 w-6" />
+            <button
+              class="btn btn-ghost btn-square lg:hidden"
+              @click="sidebarOpen = !sidebarOpen"
+            >
+              <Icon
+                name="heroicons:bars-3"
+                class="h-6 w-6"
+              />
             </button>
             <div class="flex items-center gap-2">
               <BrandLogo :size="26" />
               <div>
-                <div class="text-lg font-bold text-base-content">Mobile Price Intelligence</div>
-                <div class="text-xs opacity-70">Dashboard</div>
+                <div class="text-lg font-bold text-base-content">
+                  Mobile Price Intelligence
+                </div>
+                <div class="text-xs opacity-70">
+                  Dashboard
+                </div>
               </div>
             </div>
           </div>
@@ -28,39 +38,63 @@
                   type="text"
                   placeholder="Search devices, models..."
                   class="input join-item w-full"
-                />
+                >
                 <button class="btn btn-square join-item">
-                  <Icon name="heroicons:magnifying-glass" class="h-5 w-5" />
+                  <Icon
+                    name="heroicons:magnifying-glass"
+                    class="h-5 w-5"
+                  />
                 </button>
               </div>
             </div>
             <!-- Notifications -->
             <button class="btn btn-ghost btn-circle">
-              <Icon name="heroicons:bell" class="h-5 w-5" />
+              <Icon
+                name="heroicons:bell"
+                class="h-5 w-5"
+              />
             </button>
             <!-- Theme Toggle -->
             <ThemeToggle />
             <!-- User Menu -->
             <div class="dropdown dropdown-end">
-              <label tabindex="0" class="btn btn-ghost btn-circle avatar">
+              <label
+                tabindex="0"
+                class="btn btn-ghost btn-circle avatar"
+              >
                 <div class="w-10 rounded-full">
-                  <img src="/avatar.png" alt="User" />
+                  <img
+                    src="/avatar.png"
+                    alt="User"
+                  >
                 </div>
               </label>
               <ul
                 tabindex="0"
                 class="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow"
               >
-                <li v-for="item in userMenuItems[0]" :key="item.label">
+                <li
+                  v-for="item in userMenuItems[0]"
+                  :key="item.label"
+                >
                   <a @click="item.click">
-                    <Icon :name="item.icon" class="h-4 w-4" />
+                    <Icon
+                      :name="item.icon"
+                      class="h-4 w-4"
+                    />
                     {{ item.label }}
                   </a>
                 </li>
                 <li><div class="divider my-1" /></li>
-                <li v-for="item in userMenuItems[1]" :key="item.label">
+                <li
+                  v-for="item in userMenuItems[1]"
+                  :key="item.label"
+                >
                   <a @click="item.click">
-                    <Icon :name="item.icon" class="h-4 w-4" />
+                    <Icon
+                      :name="item.icon"
+                      class="h-4 w-4"
+                    />
                     {{ item.label }}
                   </a>
                 </li>
@@ -90,9 +124,15 @@
               :class="isActive(item.href) ? 'bg-primary text-primary-content' : 'hover:bg-base-200'"
               @click="sidebarOpen = false"
             >
-              <Icon :name="item.icon" class="mr-3 h-5 w-5 flex-shrink-0" />
+              <Icon
+                :name="item.icon"
+                class="mr-3 h-5 w-5 flex-shrink-0"
+              />
               <span>{{ item.name }}</span>
-              <span v-if="item.badge" class="badge badge-primary badge-sm ml-auto">
+              <span
+                v-if="item.badge"
+                class="badge badge-primary badge-sm ml-auto"
+              >
                 {{ item.badge }}
               </span>
             </NuxtLink>
@@ -100,7 +140,9 @@
 
           <!-- Quick Stats Footer -->
           <div class="border-t border-base-300 p-4">
-            <div class="mb-2 text-xs opacity-70">Quick Stats</div>
+            <div class="mb-2 text-xs opacity-70">
+              Quick Stats
+            </div>
             <div class="space-y-2">
               <div class="flex justify-between text-sm">
                 <span class="opacity-70">Active Devices</span>
@@ -136,7 +178,10 @@
                 <h1 class="text-3xl font-bold text-base-content">
                   {{ pageTitle || 'Dashboard' }}
                 </h1>
-                <p v-if="pageDescription" class="mt-2 opacity-70">
+                <p
+                  v-if="pageDescription"
+                  class="mt-2 opacity-70"
+                >
                   {{ pageDescription }}
                 </p>
               </div>

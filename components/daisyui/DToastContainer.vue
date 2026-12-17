@@ -1,13 +1,32 @@
 <!-- components/daisyui/DToastContainer.vue -->
 <template>
   <div class="toast toast-top toast-end z-50">
-    <div v-for="toast in toasts" :key="toast.id" :class="`alert ${alertClass(toast.color)}`">
-      <Icon :name="toast.icon || getIcon(toast.color)" class="w-5 h-5" />
+    <div
+      v-for="toast in toasts"
+      :key="toast.id"
+      :class="`alert ${alertClass(toast.color)}`"
+    >
+      <Icon
+        :name="toast.icon || getIcon(toast.color)"
+        class="w-5 h-5"
+      />
       <div>
-        <p v-if="toast.title" class="font-semibold">{{ toast.title }}</p>
-        <p class="text-sm">{{ toast.description }}</p>
+        <p
+          v-if="toast.title"
+          class="font-semibold"
+        >
+          {{ toast.title }}
+        </p>
+        <p class="text-sm">
+          {{ toast.description }}
+        </p>
       </div>
-      <button class="btn btn-sm btn-circle btn-ghost" @click="remove(toast.id)">✕</button>
+      <button
+        class="btn btn-sm btn-circle btn-ghost"
+        @click="remove(toast.id)"
+      >
+        ✕
+      </button>
     </div>
   </div>
 </template>

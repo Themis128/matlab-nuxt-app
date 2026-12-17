@@ -38,7 +38,10 @@
               <span class="text-xs opacity-60">
                 {{ formatTimestamp(notification.timestamp) }}
               </span>
-              <div v-if="!notification.read" class="badge badge-primary badge-xs" />
+              <div
+                v-if="!notification.read"
+                class="badge badge-primary badge-xs"
+              />
             </div>
           </div>
 

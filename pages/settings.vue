@@ -10,14 +10,23 @@
       />
 
       <!-- Settings Tabs -->
-      <DTabs v-model="activeTab" :items="tabs" class="mb-6">
+      <DTabs
+        v-model="activeTab"
+        :items="tabs"
+        class="mb-6"
+      >
         <!-- General Settings -->
         <template #general="{ item }">
-          <div v-if="item" class="space-y-6">
+          <div
+            v-if="item"
+            class="space-y-6"
+          >
             <!-- Appearance -->
             <DCard>
               <template #header>
-                <h3 class="card-title">Appearance</h3>
+                <h3 class="card-title">
+                  Appearance
+                </h3>
               </template>
 
               <div class="space-y-4">
@@ -25,7 +34,9 @@
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Theme </label>
-                    <p class="text-xs opacity-70">Choose your preferred color scheme</p>
+                    <p class="text-xs opacity-70">
+                      Choose your preferred color scheme
+                    </p>
                   </div>
                   <ThemeToggle />
                 </div>
@@ -34,7 +45,9 @@
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Language </label>
-                    <p class="text-xs opacity-70">Select your preferred language</p>
+                    <p class="text-xs opacity-70">
+                      Select your preferred language
+                    </p>
                   </div>
                   <LanguageSwitcher />
                 </div>
@@ -43,7 +56,9 @@
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Compact Mode </label>
-                    <p class="text-xs opacity-70">Use smaller spacing and components</p>
+                    <p class="text-xs opacity-70">
+                      Use smaller spacing and components
+                    </p>
                   </div>
                   <DToggle v-model="settings.compactMode" />
                 </div>
@@ -52,7 +67,9 @@
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Animations </label>
-                    <p class="text-xs opacity-70">Enable smooth transitions and animations</p>
+                    <p class="text-xs opacity-70">
+                      Enable smooth transitions and animations
+                    </p>
                   </div>
                   <DToggle v-model="settings.animations" />
                 </div>
@@ -62,7 +79,9 @@
             <!-- Data & Privacy -->
             <DCard>
               <template #header>
-                <h3 class="text-lg font-semibold">Data & Privacy</h3>
+                <h3 class="text-lg font-semibold">
+                  Data & Privacy
+                </h3>
               </template>
 
               <div class="space-y-4">
@@ -70,7 +89,9 @@
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Analytics </label>
-                    <p class="text-xs opacity-70">Help improve the app by sharing usage data</p>
+                    <p class="text-xs opacity-70">
+                      Help improve the app by sharing usage data
+                    </p>
                   </div>
                   <DToggle v-model="settings.analytics" />
                 </div>
@@ -107,7 +128,9 @@
           <div class="space-y-6">
             <DCard>
               <template #header>
-                <h3 class="text-lg font-semibold">Notification Preferences</h3>
+                <h3 class="text-lg font-semibold">
+                  Notification Preferences
+                </h3>
               </template>
 
               <div class="space-y-4">
@@ -117,7 +140,9 @@
                     <label class="text-sm font-medium text-base-content">
                       Email Notifications
                     </label>
-                    <p class="text-xs opacity-70">Receive updates via email</p>
+                    <p class="text-xs opacity-70">
+                      Receive updates via email
+                    </p>
                   </div>
                   <DToggle v-model="notifications.email" />
                 </div>
@@ -126,7 +151,9 @@
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Price Alerts </label>
-                    <p class="text-xs opacity-70">Get notified when prices drop</p>
+                    <p class="text-xs opacity-70">
+                      Get notified when prices drop
+                    </p>
                   </div>
                   <DToggle v-model="notifications.priceAlerts" />
                 </div>
@@ -135,7 +162,9 @@
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> New Device Alerts </label>
-                    <p class="text-xs opacity-70">Be the first to know about new releases</p>
+                    <p class="text-xs opacity-70">
+                      Be the first to know about new releases
+                    </p>
                   </div>
                   <DToggle v-model="notifications.newDevices" />
                 </div>
@@ -144,7 +173,9 @@
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Weekly Digest </label>
-                    <p class="text-xs opacity-70">Weekly summary of trends and updates</p>
+                    <p class="text-xs opacity-70">
+                      Weekly summary of trends and updates
+                    </p>
                   </div>
                   <DToggle v-model="notifications.weeklyDigest" />
                 </div>
@@ -171,7 +202,9 @@
             <!-- Cache Settings -->
             <DCard>
               <template #header>
-                <h3 class="text-lg font-semibold">Cache & Performance</h3>
+                <h3 class="text-lg font-semibold">
+                  Cache & Performance
+                </h3>
               </template>
 
               <div class="space-y-4">
@@ -179,7 +212,9 @@
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Image Caching </label>
-                    <p class="text-xs opacity-70">Cache images for faster loading</p>
+                    <p class="text-xs opacity-70">
+                      Cache images for faster loading
+                    </p>
                   </div>
                   <DToggle v-model="performance.imageCache" />
                 </div>
@@ -188,7 +223,9 @@
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Preload Data </label>
-                    <p class="text-xs opacity-70">Load data in advance for better performance</p>
+                    <p class="text-xs opacity-70">
+                      Load data in advance for better performance
+                    </p>
                   </div>
                   <DToggle v-model="performance.preloadData" />
                 </div>
@@ -197,7 +234,9 @@
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Lazy Loading </label>
-                    <p class="text-xs opacity-70">Load content as you scroll</p>
+                    <p class="text-xs opacity-70">
+                      Load content as you scroll
+                    </p>
                   </div>
                   <DToggle v-model="performance.lazyLoading" />
                 </div>
@@ -215,13 +254,21 @@
                 </div>
 
                 <!-- Clear Cache -->
-                <div class="border-t border-gray-200 pt-4 dark:border-gray-700">
+                <div class="border-t border-base-300 pt-4 dark:border-gray-700">
                   <div class="flex items-center justify-between">
                     <div>
                       <label class="text-sm font-medium text-base-content"> Clear Cache </label>
-                      <p class="text-xs opacity-70">Current cache size: {{ cacheSize }}</p>
+                      <p class="text-xs opacity-70">
+                        Current cache size: {{ cacheSize }}
+                      </p>
                     </div>
-                    <DButton variant="outline" @click="clearCache" size="sm"> Clear Cache </DButton>
+                    <DButton
+                      variant="outline"
+                      size="sm"
+                      @click="clearCache"
+                    >
+                      Clear Cache
+                    </DButton>
                   </div>
                 </div>
               </div>
@@ -230,7 +277,9 @@
             <!-- API Settings -->
             <DCard>
               <template #header>
-                <h3 class="text-lg font-semibold">API & Network</h3>
+                <h3 class="text-lg font-semibold">
+                  API & Network
+                </h3>
               </template>
 
               <div class="space-y-4">
@@ -239,7 +288,11 @@
                   <label class="mb-2 block text-sm font-medium text-base-content">
                     Request Timeout (seconds)
                   </label>
-                  <DInput v-model="performance.requestTimeout" type="number" placeholder="30" />
+                  <DInput
+                    v-model="performance.requestTimeout"
+                    type="number"
+                    placeholder="30"
+                  />
                 </div>
 
                 <!-- Retry Attempts -->
@@ -247,14 +300,20 @@
                   <label class="mb-2 block text-sm font-medium text-base-content">
                     Retry Attempts
                   </label>
-                  <DInput v-model="performance.retryAttempts" type="number" placeholder="3" />
+                  <DInput
+                    v-model="performance.retryAttempts"
+                    type="number"
+                    placeholder="3"
+                  />
                 </div>
 
                 <!-- Offline Mode -->
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Offline Mode </label>
-                    <p class="text-xs opacity-70">Enable offline functionality when possible</p>
+                    <p class="text-xs opacity-70">
+                      Enable offline functionality when possible
+                    </p>
                   </div>
                   <DToggle v-model="performance.offlineMode" />
                 </div>
@@ -269,7 +328,9 @@
             <!-- Developer Options -->
             <DCard>
               <template #header>
-                <h3 class="text-lg font-semibold">Developer Options</h3>
+                <h3 class="text-lg font-semibold">
+                  Developer Options
+                </h3>
               </template>
 
               <div class="space-y-4">
@@ -277,7 +338,9 @@
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Debug Mode </label>
-                    <p class="text-xs opacity-70">Show debug information and logs</p>
+                    <p class="text-xs opacity-70">
+                      Show debug information and logs
+                    </p>
                   </div>
                   <DToggle v-model="advanced.debugMode" />
                 </div>
@@ -286,7 +349,9 @@
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Console Logging </label>
-                    <p class="text-xs opacity-70">Enable detailed console logs</p>
+                    <p class="text-xs opacity-70">
+                      Enable detailed console logs
+                    </p>
                   </div>
                   <DToggle v-model="advanced.consoleLogging" />
                 </div>
@@ -296,7 +361,10 @@
                   <label class="mb-2 block text-sm font-medium text-base-content">
                     API Endpoint
                   </label>
-                  <DInput v-model="advanced.apiEndpoint" placeholder="https://api.example.com" />
+                  <DInput
+                    v-model="advanced.apiEndpoint"
+                    placeholder="https://api.example.com"
+                  />
                 </div>
               </div>
             </DCard>
@@ -304,7 +372,9 @@
             <!-- Data Management -->
             <DCard>
               <template #header>
-                <h3 class="card-title">Data Management</h3>
+                <h3 class="card-title">
+                  Data Management
+                </h3>
               </template>
 
               <div class="space-y-4">
@@ -312,27 +382,51 @@
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Export Settings </label>
-                    <p class="text-xs opacity-70">Download your settings as JSON</p>
+                    <p class="text-xs opacity-70">
+                      Download your settings as JSON
+                    </p>
                   </div>
-                  <DButton variant="outline" @click="exportSettings" size="sm"> Export </DButton>
+                  <DButton
+                    variant="outline"
+                    size="sm"
+                    @click="exportSettings"
+                  >
+                    Export
+                  </DButton>
                 </div>
 
                 <!-- Import Data -->
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Import Settings </label>
-                    <p class="text-xs opacity-70">Upload settings from JSON file</p>
+                    <p class="text-xs opacity-70">
+                      Upload settings from JSON file
+                    </p>
                   </div>
-                  <DButton variant="outline" @click="importSettings" size="sm"> Import </DButton>
+                  <DButton
+                    variant="outline"
+                    size="sm"
+                    @click="importSettings"
+                  >
+                    Import
+                  </DButton>
                 </div>
 
                 <!-- Reset Settings -->
                 <div class="flex items-center justify-between">
                   <div>
                     <label class="text-sm font-medium text-base-content"> Reset to Defaults </label>
-                    <p class="text-xs opacity-70">Restore all settings to default values</p>
+                    <p class="text-xs opacity-70">
+                      Restore all settings to default values
+                    </p>
                   </div>
-                  <DButton variant="error" @click="resetSettings" size="sm"> Reset </DButton>
+                  <DButton
+                    variant="error"
+                    size="sm"
+                    @click="resetSettings"
+                  >
+                    Reset
+                  </DButton>
                 </div>
               </div>
             </DCard>
@@ -342,7 +436,12 @@
 
       <!-- Save Button -->
       <div class="flex justify-end border-t border-base-300 pt-6">
-        <DButton :loading="saving" @click="saveSettings" variant="primary" size="lg">
+        <DButton
+          :loading="saving"
+          variant="primary"
+          size="lg"
+          @click="saveSettings"
+        >
           Save Settings
         </DButton>
       </div>

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="h-[350px] w-full rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
+    class="h-[350px] w-full rounded-lg border border-base-300 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-base-200"
   >
     <div class="mb-6 flex items-center justify-between">
       <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
@@ -8,7 +8,7 @@
       </h3>
       <div class="flex items-center gap-2">
         <div class="h-3 w-3 rounded-full bg-purple-500" />
-        <span class="text-sm text-gray-600 dark:text-gray-400">Average Price</span>
+        <span class="text-sm text-base-content/60 dark:text-base-content/40">Average Price</span>
       </div>
     </div>
 
@@ -21,7 +21,12 @@
       >
         <!-- Grid lines -->
         <defs>
-          <pattern id="geoGrid" width="60" height="20" patternUnits="userSpaceOnUse">
+          <pattern
+            id="geoGrid"
+            width="60"
+            height="20"
+            patternUnits="userSpaceOnUse"
+          >
             <path
               d="M 60 0 L 0 0 0 20"
               fill="none"
@@ -31,7 +36,11 @@
             />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#geoGrid)" />
+        <rect
+          width="100%"
+          height="100%"
+          fill="url(#geoGrid)"
+        />
 
         <!-- Y-axis labels (regions) -->
         <g class="y-axis-labels">
@@ -69,7 +78,7 @@
               height="18"
               fill="currentColor"
               fill-opacity="0.1"
-              class="text-gray-300 dark:text-gray-600"
+              class="text-gray-300 dark:text-base-content/60"
             />
 
             <!-- Main bar -->
@@ -99,7 +108,11 @@
 
         <!-- X-axis scale (price values) -->
         <g class="x-axis-scale">
-          <g v-for="(tick, index) in priceTicks" :key="index" class="price-tick">
+          <g
+            v-for="(tick, index) in priceTicks"
+            :key="index"
+            class="price-tick"
+          >
             <line
               :x1="labelWidth + (tick / maxPrice) * (chartWidth - labelWidth)"
               y1="165"
@@ -107,7 +120,7 @@
               y2="170"
               stroke="currentColor"
               stroke-width="1"
-              class="text-gray-400"
+              class="text-base-content/40"
             />
             <text
               :x="labelWidth + (tick / maxPrice) * (chartWidth - labelWidth)"
@@ -124,7 +137,7 @@
       <!-- Tooltip -->
       <div
         v-if="selectedRegion"
-        class="pointer-events-none absolute z-10 rounded-lg bg-gray-900 px-3 py-2 text-sm text-white shadow-lg transition-all duration-200"
+        class="pointer-events-none absolute z-10 rounded-lg bg-base-300 px-3 py-2 text-sm text-white shadow-lg transition-all duration-200"
         :style="{
           left: tooltipX + 'px',
           top: tooltipY - 10 + 'px',
@@ -139,28 +152,36 @@
     </div>
 
     <!-- Geographic Statistics -->
-    <div class="mt-4 border-t border-gray-200 pt-4 dark:border-gray-600">
+    <div class="mt-4 border-t border-base-300 pt-4 dark:border-gray-600">
       <div class="grid grid-cols-4 gap-4 text-center">
         <div>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Highest Price</p>
+          <p class="text-sm text-base-content/50 dark:text-base-content/40">
+            Highest Price
+          </p>
           <p class="text-lg font-semibold text-purple-600 dark:text-purple-400">
             ${{ formatPrice(maxPrice) }}
           </p>
         </div>
         <div>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Lowest Price</p>
+          <p class="text-sm text-base-content/50 dark:text-base-content/40">
+            Lowest Price
+          </p>
           <p class="text-lg font-semibold text-purple-600 dark:text-purple-400">
             ${{ formatPrice(minPrice) }}
           </p>
         </div>
         <div>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Average Price</p>
+          <p class="text-sm text-base-content/50 dark:text-base-content/40">
+            Average Price
+          </p>
           <p class="text-lg font-semibold text-purple-600 dark:text-purple-400">
             ${{ formatPrice(averagePrice) }}
           </p>
         </div>
         <div>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Total Regions</p>
+          <p class="text-sm text-base-content/50 dark:text-base-content/40">
+            Total Regions
+          </p>
           <p class="text-lg font-semibold text-gray-900 dark:text-white">
             {{ regions.length }}
           </p>

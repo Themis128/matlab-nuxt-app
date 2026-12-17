@@ -1,14 +1,25 @@
 <template>
   <div class="optimized-image-container">
     <!-- Loading State -->
-    <div v-if="isLoading" class="image-skeleton" :class="[{ 'animate-pulse': showAnimation }]">
+    <div
+      v-if="isLoading"
+      class="image-skeleton"
+      :class="[{ 'animate-pulse': showAnimation }]"
+    >
       <div class="skeleton-shimmer" />
     </div>
 
     <!-- Error State -->
-    <div v-else-if="hasError" class="image-error" :class="errorClass">
+    <div
+      v-else-if="hasError"
+      class="image-error"
+      :class="errorClass"
+    >
       <div class="error-content">
-        <Icon name="heroicons:photo-x-mark" class="h-12 w-12 text-base-content/40" />
+        <Icon
+          name="heroicons:photo-x-mark"
+          class="h-12 w-12 text-base-content/40"
+        />
         <p class="mt-2 text-sm text-base-content/60">
           {{ errorMessage }}
         </p>
@@ -16,9 +27,16 @@
     </div>
 
     <!-- Main Image Container -->
-    <div v-else class="image-wrapper" :class="wrapperClass">
+    <div
+      v-else
+      class="image-wrapper"
+      :class="wrapperClass"
+    >
       <!-- Performance Indicator -->
-      <div v-if="showPerformanceIndicator" class="performance-indicator">
+      <div
+        v-if="showPerformanceIndicator"
+        class="performance-indicator"
+      >
         <div class="flex items-center gap-1">
           <div
             :class="['h-2 w-2 rounded-full', getPerformanceColor()]"
@@ -27,7 +45,10 @@
               animation: isOptimized ? 'pulse 2s infinite' : 'none',
             }"
           />
-          <span class="text-xs font-medium" :style="{ color: getPerformanceColor() }">
+          <span
+            class="text-xs font-medium"
+            :style="{ color: getPerformanceColor() }"
+          >
             {{ performanceLabel }}
           </span>
         </div>
@@ -36,9 +57,17 @@
       <!-- Picture Element with WebP Support -->
       <picture :class="pictureClass">
         <!-- WebP Source -->
-        <source :srcset="webpSrcSet" type="image/webp" :sizes="responsiveSizes" />
+        <source
+          :srcset="webpSrcSet"
+          type="image/webp"
+          :sizes="responsiveSizes"
+        >
         <!-- Fallback Source -->
-        <source :srcset="originalSrcSet" type="image/jpeg" :sizes="responsiveSizes" />
+        <source
+          :srcset="originalSrcSet"
+          type="image/jpeg"
+          :sizes="responsiveSizes"
+        >
         <!-- Main Image -->
         <img
           :src="finalSrc"
@@ -49,23 +78,36 @@
           @load="handleImageLoad"
           @error="handleImageError"
           @loadstart="handleLoadStart"
-        />
+        >
       </picture>
 
       <!-- Quality Indicator -->
-      <div v-if="showQualityIndicator" class="quality-badge" :class="getQualityBadgeClass()">
+      <div
+        v-if="showQualityIndicator"
+        class="quality-badge"
+        :class="getQualityBadgeClass()"
+      >
         <div class="flex items-center gap-1">
-          <Icon name="heroicons:star" class="h-3 w-3" />
+          <Icon
+            name="heroicons:star"
+            class="h-3 w-3"
+          />
           <span class="text-xs font-medium">{{ qualityLabel }}</span>
         </div>
       </div>
     </div>
 
     <!-- Image Info Overlay -->
-    <div v-if="showImageInfo && !isLoading && !hasError" class="image-info-overlay">
+    <div
+      v-if="showImageInfo && !isLoading && !hasError"
+      class="image-info-overlay"
+    >
       <div class="info-content">
-        <div class="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
-          <Icon name="heroicons:information-circle" class="h-4 w-4" />
+        <div class="flex items-center gap-2 text-xs text-base-content/60 dark:text-base-content/40">
+          <Icon
+            name="heroicons:information-circle"
+            class="h-4 w-4"
+          />
           <span>{{ formatBytes(imageSize) }}</span>
           <span v-if="formatUsed">• {{ formatUsed }}</span>
           <span v-if="dimensions">• {{ dimensions }}</span>
@@ -148,9 +190,9 @@ const pictureClass = computed(() => ({
 }));
 
 const errorClass = computed(() => ({
-  'bg-gray-100 dark:bg-gray-800': true,
+  'bg-base-200 dark:bg-base-200': true,
   'flex items-center justify-center': true,
-  'rounded-lg border border-gray-200 dark:border-gray-700': true,
+  'rounded-lg border border-base-300 dark:border-gray-700': true,
 }));
 
 const performanceLabel = computed(() => {

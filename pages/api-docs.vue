@@ -52,7 +52,7 @@
                     <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
                       {{ api.name }}
                     </h3>
-                    <p class="text-gray-600 dark:text-gray-300">
+                    <p class="text-base-content/60 dark:text-gray-300">
                       {{ api.description }}
                     </p>
                   </div>
@@ -77,7 +77,7 @@
                 class="space-y-6"
               >
                 <div class="mb-2">
-                  <span class="rounded bg-gray-100 px-2 py-1 font-mono text-xs dark:bg-gray-800">{{
+                  <span class="rounded bg-base-200 px-2 py-1 font-mono text-xs dark:bg-base-200">{{
                     api.endpoint
                   }}</span>
                 </div>
@@ -95,7 +95,7 @@
                         v-if="param.required"
                         class="ml-1 text-red-500"
                       >*</span>
-                      <span class="text-gray-500">- {{ param.description }}</span>
+                      <span class="text-base-content/50">- {{ param.description }}</span>
                     </li>
                   </ul>
                 </div>
@@ -116,7 +116,7 @@
                   <h4 class="mb-1 text-sm font-semibold">
                     Examples
                   </h4>
-                  <div class="mb-2 rounded bg-gray-100 p-3 dark:bg-gray-900">
+                  <div class="mb-2 rounded bg-base-200 p-3 dark:bg-base-300">
                     <pre class="whitespace-pre-wrap text-xs">{{ api.examples.join('\n\n') }}</pre>
                   </div>
                 </div>
@@ -150,7 +150,7 @@
                   {{ sdk.language }}
                 </div>
               </div>
-              <pre class="rounded bg-gray-900 p-2 text-xs text-green-400">{{
+              <pre class="rounded bg-base-300 p-2 text-xs text-green-400">{{
                 sdk.installCommand
               }}</pre>
             </DCard>

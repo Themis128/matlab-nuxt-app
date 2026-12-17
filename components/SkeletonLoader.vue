@@ -1,21 +1,38 @@
 <template>
   <div :class="containerClass">
     <!-- Card Skeleton -->
-    <div v-if="type === 'card'" class="space-y-4">
+    <div
+      v-if="type === 'card'"
+      class="space-y-4"
+    >
       <div class="h-6 w-3/4 animate-pulse rounded bg-base-300" />
       <div class="h-4 w-full animate-pulse rounded bg-base-300" />
       <div class="h-4 w-5/6 animate-pulse rounded bg-base-300" />
     </div>
 
     <!-- Table Skeleton -->
-    <div v-else-if="type === 'table'" class="space-y-3">
-      <div v-for="i in rows" :key="i" class="flex gap-4">
-        <div v-for="j in columns" :key="j" class="h-4 flex-1 animate-pulse rounded bg-base-300" />
+    <div
+      v-else-if="type === 'table'"
+      class="space-y-3"
+    >
+      <div
+        v-for="i in rows"
+        :key="i"
+        class="flex gap-4"
+      >
+        <div
+          v-for="j in columns"
+          :key="j"
+          class="h-4 flex-1 animate-pulse rounded bg-base-300"
+        />
       </div>
     </div>
 
     <!-- Chart Skeleton -->
-    <div v-else-if="type === 'chart'" class="space-y-4">
+    <div
+      v-else-if="type === 'chart'"
+      class="space-y-4"
+    >
       <div class="flex items-center justify-between">
         <div class="h-6 w-1/3 animate-pulse rounded bg-base-300" />
         <div class="h-4 w-20 animate-pulse rounded bg-base-300" />
@@ -26,8 +43,15 @@
     </div>
 
     <!-- List Skeleton -->
-    <div v-else-if="type === 'list'" class="space-y-3">
-      <div v-for="i in rows" :key="i" class="flex items-center gap-4">
+    <div
+      v-else-if="type === 'list'"
+      class="space-y-3"
+    >
+      <div
+        v-for="i in rows"
+        :key="i"
+        class="flex items-center gap-4"
+      >
         <div class="h-10 w-10 animate-pulse rounded-full bg-base-300" />
         <div class="flex-1 space-y-2">
           <div class="h-4 w-3/4 animate-pulse rounded bg-base-300" />
@@ -37,8 +61,15 @@
     </div>
 
     <!-- Stats Skeleton -->
-    <div v-else-if="type === 'stats'" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div v-for="i in 4" :key="i" class="space-y-3">
+    <div
+      v-else-if="type === 'stats'"
+      class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+    >
+      <div
+        v-for="i in 4"
+        :key="i"
+        class="space-y-3"
+      >
         <div class="h-4 w-1/2 animate-pulse rounded bg-base-300" />
         <div class="h-8 w-3/4 animate-pulse rounded bg-base-300" />
         <div class="h-2 w-full animate-pulse rounded bg-base-300" />
@@ -46,7 +77,10 @@
     </div>
 
     <!-- Custom Skeleton -->
-    <div v-else class="space-y-3">
+    <div
+      v-else
+      class="space-y-3"
+    >
       <div
         v-for="i in rows"
         :key="i"

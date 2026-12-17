@@ -10,16 +10,25 @@
     <template #header-actions>
       <div class="flex items-center gap-2">
         <div class="h-3 w-3 rounded-full bg-emerald-500" />
-        <span class="text-sm text-gray-600 dark:text-gray-400">Accuracy</span>
+        <span class="text-sm text-base-content/60 dark:text-base-content/40">Accuracy</span>
       </div>
     </template>
 
     <!-- Enhanced Line Chart -->
     <div class="relative h-[250px] w-full">
-      <svg class="h-full w-full" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
+      <svg
+        class="h-full w-full"
+        viewBox="0 0 400 200"
+        preserveAspectRatio="xMidYMid meet"
+      >
         <!-- Grid lines -->
         <defs>
-          <pattern id="grid" width="40" height="25" patternUnits="userSpaceOnUse">
+          <pattern
+            id="grid"
+            width="40"
+            height="25"
+            patternUnits="userSpaceOnUse"
+          >
             <path
               d="M 40 0 L 0 0 0 25"
               fill="none"
@@ -29,15 +38,39 @@
             />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#grid)" />
+        <rect
+          width="100%"
+          height="100%"
+          fill="url(#grid)"
+        />
 
         <!-- Y-axis labels -->
         <g class="y-axis-labels">
-          <text x="5" y="15" class="fill-gray-500 text-xs dark:fill-gray-400">100%</text>
-          <text x="5" y="65" class="fill-gray-500 text-xs dark:fill-gray-400">75%</text>
-          <text x="5" y="115" class="fill-gray-500 text-xs dark:fill-gray-400">50%</text>
-          <text x="5" y="165" class="fill-gray-500 text-xs dark:fill-gray-400">25%</text>
-          <text x="5" y="195" class="fill-gray-500 text-xs dark:fill-gray-400">0%</text>
+          <text
+            x="5"
+            y="15"
+            class="fill-gray-500 text-xs dark:fill-gray-400"
+          >100%</text>
+          <text
+            x="5"
+            y="65"
+            class="fill-gray-500 text-xs dark:fill-gray-400"
+          >75%</text>
+          <text
+            x="5"
+            y="115"
+            class="fill-gray-500 text-xs dark:fill-gray-400"
+          >50%</text>
+          <text
+            x="5"
+            y="165"
+            class="fill-gray-500 text-xs dark:fill-gray-400"
+          >25%</text>
+          <text
+            x="5"
+            y="195"
+            class="fill-gray-500 text-xs dark:fill-gray-400"
+          >0%</text>
         </g>
 
         <!-- X-axis labels -->
@@ -55,7 +88,13 @@
         </g>
 
         <!-- Line path -->
-        <path :d="linePath" fill="none" stroke="#10b981" stroke-width="3" class="drop-shadow-sm" />
+        <path
+          :d="linePath"
+          fill="none"
+          stroke="#10b981"
+          stroke-width="3"
+          class="drop-shadow-sm"
+        />
 
         <!-- Data points with hover effects -->
         <g class="data-points">
@@ -75,13 +114,31 @@
         </g>
 
         <!-- Area under line -->
-        <path :d="areaPath" fill="url(#lineGradient)" opacity="0.3" />
+        <path
+          :d="areaPath"
+          fill="url(#lineGradient)"
+          opacity="0.3"
+        />
 
         <!-- Gradient definition -->
         <defs>
-          <linearGradient id="lineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#10b981" stop-opacity="0.8" />
-            <stop offset="100%" stop-color="#10b981" stop-opacity="0.1" />
+          <linearGradient
+            id="lineGradient"
+            x1="0%"
+            y1="0%"
+            x2="0%"
+            y2="100%"
+          >
+            <stop
+              offset="0%"
+              stop-color="#10b981"
+              stop-opacity="0.8"
+            />
+            <stop
+              offset="100%"
+              stop-color="#10b981"
+              stop-opacity="0.1"
+            />
           </linearGradient>
         </defs>
       </svg>
@@ -89,7 +146,7 @@
       <!-- Tooltip -->
       <div
         v-if="hoveredPoint !== null"
-        class="pointer-events-none absolute z-10 rounded-lg bg-gray-900 px-3 py-2 text-sm text-white shadow-lg transition-all duration-200"
+        class="pointer-events-none absolute z-10 rounded-lg bg-base-300 px-3 py-2 text-sm text-white shadow-lg transition-all duration-200"
         :style="{
           left: hoveredPoint.x + 'px',
           top: hoveredPoint.y - 40 + 'px',
@@ -104,22 +161,28 @@
     </div>
 
     <!-- Stats Summary -->
-    <div class="mt-4 border-t border-gray-200 pt-4 dark:border-gray-600">
+    <div class="mt-4 border-t border-base-300 pt-4 dark:border-gray-600">
       <div class="grid grid-cols-3 gap-4 text-center">
         <div>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Average</p>
+          <p class="text-sm text-base-content/50 dark:text-base-content/40">
+            Average
+          </p>
           <p class="text-lg font-semibold text-emerald-600 dark:text-emerald-400">
             {{ averageAccuracy.toFixed(1) }}%
           </p>
         </div>
         <div>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Best</p>
+          <p class="text-sm text-base-content/50 dark:text-base-content/40">
+            Best
+          </p>
           <p class="text-lg font-semibold text-emerald-600 dark:text-emerald-400">
             {{ maxAccuracy.toFixed(1) }}%
           </p>
         </div>
         <div>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Total Models</p>
+          <p class="text-sm text-base-content/50 dark:text-base-content/40">
+            Total Models
+          </p>
           <p class="text-lg font-semibold text-gray-900 dark:text-white">
             {{ accuracyTrends.length }}
           </p>

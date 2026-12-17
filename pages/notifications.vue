@@ -15,29 +15,57 @@
             size="sm"
             @click="handleMarkAllAsRead"
           >
-            <Icon name="heroicons:check-circle" class="h-4 w-4" />
+            <Icon
+              name="heroicons:check-circle"
+              class="h-4 w-4"
+            />
             Mark all read ({{ unreadCount }})
           </DButton>
-          <DButton variant="primary" @click="refreshNotifications" size="sm" :loading="loading">
-            <Icon name="heroicons:arrow-path" class="h-4 w-4" />
+          <DButton
+            variant="primary"
+            size="sm"
+            :loading="loading"
+            @click="refreshNotifications"
+          >
+            <Icon
+              name="heroicons:arrow-path"
+              class="h-4 w-4"
+            />
             Refresh
           </DButton>
         </div>
       </DPageHeader>
 
       <!-- Filter Tabs -->
-      <DTabs v-model="activeTab" :items="filterTabs" class="mb-6">
+      <DTabs
+        v-model="activeTab"
+        :items="filterTabs"
+        class="mb-6"
+      >
         <NotificationList :notifications="[...filteredNotifications] as any[]" />
       </DTabs>
 
       <!-- Empty State -->
-      <div v-if="filteredNotifications.length === 0" class="py-12 text-center">
-        <Icon name="heroicons:bell-slash" class="mx-auto mb-4 h-16 w-16 text-base-content/30" />
-        <h3 class="mb-2 text-lg font-semibold text-base-content">No notifications</h3>
+      <div
+        v-if="filteredNotifications.length === 0"
+        class="py-12 text-center"
+      >
+        <Icon
+          name="heroicons:bell-slash"
+          class="mx-auto mb-4 h-16 w-16 text-base-content/30"
+        />
+        <h3 class="mb-2 text-lg font-semibold text-base-content">
+          No notifications
+        </h3>
         <p class="mb-6 text-base-content/70">
           {{ getEmptyStateMessage() }}
         </p>
-        <DButton variant="outline" @click="refreshNotifications"> Check for updates </DButton>
+        <DButton
+          variant="outline"
+          @click="refreshNotifications"
+        >
+          Check for updates
+        </DButton>
       </div>
     </div>
   </DPageLayout>

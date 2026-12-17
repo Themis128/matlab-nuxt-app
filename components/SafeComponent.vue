@@ -1,12 +1,19 @@
 <template>
-  <ErrorBoundary :show-details="showErrorDetails" @error="handleError">
+  <ErrorBoundary
+    :show-details="showErrorDetails"
+    @error="handleError"
+  >
     <Suspense>
       <template #default>
         <slot />
       </template>
       <template #fallback>
         <div class="safe-component-loading">
-          <LoadingSpinner :type="loadingType" :size="loadingSize" :show-text="showLoadingText" />
+          <LoadingSpinner
+            :type="loadingType"
+            :size="loadingSize"
+            :show-text="showLoadingText"
+          />
         </div>
       </template>
     </Suspense>

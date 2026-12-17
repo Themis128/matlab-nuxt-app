@@ -5,14 +5,25 @@
       <div class="px-4 py-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <Icon name="heroicons:chat-bubble-left-right" class="h-6 w-6 text-primary" />
+            <Icon
+              name="heroicons:chat-bubble-left-right"
+              class="h-6 w-6 text-primary"
+            />
             <div>
-              <h1 class="text-xl font-bold text-base-content">Query Assistant</h1>
-              <p class="text-sm opacity-70">Ask questions about your devices and predictions</p>
+              <h1 class="text-xl font-bold text-base-content">
+                Query Assistant
+              </h1>
+              <p class="text-sm opacity-70">
+                Ask questions about your devices and predictions
+              </p>
             </div>
           </div>
           <div class="flex items-center gap-2">
-            <DButton variant="ghost" icon="heroicons:arrow-left" @click="navigateTo('/')">
+            <DButton
+              variant="ghost"
+              icon="heroicons:arrow-left"
+              @click="navigateTo('/')"
+            >
               Back to Dashboard
             </DButton>
             <ThemeToggle />
@@ -24,11 +35,22 @@
     <!-- Chat Container -->
     <div class="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-6">
       <!-- Chat Messages -->
-      <div ref="chatContainer" class="mb-4 flex-1 space-y-4 overflow-y-auto">
+      <div
+        ref="chatContainer"
+        class="mb-4 flex-1 space-y-4 overflow-y-auto"
+      >
         <!-- Welcome Message -->
-        <div v-if="messages.length === 0" class="py-12 text-center">
-          <Icon name="heroicons:sparkles" class="mx-auto mb-4 h-12 w-12 text-primary" />
-          <h2 class="mb-2 text-xl font-semibold text-base-content">Welcome to Query Assistant</h2>
+        <div
+          v-if="messages.length === 0"
+          class="py-12 text-center"
+        >
+          <Icon
+            name="heroicons:sparkles"
+            class="mx-auto mb-4 h-12 w-12 text-primary"
+          />
+          <h2 class="mb-2 text-xl font-semibold text-base-content">
+            Welcome to Query Assistant
+          </h2>
           <p class="mb-6 opacity-70">
             Ask me anything about your devices, predictions, or analytics
           </p>
@@ -67,11 +89,19 @@
                 :class="message.role === 'user' ? 'text-primary-content' : 'text-primary'"
               />
               <div class="flex-1">
-                <div v-if="message.role === 'assistant'" class="mb-1 font-medium">AI Assistant</div>
+                <div
+                  v-if="message.role === 'assistant'"
+                  class="mb-1 font-medium"
+                >
+                  AI Assistant
+                </div>
                 <div class="whitespace-pre-wrap">
                   {{ message.content }}
                 </div>
-                <div v-if="message.timestamp" class="mt-2 text-xs opacity-70">
+                <div
+                  v-if="message.timestamp"
+                  class="mt-2 text-xs opacity-70"
+                >
                   {{ formatTime(message.timestamp) }}
                 </div>
               </div>
@@ -80,7 +110,10 @@
         </div>
 
         <!-- Loading Indicator -->
-        <div v-if="isLoading" class="flex justify-start">
+        <div
+          v-if="isLoading"
+          class="flex justify-start"
+        >
           <div class="rounded-lg border border-base-300 bg-base-100 px-4 py-3">
             <div class="flex items-center gap-2">
               <span class="loading loading-spinner loading-sm" />
@@ -92,7 +125,10 @@
 
       <!-- Input Area -->
       <div class="border-t border-base-300 pt-4">
-        <form class="flex gap-2" @submit.prevent="handleSubmit">
+        <form
+          class="flex gap-2"
+          @submit.prevent="handleSubmit"
+        >
           <DInput
             v-model="inputMessage"
             placeholder="Ask a question about devices, predictions, or analytics..."

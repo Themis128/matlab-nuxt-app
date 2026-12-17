@@ -1,23 +1,40 @@
 <template>
   <div class="card bg-base-100 shadow-xl">
     <!-- Chart Header -->
-    <div v-if="title || $slots.header" class="card-header">
+    <div
+      v-if="title || $slots.header"
+      class="card-header"
+    >
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <Icon v-if="icon" :name="icon" class="h-5 w-5 text-primary" />
+          <Icon
+            v-if="icon"
+            :name="icon"
+            class="h-5 w-5 text-primary"
+          />
           <div>
             <h3 class="card-title">
               {{ title }}
             </h3>
-            <p v-if="subtitle" class="text-sm opacity-70 mt-1">
+            <p
+              v-if="subtitle"
+              class="text-sm opacity-70 mt-1"
+            >
               {{ subtitle }}
             </p>
           </div>
         </div>
         <div class="flex items-center gap-2">
           <slot name="header-actions" />
-          <button v-if="exportable" class="btn btn-ghost btn-sm" @click="handleExport">
-            <Icon name="heroicons:arrow-down-tray" class="h-4 w-4" />
+          <button
+            v-if="exportable"
+            class="btn btn-ghost btn-sm"
+            @click="handleExport"
+          >
+            <Icon
+              name="heroicons:arrow-down-tray"
+              class="h-4 w-4"
+            />
           </button>
         </div>
       </div>
@@ -25,7 +42,10 @@
 
     <div class="card-body">
       <!-- Loading State -->
-      <div v-if="loading" class="flex h-[350px] items-center justify-center">
+      <div
+        v-if="loading"
+        class="flex h-[350px] items-center justify-center"
+      >
         <div class="text-center">
           <span class="loading loading-spinner loading-lg text-primary" />
           <p class="mt-2 text-sm opacity-70">
@@ -35,8 +55,14 @@
       </div>
 
       <!-- Error State -->
-      <div v-else-if="error" class="alert alert-error">
-        <Icon name="heroicons:exclamation-triangle" class="h-6 w-6" />
+      <div
+        v-else-if="error"
+        class="alert alert-error"
+      >
+        <Icon
+          name="heroicons:exclamation-triangle"
+          class="h-6 w-6"
+        />
         <div>
           <h3 class="font-bold">
             {{ errorTitle }}
@@ -48,7 +74,10 @@
       </div>
 
       <!-- Chart Content -->
-      <div v-else :class="chartContainerClass">
+      <div
+        v-else
+        :class="chartContainerClass"
+      >
         <slot>
           <!-- Default ApexCharts -->
           <apexchart
@@ -64,13 +93,18 @@
             v-else-if="chartType === 'chartjs'"
             class="flex h-full items-center justify-center p-6"
           >
-            <p class="text-sm opacity-70">Chart.js integration coming soon</p>
+            <p class="text-sm opacity-70">
+              Chart.js integration coming soon
+            </p>
           </div>
         </slot>
       </div>
 
       <!-- Chart Footer -->
-      <div v-if="$slots.footer" class="card-footer">
+      <div
+        v-if="$slots.footer"
+        class="card-footer"
+      >
         <slot name="footer" />
       </div>
     </div>

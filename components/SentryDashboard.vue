@@ -1,18 +1,30 @@
 <template>
   <div class="sentry-dashboard">
     <div class="mb-6">
-      <h2 class="mb-2 text-2xl font-bold">Sentry Error Dashboard</h2>
-      <p class="text-gray-600">Monitor errors and issues from your Sentry project</p>
+      <h2 class="mb-2 text-2xl font-bold">
+        Sentry Error Dashboard
+      </h2>
+      <p class="text-base-content/60">
+        Monitor errors and issues from your Sentry project
+      </p>
     </div>
 
     <!-- Loading State -->
-    <div v-if="loading" class="py-8 text-center">
+    <div
+      v-if="loading"
+      class="py-8 text-center"
+    >
       <div class="inline-block h-8 w-8 animate-spin rounded-full border-b-2 border-blue-600" />
-      <p class="mt-2 text-gray-600">Loading Sentry data...</p>
+      <p class="mt-2 text-base-content/60">
+        Loading Sentry data...
+      </p>
     </div>
 
     <!-- Error State -->
-    <div v-else-if="error" class="rounded-lg border border-red-200 bg-red-50 p-4">
+    <div
+      v-else-if="error"
+      class="rounded-lg border border-red-200 bg-red-50 p-4"
+    >
       <p class="text-red-800">
         {{ error }}
       </p>
@@ -24,27 +36,38 @@
     <!-- Dashboard Content -->
     <div v-else>
       <!-- Statistics Cards -->
-      <div v-if="stats" class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-4">
-        <div class="rounded-lg border border-gray-200 bg-white p-4">
-          <p class="mb-1 text-sm text-gray-600">Total Issues</p>
+      <div
+        v-if="stats"
+        class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-4"
+      >
+        <div class="rounded-lg border border-base-300 bg-white p-4">
+          <p class="mb-1 text-sm text-base-content/60">
+            Total Issues
+          </p>
           <p class="text-2xl font-bold">
             {{ stats.totalIssues }}
           </p>
         </div>
         <div class="rounded-lg border border-red-200 bg-red-50 p-4">
-          <p class="mb-1 text-sm text-red-600">Unresolved</p>
+          <p class="mb-1 text-sm text-red-600">
+            Unresolved
+          </p>
           <p class="text-2xl font-bold text-red-700">
             {{ stats.unresolvedIssues }}
           </p>
         </div>
         <div class="rounded-lg border border-green-200 bg-green-50 p-4">
-          <p class="mb-1 text-sm text-green-600">Resolved</p>
+          <p class="mb-1 text-sm text-green-600">
+            Resolved
+          </p>
           <p class="text-2xl font-bold text-green-700">
             {{ stats.resolvedIssues }}
           </p>
         </div>
         <div class="rounded-lg border border-blue-200 bg-blue-50 p-4">
-          <p class="mb-1 text-sm text-blue-600">Errors (24h)</p>
+          <p class="mb-1 text-sm text-blue-600">
+            Errors (24h)
+          </p>
           <p class="text-2xl font-bold text-blue-700">
             {{ stats.errors24h }}
           </p>
@@ -52,9 +75,11 @@
       </div>
 
       <!-- Recent Issues -->
-      <div class="rounded-lg border border-gray-200 bg-white p-6">
+      <div class="rounded-lg border border-base-300 bg-white p-6">
         <div class="mb-4 flex items-center justify-between">
-          <h3 class="text-lg font-semibold">Recent Issues</h3>
+          <h3 class="text-lg font-semibold">
+            Recent Issues
+          </h3>
           <button
             :disabled="loading"
             class="text-sm text-blue-600 hover:text-blue-800 disabled:opacity-50"
@@ -64,16 +89,24 @@
           </button>
         </div>
 
-        <div v-if="issues.length === 0" class="py-8 text-center text-gray-500">
+        <div
+          v-if="issues.length === 0"
+          class="py-8 text-center text-base-content/50"
+        >
           <p>No unresolved issues found</p>
-          <p class="mt-2 text-sm">Great job! 🎉</p>
+          <p class="mt-2 text-sm">
+            Great job! 🎉
+          </p>
         </div>
 
-        <div v-else class="space-y-3">
+        <div
+          v-else
+          class="space-y-3"
+        >
           <div
             v-for="issue in issues"
             :key="issue.id"
-            class="rounded-lg border border-gray-200 p-4 transition-colors hover:bg-gray-50"
+            class="rounded-lg border border-base-300 p-4 transition-colors hover:bg-base-200"
           >
             <div class="flex items-start justify-between">
               <div class="flex-1">
@@ -95,7 +128,7 @@
                       'rounded px-2 py-1 text-xs font-medium',
                       issue.status === 'unresolved'
                         ? 'bg-red-100 text-red-800'
-                        : 'bg-gray-100 text-gray-800',
+                        : 'bg-base-200 text-gray-800',
                     ]"
                   >
                     {{ issue.status }}
@@ -104,15 +137,13 @@
                 <h4 class="mb-1 font-medium">
                   {{ issue.title }}
                 </h4>
-                <p class="mb-2 text-sm text-gray-600">
+                <p class="mb-2 text-sm text-base-content/60">
                   {{ issue.culprit }}
                 </p>
-                <div class="flex gap-4 text-xs text-gray-500">
+                <div class="flex gap-4 text-xs text-base-content/50">
                   <span>{{ t('sentry.dashboard.count') }}: {{ issue.count }}</span>
                   <span>{{ t('sentry.dashboard.users') }}: {{ issue.userCount }}</span>
-                  <span
-                    >{{ t('sentry.dashboard.lastSeen') }}: {{ formatDate(issue.lastSeen) }}</span
-                  >
+                  <span>{{ t('sentry.dashboard.lastSeen') }}: {{ formatDate(issue.lastSeen) }}</span>
                 </div>
               </div>
               <a
@@ -129,25 +160,34 @@
       </div>
 
       <!-- Recent Releases -->
-      <div v-if="releases.length > 0" class="mt-6 rounded-lg border border-gray-200 bg-white p-6">
-        <h3 class="mb-4 text-lg font-semibold">Recent Releases</h3>
+      <div
+        v-if="releases.length > 0"
+        class="mt-6 rounded-lg border border-base-300 bg-white p-6"
+      >
+        <h3 class="mb-4 text-lg font-semibold">
+          Recent Releases
+        </h3>
         <div class="space-y-2">
           <div
             v-for="release in releases"
             :key="release.version"
-            class="flex items-center justify-between rounded border border-gray-200 p-3"
+            class="flex items-center justify-between rounded border border-base-300 p-3"
           >
             <div>
               <p class="font-medium">
                 {{ release.version }}
               </p>
-              <p class="text-sm text-gray-600">
+              <p class="text-sm text-base-content/60">
                 {{ formatDate(release.dateCreated) }}
               </p>
             </div>
             <div class="text-right text-sm">
-              <p class="text-red-600">{{ release.newIssues }} new</p>
-              <p class="text-green-600">{{ release.resolvedIssues }} resolved</p>
+              <p class="text-red-600">
+                {{ release.newIssues }} new
+              </p>
+              <p class="text-green-600">
+                {{ release.resolvedIssues }} resolved
+              </p>
             </div>
           </div>
         </div>

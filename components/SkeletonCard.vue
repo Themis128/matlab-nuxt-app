@@ -1,11 +1,17 @@
 <template>
   <DCard>
     <div class="card-body space-y-4">
-      <div v-if="showHeader" class="flex items-center justify-between">
+      <div
+        v-if="showHeader"
+        class="flex items-center justify-between"
+      >
         <div class="h-6 w-1/3 animate-pulse rounded bg-base-300" />
         <div class="h-4 w-20 animate-pulse rounded bg-base-300" />
       </div>
-      <div v-if="showContent" class="space-y-3">
+      <div
+        v-if="showContent"
+        class="space-y-3"
+      >
         <div
           v-for="i in lines"
           :key="i"

@@ -138,7 +138,7 @@
       <!-- Interactive Demo Section -->
       <div
         v-if="selectedModel"
-        class="mb-16 rounded-2xl bg-white p-8 shadow-lg dark:bg-gray-800"
+        class="mb-16 rounded-2xl bg-white p-8 shadow-lg dark:bg-base-200"
       >
         <div class="mb-6 flex items-center gap-4">
           <div
@@ -165,7 +165,7 @@
             <h3 class="mb-4 text-lg font-semibold text-base-content">
               Input Data
             </h3>
-            <div class="mb-4 rounded-lg bg-gray-50 p-4 dark:bg-gray-700">
+            <div class="mb-4 rounded-lg bg-base-200 p-4 dark:bg-base-300">
               <label class="mb-2 block text-sm font-medium text-base-content/80">Mobile Dataset Sample</label>
               <textarea
                 v-model="demoInput"
@@ -191,7 +191,7 @@
             <h3 class="mb-4 text-lg font-semibold text-base-content">
               Results
             </h3>
-            <div class="rounded-lg bg-gray-50 p-4 dark:bg-gray-700">
+            <div class="rounded-lg bg-base-200 p-4 dark:bg-base-300">
               <div
                 v-if="demoResult"
                 class="space-y-4"
@@ -331,12 +331,12 @@
                 <div
                   v-for="metric in selectedModel?.metrics"
                   :key="metric.name"
-                  class="rounded-lg bg-gray-50 p-3 text-center dark:bg-gray-700"
+                  class="rounded-lg bg-base-200 p-3 text-center dark:bg-base-300"
                 >
                   <div class="text-lg font-bold text-base-content">
                     {{ metric.value }}
                   </div>
-                  <div class="text-sm text-gray-500">
+                  <div class="text-sm text-base-content/50">
                     {{ metric.name }}
                   </div>
                 </div>

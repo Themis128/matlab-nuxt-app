@@ -5,7 +5,10 @@
     <table :class="tableClasses">
       <thead v-if="columns && columns.length > 0">
         <tr>
-          <th v-for="column in columns" :key="column.key || column.field">
+          <th
+            v-for="column in columns"
+            :key="column.key || column.field"
+          >
             <div class="flex items-center gap-2">
               {{ column.label || column.header }}
               <button
@@ -13,7 +16,10 @@
                 class="btn btn-ghost btn-xs"
                 @click="handleSort(column)"
               >
-                <Icon name="heroicons:arrows-up-down" class="h-3 w-3" />
+                <Icon
+                  name="heroicons:arrows-up-down"
+                  class="h-3 w-3"
+                />
               </button>
             </div>
           </th>
@@ -21,21 +27,36 @@
       </thead>
       <tbody>
         <tr v-if="loading">
-          <td :colspan="columns?.length || 1" class="text-center">
+          <td
+            :colspan="columns?.length || 1"
+            class="text-center"
+          >
             <span class="loading loading-spinner loading-md" />
           </td>
         </tr>
         <tr v-else-if="rows && rows.length === 0">
-          <td :colspan="columns?.length || 1" class="text-center py-12">
-            <Icon name="heroicons:inbox" class="mx-auto h-12 w-12 opacity-40" />
+          <td
+            :colspan="columns?.length || 1"
+            class="text-center py-12"
+          >
+            <Icon
+              name="heroicons:inbox"
+              class="mx-auto h-12 w-12 opacity-40"
+            />
             <p class="mt-4 text-sm opacity-70">
               {{ emptyMessage || 'No data available' }}
             </p>
           </td>
         </tr>
         <template v-else>
-          <tr v-for="(row, index) in rows" :key="getRowKey(row, index)">
-            <td v-for="column in columns" :key="column.key || column.field">
+          <tr
+            v-for="(row, index) in rows"
+            :key="getRowKey(row, index)"
+          >
+            <td
+              v-for="column in columns"
+              :key="column.key || column.field"
+            >
               <slot
                 :name="`cell-${column.key || column.field}`"
                 :row="row"

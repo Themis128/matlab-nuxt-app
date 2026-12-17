@@ -2,14 +2,23 @@
 <template>
   <div class="mb-8">
     <div class="mb-4 flex items-center gap-4">
-      <div v-if="icon" :class="['rounded-2xl p-3', iconBgClass]">
-        <Icon :name="icon" class="h-8 w-8 text-white" />
+      <div
+        v-if="icon"
+        :class="['rounded-2xl p-3', iconBgClass]"
+      >
+        <Icon
+          :name="icon"
+          class="h-8 w-8 text-white"
+        />
       </div>
       <div>
         <h1 class="text-3xl font-bold text-base-content">
           {{ title }}
         </h1>
-        <p v-if="description" class="mt-1 text-lg opacity-70">
+        <p
+          v-if="description"
+          class="mt-1 text-lg opacity-70"
+        >
           {{ description }}
         </p>
       </div>

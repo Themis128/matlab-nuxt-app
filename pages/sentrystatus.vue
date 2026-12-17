@@ -9,7 +9,10 @@
       />
 
       <!-- Loading State -->
-      <div v-if="pending" class="flex justify-center py-12">
+      <div
+        v-if="pending"
+        class="flex justify-center py-12"
+      >
         <span class="loading loading-spinner loading-lg" />
       </div>
 
@@ -22,7 +25,10 @@
       />
 
       <!-- Status Display -->
-      <div v-else-if="data" class="space-y-6">
+      <div
+        v-else-if="data"
+        class="space-y-6"
+      >
         <!-- Overall Status -->
         <div
           :class="[
@@ -55,10 +61,12 @@
         </div>
 
         <!-- Configuration Status -->
-        <div class="rounded-lg border border-gray-200 bg-white p-6">
-          <h3 class="mb-4 text-lg font-semibold text-gray-900">Configuration</h3>
+        <div class="rounded-lg border border-base-300 bg-white p-6">
+          <h3 class="mb-4 text-lg font-semibold text-gray-900">
+            Configuration
+          </h3>
           <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div class="flex items-center justify-between rounded bg-gray-50 p-3">
+            <div class="flex items-center justify-between rounded bg-base-200 p-3">
               <span class="font-medium">DSN</span>
               <span
                 :class="[
@@ -71,7 +79,7 @@
                 {{ data.checks.configuration.dsn ? 'Configured' : 'Missing' }}
               </span>
             </div>
-            <div class="flex items-center justify-between rounded bg-gray-50 p-3">
+            <div class="flex items-center justify-between rounded bg-base-200 p-3">
               <span class="font-medium">Organization</span>
               <span
                 :class="[
@@ -84,7 +92,7 @@
                 {{ data.checks.configuration.org ? 'Set' : 'Missing' }}
               </span>
             </div>
-            <div class="flex items-center justify-between rounded bg-gray-50 p-3">
+            <div class="flex items-center justify-between rounded bg-base-200 p-3">
               <span class="font-medium">Project</span>
               <span
                 :class="[
@@ -97,7 +105,7 @@
                 {{ data.checks.configuration.project ? 'Set' : 'Missing' }}
               </span>
             </div>
-            <div class="flex items-center justify-between rounded bg-gray-50 p-3">
+            <div class="flex items-center justify-between rounded bg-base-200 p-3">
               <span class="font-medium">Auth Token</span>
               <span
                 :class="[
@@ -118,12 +126,17 @@
         </div>
 
         <!-- API Connectivity -->
-        <div class="rounded-lg border border-gray-200 bg-white p-6">
-          <h3 class="mb-4 text-lg font-semibold text-gray-900">API Connectivity</h3>
-          <div class="flex items-center justify-between rounded bg-gray-50 p-4">
+        <div class="rounded-lg border border-base-300 bg-white p-6">
+          <h3 class="mb-4 text-lg font-semibold text-gray-900">
+            API Connectivity
+          </h3>
+          <div class="flex items-center justify-between rounded bg-base-200 p-4">
             <div>
               <span class="font-medium">Sentry API</span>
-              <p v-if="data.checks.api.error" class="mt-1 text-sm text-red-600">
+              <p
+                v-if="data.checks.api.error"
+                class="mt-1 text-sm text-red-600"
+              >
                 {{ data.checks.api.error }}
               </p>
             </div>
@@ -141,8 +154,10 @@
         </div>
 
         <!-- Quick Actions -->
-        <div class="rounded-lg border border-gray-200 bg-white p-6">
-          <h3 class="mb-4 text-lg font-semibold text-gray-900">Quick Actions</h3>
+        <div class="rounded-lg border border-base-300 bg-white p-6">
+          <h3 class="mb-4 text-lg font-semibold text-gray-900">
+            Quick Actions
+          </h3>
           <div class="flex flex-wrap gap-3">
             <NuxtLink
               to="/sentry-dashboard"
@@ -157,7 +172,7 @@
               Test Integration
             </NuxtLink>
             <button
-              class="rounded bg-gray-600 px-4 py-2 text-white transition-colors hover:bg-gray-700"
+              class="rounded bg-gray-600 px-4 py-2 text-white transition-colors hover:bg-base-300"
               @click="refresh()"
             >
               Refresh Status
@@ -166,7 +181,7 @@
         </div>
 
         <!-- Timestamp -->
-        <div class="text-center text-sm text-gray-500">
+        <div class="text-center text-sm text-base-content/50">
           Last checked: {{ new Date(data.checks.timestamp).toLocaleString() }}
         </div>
       </div>

@@ -7,9 +7,17 @@
       <div
         class="absolute inset-0 animate-pulse bg-gradient-to-r from-purple-400 to-pink-400 blur-3xl"
       />
-      <svg class="absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg">
+      <svg
+        class="absolute inset-0 h-full w-full"
+        xmlns="http://www.w3.org/2000/svg"
+      >
         <defs>
-          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <pattern
+            id="grid"
+            width="40"
+            height="40"
+            patternUnits="userSpaceOnUse"
+          >
             <path
               d="M 40 0 L 0 0 0 40"
               fill="none"
@@ -19,7 +27,11 @@
             />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#grid)" />
+        <rect
+          width="100%"
+          height="100%"
+          fill="url(#grid)"
+        />
       </svg>
     </div>
 
@@ -99,7 +111,9 @@
           <div class="mb-1 text-3xl font-bold text-white">
             {{ imageCount }}
           </div>
-          <div class="text-xs font-medium text-purple-400">WebP/AVIF formats</div>
+          <div class="text-xs font-medium text-purple-400">
+            WebP/AVIF formats
+          </div>
         </div>
         <!-- Hover effect overlay -->
         <div
@@ -121,7 +135,9 @@
           <div class="mb-1 text-3xl font-bold text-white">
             {{ settingsCount }}
           </div>
-          <div class="text-xs font-medium text-orange-400">Persistent locally</div>
+          <div class="text-xs font-medium text-orange-400">
+            Persistent locally
+          </div>
         </div>
         <!-- Hover effect overlay -->
         <div
@@ -142,19 +158,19 @@
       </div>
       <div class="grid grid-cols-2 gap-3 text-sm">
         <div class="flex items-center justify-between">
-          <span class="text-gray-400">Current Device:</span>
+          <span class="text-base-content/40">Current Device:</span>
           <span class="font-medium capitalize text-blue-300">{{ deviceType }}</span>
         </div>
         <div class="flex items-center justify-between">
-          <span class="text-gray-400">Breakpoint:</span>
+          <span class="text-base-content/40">Breakpoint:</span>
           <span class="font-medium text-blue-300">{{ currentBreakpoint }}</span>
         </div>
         <div class="flex items-center justify-between">
-          <span class="text-gray-400">Mobile:</span>
+          <span class="text-base-content/40">Mobile:</span>
           <span class="font-medium text-blue-300">{{ isMobile ? 'Yes' : 'No' }}</span>
         </div>
         <div class="flex items-center justify-between">
-          <span class="text-gray-400">Grid Columns:</span>
+          <span class="text-base-content/40">Grid Columns:</span>
           <span class="font-medium text-blue-300">{{ gridConfig.cols }}</span>
         </div>
       </div>

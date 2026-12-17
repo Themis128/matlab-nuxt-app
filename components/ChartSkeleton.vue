@@ -1,6 +1,9 @@
 <template>
   <DCard>
-    <template v-if="showHeader" #header>
+    <template
+      v-if="showHeader"
+      #header
+    >
       <div class="flex items-center justify-between">
         <div class="h-6 w-1/3 animate-pulse rounded bg-base-300" />
         <div class="h-4 w-20 animate-pulse rounded bg-base-300" />

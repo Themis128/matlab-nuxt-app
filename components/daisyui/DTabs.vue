@@ -1,7 +1,10 @@
 <!-- components/daisyui/DTabs.vue -->
 <template>
   <div>
-    <div class="tabs tabs-box mb-4" :class="tabsClass">
+    <div
+      class="tabs tabs-box mb-4"
+      :class="tabsClass"
+    >
       <button
         v-for="(item, index) in items"
         :key="item.key || index"
@@ -14,7 +17,11 @@
         ]"
         @click="handleTabClick(item, index)"
       >
-        <Icon v-if="item.icon" :name="item.icon" class="mr-2 h-4 w-4" />
+        <Icon
+          v-if="item.icon"
+          :name="item.icon"
+          class="mr-2 h-4 w-4"
+        />
         {{ item.label }}
       </button>
     </div>

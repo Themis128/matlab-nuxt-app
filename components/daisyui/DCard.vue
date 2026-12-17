@@ -1,12 +1,21 @@
 <!-- components/daisyui/DCard.vue -->
 <template>
   <div :class="cardClasses">
-    <div v-if="$slots.header || title" class="card-header">
+    <div
+      v-if="$slots.header || title"
+      class="card-header"
+    >
       <slot name="header">
-        <h2 v-if="title" class="card-title">
+        <h2
+          v-if="title"
+          class="card-title"
+        >
           {{ title }}
         </h2>
-        <p v-if="subtitle" class="text-sm opacity-70">
+        <p
+          v-if="subtitle"
+          class="text-sm opacity-70"
+        >
           {{ subtitle }}
         </p>
       </slot>
@@ -14,7 +23,10 @@
     <div class="card-body">
       <slot />
     </div>
-    <div v-if="$slots.footer" class="card-footer">
+    <div
+      v-if="$slots.footer"
+      class="card-footer"
+    >
       <slot name="footer" />
     </div>
   </div>

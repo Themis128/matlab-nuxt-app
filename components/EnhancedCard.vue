@@ -8,18 +8,30 @@
     @click="handleClick"
   >
     <!-- Header -->
-    <template v-if="$slots.header || (title && icon)" #header>
+    <template
+      v-if="$slots.header || (title && icon)"
+      #header
+    >
       <slot name="header">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div v-if="icon" :class="iconClasses">
-              <Icon :name="icon" class="h-5 w-5 text-white" />
+            <div
+              v-if="icon"
+              :class="iconClasses"
+            >
+              <Icon
+                :name="icon"
+                class="h-5 w-5 text-white"
+              />
             </div>
             <div>
               <h3 :class="titleClasses">
                 {{ title }}
               </h3>
-              <p v-if="subtitle" :class="subtitleClasses">
+              <p
+                v-if="subtitle"
+                :class="subtitleClasses"
+              >
                 {{ subtitle }}
               </p>
             </div>
@@ -35,7 +47,10 @@
     </div>
 
     <!-- Footer -->
-    <template v-if="$slots.footer" #footer>
+    <template
+      v-if="$slots.footer"
+      #footer
+    >
       <slot name="footer" />
     </template>
 

@@ -1,7 +1,10 @@
 <!-- components/daisyui/DRange.vue -->
 <template>
   <div class="fieldset w-full">
-    <legend v-if="label" class="fieldset-legend">
+    <legend
+      v-if="label"
+      class="fieldset-legend"
+    >
       {{ label }}
     </legend>
     <input
@@ -13,8 +16,11 @@
       :class="rangeClasses"
       :disabled="disabled"
       @input="handleInput"
-    />
-    <p v-if="hint || showValues" class="label">
+    >
+    <p
+      v-if="hint || showValues"
+      class="label"
+    >
       {{ hint || `${min} - ${max}` }}
     </p>
   </div>

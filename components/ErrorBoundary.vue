@@ -1,9 +1,15 @@
 <template>
-  <div v-if="hasError" class="flex min-h-[400px] items-center justify-center p-8">
+  <div
+    v-if="hasError"
+    class="flex min-h-[400px] items-center justify-center p-8"
+  >
     <div class="card bg-base-100 w-full max-w-lg shadow-xl">
       <div class="card-body text-center">
         <div class="mb-4">
-          <Icon name="heroicons:exclamation-triangle" class="mx-auto h-12 w-12 text-error" />
+          <Icon
+            name="heroicons:exclamation-triangle"
+            class="mx-auto h-12 w-12 text-error"
+          />
         </div>
         <h3 class="card-title justify-center mb-2 text-xl">
           {{ errorTitle }}
@@ -12,16 +18,31 @@
           <span>{{ errorMessage }}</span>
         </div>
         <div class="card-actions justify-center gap-3">
-          <button class="btn btn-primary" @click="handleRetry">
-            <Icon name="heroicons:arrow-path" class="h-4 w-4" />
+          <button
+            class="btn btn-primary"
+            @click="handleRetry"
+          >
+            <Icon
+              name="heroicons:arrow-path"
+              class="h-4 w-4"
+            />
             {{ t('errors.boundary.tryAgain') }}
           </button>
-          <button class="btn btn-ghost" @click="handleReset">
-            <Icon name="heroicons:home" class="h-4 w-4" />
+          <button
+            class="btn btn-ghost"
+            @click="handleReset"
+          >
+            <Icon
+              name="heroicons:home"
+              class="h-4 w-4"
+            />
             {{ t('errors.boundary.goHome') }}
           </button>
         </div>
-        <div v-if="showDetails" class="card bg-base-200 mt-6">
+        <div
+          v-if="showDetails"
+          class="card bg-base-200 mt-6"
+        >
           <div class="card-body">
             <details class="collapse collapse-arrow">
               <summary class="collapse-title text-sm font-medium cursor-pointer">

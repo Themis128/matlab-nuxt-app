@@ -1,5 +1,8 @@
 <template>
-  <div ref="cardRef" :class="cardClasses">
+  <div
+    ref="cardRef"
+    :class="cardClasses"
+  >
     <slot />
   </div>
 </template>

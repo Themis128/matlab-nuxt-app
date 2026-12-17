@@ -11,24 +11,37 @@
       <div class="flex items-center gap-4">
         <!-- Legend -->
         <div class="flex items-center gap-4 text-sm">
-          <div v-for="metric in visibleMetrics" :key="metric.name" class="flex items-center gap-2">
-            <div class="h-3 w-3 rounded-full" :style="{ backgroundColor: metric.color }" />
-            <span class="text-gray-600 dark:text-gray-400">{{ metric.name }}</span>
+          <div
+            v-for="metric in visibleMetrics"
+            :key="metric.name"
+            class="flex items-center gap-2"
+          >
+            <div
+              class="h-3 w-3 rounded-full"
+              :style="{ backgroundColor: metric.color }"
+            />
+            <span class="text-base-content/60 dark:text-base-content/40">{{ metric.name }}</span>
           </div>
         </div>
         <!-- Target selector -->
         <div class="flex items-center gap-2">
-          <label class="text-sm text-gray-600 dark:text-gray-400">Filter:</label>
+          <label class="text-sm text-base-content/60 dark:text-base-content/40">Filter:</label>
           <select
             v-model="selectedFilter"
-            class="rounded-md border border-gray-300 bg-white px-3 py-1 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+            class="rounded-md border border-base-300 bg-white px-3 py-1 text-sm text-gray-900 dark:border-gray-600 dark:bg-base-300 dark:text-white"
           >
-            <option value="All">All Metrics</option>
+            <option value="All">
+              All Metrics
+            </option>
             <option value="Price">
               {{ t('analytics.priceOnly') }}
             </option>
-            <option value="RAM">{{ t('analytics.labels.ram') }} Only</option>
-            <option value="Battery">{{ t('analytics.labels.battery') }} Only</option>
+            <option value="RAM">
+              {{ t('analytics.labels.ram') }} Only
+            </option>
+            <option value="Battery">
+              {{ t('analytics.labels.battery') }} Only
+            </option>
           </select>
         </div>
       </div>
@@ -36,10 +49,19 @@
 
     <!-- Enhanced Multi-Line Chart -->
     <div class="relative h-[250px] w-full">
-      <svg class="h-full w-full" viewBox="0 0 600 200" preserveAspectRatio="xMidYMid meet">
+      <svg
+        class="h-full w-full"
+        viewBox="0 0 600 200"
+        preserveAspectRatio="xMidYMid meet"
+      >
         <!-- Grid lines -->
         <defs>
-          <pattern id="trendsGrid" width="60" height="25" patternUnits="userSpaceOnUse">
+          <pattern
+            id="trendsGrid"
+            width="60"
+            height="25"
+            patternUnits="userSpaceOnUse"
+          >
             <path
               d="M 60 0 L 0 0 0 25"
               fill="none"
@@ -49,15 +71,39 @@
             />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#trendsGrid)" />
+        <rect
+          width="100%"
+          height="100%"
+          fill="url(#trendsGrid)"
+        />
 
         <!-- Y-axis labels -->
         <g class="y-axis-labels">
-          <text x="5" y="15" class="fill-gray-500 text-xs dark:fill-gray-400">100</text>
-          <text x="5" y="65" class="fill-gray-500 text-xs dark:fill-gray-400">75</text>
-          <text x="5" y="115" class="fill-gray-500 text-xs dark:fill-gray-400">50</text>
-          <text x="5" y="165" class="fill-gray-500 text-xs dark:fill-gray-400">25</text>
-          <text x="5" y="195" class="fill-gray-500 text-xs dark:fill-gray-400">0</text>
+          <text
+            x="5"
+            y="15"
+            class="fill-gray-500 text-xs dark:fill-gray-400"
+          >100</text>
+          <text
+            x="5"
+            y="65"
+            class="fill-gray-500 text-xs dark:fill-gray-400"
+          >75</text>
+          <text
+            x="5"
+            y="115"
+            class="fill-gray-500 text-xs dark:fill-gray-400"
+          >50</text>
+          <text
+            x="5"
+            y="165"
+            class="fill-gray-500 text-xs dark:fill-gray-400"
+          >25</text>
+          <text
+            x="5"
+            y="195"
+            class="fill-gray-500 text-xs dark:fill-gray-400"
+          >0</text>
         </g>
 
         <!-- X-axis labels -->
@@ -76,7 +122,11 @@
 
         <!-- Trend Lines -->
         <g class="trend-lines">
-          <g v-for="metric in visibleMetrics" :key="metric.name" class="metric-group">
+          <g
+            v-for="metric in visibleMetrics"
+            :key="metric.name"
+            class="metric-group"
+          >
             <!-- Line path -->
             <path
               :d="getLinePath(metric.data)"
@@ -116,7 +166,7 @@
       <!-- Tooltip -->
       <div
         v-if="hoveredIndex !== -1"
-        class="pointer-events-none absolute z-10 rounded-lg bg-gray-900 px-3 py-2 text-sm text-white shadow-lg transition-all duration-200"
+        class="pointer-events-none absolute z-10 rounded-lg bg-base-300 px-3 py-2 text-sm text-white shadow-lg transition-all duration-200"
         :style="{
           left: hoveredX + 'px',
           top: hoveredY - 40 + 'px',
@@ -131,7 +181,10 @@
           :key="metric.name"
           class="mt-1 flex items-center gap-2"
         >
-          <div class="h-2 w-2 rounded-full" :style="{ backgroundColor: metric.color }" />
+          <div
+            class="h-2 w-2 rounded-full"
+            :style="{ backgroundColor: metric.color }"
+          />
           <span>{{ metric.name }}: {{ metric.data[hoveredIndex] ?? '-' }}</span>
         </div>
         <div
@@ -141,11 +194,19 @@
     </div>
 
     <!-- Trend Statistics -->
-    <div class="mt-4 border-t border-gray-200 pt-4 dark:border-gray-600">
+    <div class="mt-4 border-t border-base-300 pt-4 dark:border-gray-600">
       <div class="grid grid-cols-4 gap-4 text-center">
-        <div v-for="metric in visibleMetrics" :key="metric.name">
-          <p class="text-sm text-gray-500 dark:text-gray-400">{{ metric.name }} Trend</p>
-          <p class="text-lg font-semibold" :style="{ color: metric.color }">
+        <div
+          v-for="metric in visibleMetrics"
+          :key="metric.name"
+        >
+          <p class="text-sm text-base-content/50 dark:text-base-content/40">
+            {{ metric.name }} Trend
+          </p>
+          <p
+            class="text-lg font-semibold"
+            :style="{ color: metric.color }"
+          >
             {{ getTrendDirection(metric.data) }}
           </p>
         </div>

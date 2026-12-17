@@ -9,7 +9,10 @@
         icon-bg="primary"
       >
         <span class="badge badge-success badge-lg animate-pulse">
-          <Icon name="heroicons:sparkles" class="h-3 w-3" />
+          <Icon
+            name="heroicons:sparkles"
+            class="h-3 w-3"
+          />
           AI Powered
         </span>
       </DPageHeader>
@@ -21,7 +24,10 @@
           <div class="card-modern animate-scale-in p-6">
             <div class="mb-4">
               <h2 class="flex items-center gap-2 text-xl font-semibold text-base-content">
-                <Icon name="heroicons:question-mark-circle" class="h-5 w-5 text-primary" />
+                <Icon
+                  name="heroicons:question-mark-circle"
+                  class="h-5 w-5 text-primary"
+                />
                 Ask a Question
               </h2>
               <p class="mt-1 text-sm opacity-70">
@@ -46,7 +52,9 @@
 
               <!-- Example Queries -->
               <div class="space-y-3">
-                <p class="text-sm font-medium text-base-content">Quick examples:</p>
+                <p class="text-sm font-medium text-base-content">
+                  Quick examples:
+                </p>
                 <div class="flex flex-wrap gap-2">
                   <DButton
                     v-for="example in exampleQueries"
@@ -64,7 +72,10 @@
 
               <div class="flex items-center justify-between border-t border-base-300 pt-4">
                 <div class="flex items-center gap-2 text-sm opacity-70">
-                  <Icon name="heroicons:shield-check" class="h-4 w-4" />
+                  <Icon
+                    name="heroicons:shield-check"
+                    class="h-4 w-4"
+                  />
                   <span>Powered by advanced AI</span>
                 </div>
 
@@ -76,7 +87,10 @@
                   class="px-6"
                   @click="submitQuery"
                 >
-                  <Icon name="heroicons:paper-airplane" class="h-5 w-5" />
+                  <Icon
+                    name="heroicons:paper-airplane"
+                    class="h-5 w-5"
+                  />
                   Ask AI
                 </DButton>
               </div>
@@ -87,32 +101,48 @@
           <DCard v-if="response || loading">
             <template #header>
               <div class="flex items-center justify-between">
-                <h2 class="card-title">Response</h2>
-                <span v-if="responseTime" class="badge badge-neutral badge-lg">
+                <h2 class="card-title">
+                  Response
+                </h2>
+                <span
+                  v-if="responseTime"
+                  class="badge badge-neutral badge-lg"
+                >
                   {{ responseTime }}ms
                 </span>
               </div>
             </template>
 
-            <div v-if="loading" class="space-y-3">
+            <div
+              v-if="loading"
+              class="space-y-3"
+            >
               <div class="h-4 w-full animate-pulse rounded bg-base-300" />
               <div class="h-4 w-3/4 animate-pulse rounded bg-base-300" />
               <div class="h-4 w-1/2 animate-pulse rounded bg-base-300" />
             </div>
 
-            <div v-else-if="response" class="space-y-4">
+            <div
+              v-else-if="response"
+              class="space-y-4"
+            >
               <div class="dark:prose-invert prose max-w-none">
                 <p>{{ response.answer }}</p>
               </div>
 
               <!-- Related Products -->
-              <div v-if="response.products?.length" class="space-y-3">
-                <h3 class="text-md font-semibold">Related Products</h3>
+              <div
+                v-if="response.products?.length"
+                class="space-y-3"
+              >
+                <h3 class="text-md font-semibold">
+                  Related Products
+                </h3>
                 <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                   <div
                     v-for="product in response.products"
                     :key="product.id"
-                    class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 p-3 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
+                    class="flex cursor-pointer items-center gap-3 rounded-lg border border-base-300 p-3 hover:bg-base-200 dark:border-gray-700 dark:hover:bg-base-200"
                     @click="navigateToProduct(product)"
                   >
                     <OptimizedImage
@@ -127,15 +157,22 @@
                       <p class="text-xs opacity-70">
                         {{ product.company }}
                       </p>
-                      <p class="text-xs font-semibold text-green-600">${{ product.price }}</p>
+                      <p class="text-xs font-semibold text-green-600">
+                        ${{ product.price }}
+                      </p>
                     </div>
                   </div>
                 </div>
               </div>
 
               <!-- Sources -->
-              <div v-if="response.sources?.length" class="space-y-2">
-                <h3 class="text-sm font-semibold opacity-70">Sources</h3>
+              <div
+                v-if="response.sources?.length"
+                class="space-y-2"
+              >
+                <h3 class="text-sm font-semibold opacity-70">
+                  Sources
+                </h3>
                 <div class="flex flex-wrap gap-2">
                   <span
                     v-for="source in response.sources"
@@ -148,15 +185,29 @@
               </div>
             </div>
 
-            <DAlert v-if="error" variant="error" title="Error" :message="error" class="mt-4" />
+            <DAlert
+              v-if="error"
+              variant="error"
+              title="Error"
+              :message="error"
+              class="mt-4"
+            />
           </DCard>
 
           <!-- Query History -->
           <DCard v-if="queryHistory.length">
             <template #header>
               <div class="flex items-center justify-between">
-                <h2 class="card-title">Recent Queries</h2>
-                <DButton variant="ghost" size="xs" @click="clearHistory"> Clear History </DButton>
+                <h2 class="card-title">
+                  Recent Queries
+                </h2>
+                <DButton
+                  variant="ghost"
+                  size="xs"
+                  @click="clearHistory"
+                >
+                  Clear History
+                </DButton>
               </div>
             </template>
 
@@ -164,7 +215,7 @@
               <div
                 v-for="(item, index) in queryHistory.slice(0, 5)"
                 :key="index"
-                class="cursor-pointer rounded-lg border border-gray-200 p-3 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
+                class="cursor-pointer rounded-lg border border-base-300 p-3 hover:bg-base-200 dark:border-gray-700 dark:hover:bg-base-200"
                 @click="query = item.query"
               >
                 <p class="text-sm font-medium">
@@ -183,27 +234,57 @@
           <!-- Quick Actions -->
           <DCard>
             <template #header>
-              <h3 class="card-title">Quick Actions</h3>
+              <h3 class="card-title">
+                Quick Actions
+              </h3>
             </template>
 
             <div class="card-body space-y-3">
-              <DButton variant="ghost" block @click="navigateTo('/search')">
-                <Icon name="heroicons:magnifying-glass" class="h-4 w-4" />
+              <DButton
+                variant="ghost"
+                block
+                @click="navigateTo('/search')"
+              >
+                <Icon
+                  name="heroicons:magnifying-glass"
+                  class="h-4 w-4"
+                />
                 Browse Devices
               </DButton>
 
-              <DButton variant="ghost" block @click="navigateTo('/compare')">
-                <Icon name="heroicons:scale" class="h-4 w-4" />
+              <DButton
+                variant="ghost"
+                block
+                @click="navigateTo('/compare')"
+              >
+                <Icon
+                  name="heroicons:scale"
+                  class="h-4 w-4"
+                />
                 Compare Devices
               </DButton>
 
-              <DButton variant="ghost" block @click="navigateTo('/ai-demo')">
-                <Icon name="heroicons:sparkles" class="h-4 w-4" />
+              <DButton
+                variant="ghost"
+                block
+                @click="navigateTo('/ai-demo')"
+              >
+                <Icon
+                  name="heroicons:sparkles"
+                  class="h-4 w-4"
+                />
                 Price Prediction
               </DButton>
 
-              <DButton variant="ghost" block @click="navigateTo('/recommendations')">
-                <Icon name="heroicons:heart" class="h-4 w-4" />
+              <DButton
+                variant="ghost"
+                block
+                @click="navigateTo('/recommendations')"
+              >
+                <Icon
+                  name="heroicons:heart"
+                  class="h-4 w-4"
+                />
                 Recommendations
               </DButton>
             </div>
@@ -212,27 +293,41 @@
           <!-- Tips -->
           <DCard>
             <template #header>
-              <h3 class="card-title">Tips</h3>
+              <h3 class="card-title">
+                Tips
+              </h3>
             </template>
 
             <div class="space-y-3 text-sm">
               <div class="flex items-start gap-2">
-                <Icon name="heroicons:light-bulb" class="mt-0.5 h-4 w-4 text-warning" />
+                <Icon
+                  name="heroicons:light-bulb"
+                  class="mt-0.5 h-4 w-4 text-warning"
+                />
                 <p>Be specific about your requirements (budget, features, brand preferences)</p>
               </div>
 
               <div class="flex items-start gap-2">
-                <Icon name="heroicons:light-bulb" class="mt-0.5 h-4 w-4 text-warning" />
+                <Icon
+                  name="heroicons:light-bulb"
+                  class="mt-0.5 h-4 w-4 text-warning"
+                />
                 <p>Ask about comparisons between specific models</p>
               </div>
 
               <div class="flex items-start gap-2">
-                <Icon name="heroicons:light-bulb" class="mt-0.5 h-4 w-4 text-warning" />
+                <Icon
+                  name="heroicons:light-bulb"
+                  class="mt-0.5 h-4 w-4 text-warning"
+                />
                 <p>Include use cases (gaming, photography, business)</p>
               </div>
 
               <div class="flex items-start gap-2">
-                <Icon name="heroicons:light-bulb" class="mt-0.5 h-4 w-4 text-warning" />
+                <Icon
+                  name="heroicons:light-bulb"
+                  class="mt-0.5 h-4 w-4 text-warning"
+                />
                 <p>Ask about trends and market insights</p>
               </div>
             </div>
@@ -241,7 +336,9 @@
           <!-- Stats -->
           <DCard>
             <template #header>
-              <h3 class="card-title">Query Stats</h3>
+              <h3 class="card-title">
+                Query Stats
+              </h3>
             </template>
 
             <div class="space-y-3">

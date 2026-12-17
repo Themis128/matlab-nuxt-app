@@ -2,13 +2,22 @@
 <template>
   <div :class="layoutClasses">
     <!-- Hero Section -->
-    <section v-if="showHero" class="hero bg-base-200 py-12">
+    <section
+      v-if="showHero"
+      class="hero bg-base-200 py-12"
+    >
       <div class="hero-content text-center">
         <div class="max-w-md">
-          <h1 v-if="title" class="mb-5 text-5xl font-bold text-base-content">
+          <h1
+            v-if="title"
+            class="mb-5 text-5xl font-bold text-base-content"
+          >
             {{ title }}
           </h1>
-          <p v-if="description" class="mb-5 text-base-content/70">
+          <p
+            v-if="description"
+            class="mb-5 text-base-content/70"
+          >
             {{ description }}
           </p>
           <slot name="hero-actions" />

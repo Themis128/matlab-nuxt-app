@@ -10,7 +10,9 @@
 
       <!-- Sentry Status -->
       <div class="mb-6 rounded-lg border border-blue-200 bg-blue-50 p-4">
-        <h2 class="mb-2 text-xl font-semibold">Sentry Status</h2>
+        <h2 class="mb-2 text-xl font-semibold">
+          Sentry Status
+        </h2>
         <div class="space-y-2">
           <p>
             <span class="font-medium">Initialized:</span>
@@ -24,7 +26,10 @@
               {{ dsnConfigured ? 'Yes' : 'No (using placeholder or not set)' }}
             </span>
           </p>
-          <p v-if="userContext.id" class="text-sm text-gray-600">
+          <p
+            v-if="userContext.id"
+            class="text-sm text-base-content/60"
+          >
             <span class="font-medium">User Context:</span> {{ userContext.id }}
           </p>
         </div>
@@ -32,7 +37,9 @@
 
       <!-- Test Error Buttons -->
       <div class="mb-8 space-y-4">
-        <h2 class="mb-4 text-2xl font-semibold">Test Error Types</h2>
+        <h2 class="mb-4 text-2xl font-semibold">
+          Test Error Types
+        </h2>
 
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
           <!-- JavaScript Error -->
@@ -86,8 +93,10 @@
       </div>
 
       <!-- User Context Management -->
-      <div class="mb-8 rounded-lg border border-gray-200 bg-gray-50 p-6">
-        <h2 class="mb-4 text-xl font-semibold">User Context</h2>
+      <div class="mb-8 rounded-lg border border-base-300 bg-base-200 p-6">
+        <h2 class="mb-4 text-xl font-semibold">
+          User Context
+        </h2>
         <div class="space-y-4">
           <div>
             <label class="mb-2 block text-sm font-medium">User ID</label>
@@ -95,8 +104,8 @@
               v-model="userContext.id"
               type="text"
               placeholder="Enter user ID"
-              class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
-            />
+              class="w-full rounded-lg border border-base-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
+            >
           </div>
           <div>
             <label class="mb-2 block text-sm font-medium">User Email</label>
@@ -104,8 +113,8 @@
               v-model="userContext.email"
               type="email"
               placeholder="Enter user email"
-              class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
-            />
+              class="w-full rounded-lg border border-base-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
+            >
           </div>
           <div>
             <label class="mb-2 block text-sm font-medium">Username</label>
@@ -113,8 +122,8 @@
               v-model="userContext.username"
               type="text"
               placeholder="Enter username"
-              class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
-            />
+              class="w-full rounded-lg border border-base-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-blue-500"
+            >
           </div>
           <button
             class="rounded-lg bg-indigo-500 px-6 py-3 text-white transition-colors hover:bg-indigo-600"
@@ -132,26 +141,34 @@
       </div>
 
       <!-- Test Results -->
-      <div v-if="testResults.length > 0" class="rounded-lg border border-gray-200 bg-gray-50 p-6">
-        <h2 class="mb-4 text-xl font-semibold">Test Results</h2>
+      <div
+        v-if="testResults.length > 0"
+        class="rounded-lg border border-base-300 bg-base-200 p-6"
+      >
+        <h2 class="mb-4 text-xl font-semibold">
+          Test Results
+        </h2>
         <div class="space-y-2">
           <div
             v-for="(result, index) in testResults"
             :key="index"
-            class="rounded border border-gray-200 bg-white p-3"
+            class="rounded border border-base-300 bg-white p-3"
           >
             <p class="font-medium">
               {{ result.type }}
             </p>
-            <p class="text-sm text-gray-600">
+            <p class="text-sm text-base-content/60">
               {{ result.message }}
             </p>
-            <p class="mt-1 text-xs text-gray-500">
+            <p class="mt-1 text-xs text-base-content/50">
               {{ result.timestamp }}
             </p>
           </div>
         </div>
-        <button class="mt-4 text-sm text-gray-600 hover:text-gray-800" @click="testResults = []">
+        <button
+          class="mt-4 text-sm text-base-content/60 hover:text-gray-800"
+          @click="testResults = []"
+        >
           Clear Results
         </button>
       </div>

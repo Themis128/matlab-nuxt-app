@@ -7,7 +7,10 @@
   >
     <template #hero-actions>
       <span class="badge badge-success badge-lg mb-4">
-        <Icon name="heroicons:chart-bar-square" class="h-3 w-3" />
+        <Icon
+          name="heroicons:chart-bar-square"
+          class="h-3 w-3"
+        />
         Testing Dashboard
       </span>
     </template>
@@ -18,87 +21,131 @@
         <!-- Active Tests Overview -->
         <div class="animate-stagger mb-16 grid grid-cols-1 gap-8 md:grid-cols-3">
           <div
-            class="card-modern group p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            class="card-modern group p-6 transition-all duration-300"
           >
             <div class="mb-6 flex items-center gap-4">
               <div class="rounded-lg bg-green-500 p-3 text-white">
-                <Icon name="heroicons:play" class="h-6 w-6" />
+                <Icon
+                  name="heroicons:play"
+                  class="h-6 w-6"
+                />
               </div>
               <div>
-                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Active Tests</h3>
-                <p class="text-sm text-gray-500 dark:text-gray-400">Currently Running</p>
+                <h3 class="text-xl font-semibold text-base-content">
+                  Active Tests
+                </h3>
+                <p class="text-sm text-base-content/50">
+                  Currently Running
+                </p>
               </div>
             </div>
             <div class="text-center">
-              <div class="mb-2 text-3xl font-bold text-gray-900 dark:text-white">8</div>
-              <div class="text-sm text-green-600 dark:text-green-400">+2 this week</div>
+              <div class="mb-2 text-3xl font-bold text-base-content">
+                8
+              </div>
+              <div class="text-sm text-green-600 dark:text-green-400">
+                +2 this week
+              </div>
             </div>
           </div>
 
           <div
-            class="card-modern group p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            class="card-modern group p-6 transition-all duration-300"
           >
             <div class="mb-6 flex items-center gap-4">
               <div class="rounded-lg bg-blue-500 p-3 text-white">
-                <Icon name="heroicons:chart-bar-square" class="h-6 w-6" />
+                <Icon
+                  name="heroicons:chart-bar-square"
+                  class="h-6 w-6"
+                />
               </div>
               <div>
-                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Total Tests</h3>
-                <p class="text-sm text-gray-500 dark:text-gray-400">All Time</p>
+                <h3 class="text-xl font-semibold text-base-content">
+                  Total Tests
+                </h3>
+                <p class="text-sm text-base-content/50">
+                  All Time
+                </p>
               </div>
             </div>
             <div class="text-center">
-              <div class="mb-2 text-3xl font-bold text-gray-900 dark:text-white">47</div>
-              <div class="text-sm text-blue-600 dark:text-blue-400">23 completed</div>
+              <div class="mb-2 text-3xl font-bold text-base-content">
+                47
+              </div>
+              <div class="text-sm text-blue-600 dark:text-blue-400">
+                23 completed
+              </div>
             </div>
           </div>
 
           <div
-            class="card-modern group p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            class="card-modern group p-6 transition-all duration-300"
           >
             <div class="mb-6 flex items-center gap-4">
-              <div class="rounded-lg bg-purple-500 p-3 text-white">
-                <Icon name="heroicons:trophy" class="h-6 w-6" />
+              <div class="rounded-lg bg-primary p-3 text-white">
+                <Icon
+                  name="heroicons:trophy"
+                  class="h-6 w-6"
+                />
               </div>
               <div>
-                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Success Rate</h3>
-                <p class="text-sm text-gray-500 dark:text-gray-400">Win Rate</p>
+                <h3 class="text-xl font-semibold text-base-content">
+                  Success Rate
+                </h3>
+                <p class="text-sm text-base-content/50">
+                  Win Rate
+                </p>
               </div>
             </div>
             <div class="text-center">
-              <div class="mb-2 text-3xl font-bold text-gray-900 dark:text-white">73%</div>
-              <div class="text-sm text-purple-600 dark:text-purple-400">Above target</div>
+              <div class="mb-2 text-3xl font-bold text-base-content">
+                73%
+              </div>
+              <div class="text-sm text-primary dark:text-purple-400">
+                Above target
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Current A/B Tests -->
-        <div class="mb-16 rounded-2xl bg-white p-8 shadow-lg dark:bg-gray-800">
+        <div class="mb-16 rounded-2xl bg-white p-8 shadow-lg dark:bg-base-200">
           <div class="mb-8 flex items-center justify-between">
-            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Current Experiments</h2>
+            <h2 class="text-2xl font-bold text-base-content">
+              Current Experiments
+            </h2>
             <DButton variant="success">
-              <Icon name="i-heroicons-plus" class="mr-2 h-4 w-4" />
+              <Icon
+                name="i-heroicons-plus"
+                class="mr-2 h-4 w-4"
+              />
               New Test
             </DButton>
           </div>
 
           <div class="space-y-6">
-            <template v-for="test in activeTests" :key="test.id">
-              <div class="rounded-lg border bg-white p-6 shadow-sm dark:bg-gray-800">
+            <template
+              v-for="test in activeTests"
+              :key="test.id"
+            >
+              <div class="rounded-lg border bg-white p-6 shadow-sm dark:bg-base-200">
                 <div class="mb-4 flex items-center justify-between">
                   <div>
-                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                    <h3 class="text-lg font-semibold text-base-content">
                       {{ test.name }}
                     </h3>
-                    <p class="text-sm text-gray-600 dark:text-gray-300">
+                    <p class="text-sm text-base-content/60">
                       {{ test.description }}
                     </p>
                   </div>
                   <div class="text-right">
-                    <div class="text-sm font-semibold" :class="getStatusColor(test.status)">
+                    <div
+                      class="text-sm font-semibold"
+                      :class="getStatusColor(test.status)"
+                    >
                       {{ test.status }}
                     </div>
-                    <div class="text-xs text-gray-500">
+                    <div class="text-xs text-base-content/50">
                       {{ test.duration }}
                     </div>
                   </div>
@@ -106,12 +153,12 @@
 
                 <div class="mb-4 grid grid-cols-1 gap-6 md:grid-cols-2">
                   <div>
-                    <h4 class="mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <h4 class="mb-2 text-sm font-medium text-base-content/80">
                       Variant A (Control)
                     </h4>
-                    <div class="rounded-lg bg-gray-50 p-4 dark:bg-gray-700">
+                    <div class="rounded-lg bg-base-200 p-4 dark:bg-base-300">
                       <div class="mb-2 flex items-center justify-between">
-                        <span class="text-sm text-gray-600 dark:text-gray-300">Current Model</span>
+                        <span class="text-sm text-base-content/60">Current Model</span>
                         <span class="font-semibold">{{ test.variantA.conversion }}%</span>
                       </div>
                       <progress
@@ -119,19 +166,19 @@
                         max="100"
                         class="progress progress-primary w-full"
                       />
-                      <div class="mt-1 text-xs text-gray-500">
+                      <div class="mt-1 text-xs text-base-content/50">
                         {{ test.variantA.samples }} samples
                       </div>
                     </div>
                   </div>
 
                   <div>
-                    <h4 class="mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <h4 class="mb-2 text-sm font-medium text-base-content/80">
                       Variant B (Treatment)
                     </h4>
                     <div class="rounded-lg bg-blue-50 p-4 dark:bg-blue-900/20">
                       <div class="mb-2 flex items-center justify-between">
-                        <span class="text-sm text-gray-600 dark:text-gray-300">New Model</span>
+                        <span class="text-sm text-base-content/60">New Model</span>
                         <span
                           class="font-semibold"
                           :class="
@@ -146,7 +193,7 @@
                         max="100"
                         class="progress progress-success w-full"
                       />
-                      <div class="mt-1 text-xs text-gray-500">
+                      <div class="mt-1 text-xs text-base-content/50">
                         {{ test.variantB.samples }} samples
                       </div>
                     </div>
@@ -156,7 +203,7 @@
                 <div class="flex items-center justify-between">
                   <div class="flex gap-4">
                     <div class="text-sm">
-                      <span class="text-gray-500">Statistical Significance:</span>
+                      <span class="text-base-content/50">Statistical Significance:</span>
                       <span
                         class="ml-1 font-semibold"
                         :class="getSignificanceColor(test.significance)"
@@ -165,13 +212,15 @@
                       </span>
                     </div>
                     <div class="text-sm">
-                      <span class="text-gray-500">Confidence Level:</span>
-                      <span class="ml-1 font-semibold text-gray-900 dark:text-white"
-                        >{{ test.confidence }}%</span
-                      >
+                      <span class="text-base-content/50">Confidence Level:</span>
+                      <span class="ml-1 font-semibold text-base-content">{{ test.confidence }}%</span>
                     </div>
                   </div>
-                  <DButton size="sm" variant="outline" @click="viewTestDetails(test)">
+                  <DButton
+                    size="sm"
+                    variant="outline"
+                    @click="viewTestDetails(test)"
+                  >
                     View Details
                   </DButton>
                 </div>
@@ -181,64 +230,76 @@
         </div>
 
         <!-- Historical Results -->
-        <div class="rounded-2xl bg-white p-8 shadow-lg dark:bg-gray-800">
-          <h2 class="mb-8 text-center text-2xl font-bold text-gray-900 dark:text-white">
+        <div class="rounded-2xl bg-white p-8 shadow-lg dark:bg-base-200">
+          <h2 class="mb-8 text-center text-2xl font-bold text-base-content">
             Test Results Summary
           </h2>
 
           <div class="overflow-x-auto">
             <table class="w-full text-sm">
               <thead>
-                <tr class="border-b border-gray-200 dark:border-gray-700">
-                  <th class="px-4 py-3 text-left font-semibold text-gray-900 dark:text-white">
+                <tr class="border-b border-base-300 dark:border-gray-700">
+                  <th class="px-4 py-3 text-left font-semibold text-base-content">
                     Test Name
                   </th>
-                  <th class="px-4 py-3 text-center font-semibold text-gray-900 dark:text-white">
+                  <th class="px-4 py-3 text-center font-semibold text-base-content">
                     Status
                   </th>
-                  <th class="px-4 py-3 text-center font-semibold text-gray-900 dark:text-white">
+                  <th class="px-4 py-3 text-center font-semibold text-base-content">
                     Duration
                   </th>
-                  <th class="px-4 py-3 text-center font-semibold text-gray-900 dark:text-white">
+                  <th class="px-4 py-3 text-center font-semibold text-base-content">
                     Lift
                   </th>
-                  <th class="px-4 py-3 text-center font-semibold text-gray-900 dark:text-white">
+                  <th class="px-4 py-3 text-center font-semibold text-base-content">
                     Confidence
                   </th>
-                  <th class="px-4 py-3 text-center font-semibold text-gray-900 dark:text-white">
+                  <th class="px-4 py-3 text-center font-semibold text-base-content">
                     Result
                   </th>
                 </tr>
               </thead>
               <tbody>
-                <template v-for="result in testResults" :key="result.id">
-                  <tr class="border-b border-gray-100 dark:border-gray-700">
+                <template
+                  v-for="result in testResults"
+                  :key="result.id"
+                >
+                  <tr class="border-b border-base-300 dark:border-gray-700">
                     <td class="px-4 py-3">
-                      <div class="font-medium text-gray-900 dark:text-white">
+                      <div class="font-medium text-base-content">
                         {{ result.name }}
                       </div>
-                      <div class="text-xs text-gray-500">
+                      <div class="text-xs text-base-content/50">
                         {{ result.type }}
                       </div>
                     </td>
                     <td class="px-4 py-3 text-center">
-                      <span :class="getStatusColor(result.status)" class="text-sm font-medium">
+                      <span
+                        :class="getStatusColor(result.status)"
+                        class="text-sm font-medium"
+                      >
                         {{ result.status }}
                       </span>
                     </td>
-                    <td class="px-4 py-3 text-center text-gray-600 dark:text-gray-300">
+                    <td class="px-4 py-3 text-center text-base-content/60">
                       {{ result.duration }}
                     </td>
                     <td class="px-4 py-3 text-center">
-                      <span :class="getLiftColor(result.lift)" class="font-semibold">
+                      <span
+                        :class="getLiftColor(result.lift)"
+                        class="font-semibold"
+                      >
                         {{ result.lift > 0 ? '+' : '' }}{{ result.lift }}%
                       </span>
                     </td>
-                    <td class="px-4 py-3 text-center text-gray-600 dark:text-gray-300">
+                    <td class="px-4 py-3 text-center text-base-content/60">
                       {{ result.confidence }}%
                     </td>
                     <td class="px-4 py-3 text-center">
-                      <span :class="getResultColor(result.result)" class="text-sm font-semibold">
+                      <span
+                        :class="getResultColor(result.result)"
+                        class="text-sm font-semibold"
+                      >
                         {{ result.result }}
                       </span>
                     </td>
@@ -371,8 +432,8 @@ const testResults = ref([
 // Simple helper functions used by template
 function getStatusColor(status: string) {
   if (status === 'Running') return 'text-green-600';
-  if (status === 'Completed') return 'text-gray-600';
-  return 'text-gray-500';
+  if (status === 'Completed') return 'text-base-content/60';
+  return 'text-base-content/50';
 }
 
 function getConversionColor(b: number, a: number) {
@@ -384,7 +445,7 @@ function getLiftColor(lift: number) {
 }
 
 function getResultColor(result: string) {
-  return result === 'Winner' ? 'text-green-600' : 'text-gray-600';
+  return result === 'Winner' ? 'text-green-600' : 'text-base-content/60';
 }
 
 const viewTestDetails = (test: any) => {

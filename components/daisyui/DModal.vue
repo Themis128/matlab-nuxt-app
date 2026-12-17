@@ -1,6 +1,9 @@
 <!-- components/daisyui/DModal.vue -->
 <template>
-  <dialog :class="{ 'modal-open': modelValue }" class="modal">
+  <dialog
+    :class="{ 'modal-open': modelValue }"
+    class="modal"
+  >
     <div :class="['modal-box', sizeClass]">
       <form method="dialog">
         <button
@@ -11,18 +14,38 @@
           ✕
         </button>
       </form>
-      <h3 v-if="title" class="font-bold text-lg mb-4">
+      <h3
+        v-if="title"
+        class="font-bold text-lg mb-4"
+      >
         {{ title }}
       </h3>
       <slot />
-      <div v-if="$slots.footer || showActions" class="modal-action">
+      <div
+        v-if="$slots.footer || showActions"
+        class="modal-action"
+      >
         <slot name="footer">
-          <DButton variant="ghost" @click="close"> Cancel </DButton>
-          <DButton variant="primary" @click="confirm"> Confirm </DButton>
+          <DButton
+            variant="ghost"
+            @click="close"
+          >
+            Cancel
+          </DButton>
+          <DButton
+            variant="primary"
+            @click="confirm"
+          >
+            Confirm
+          </DButton>
         </slot>
       </div>
     </div>
-    <form method="dialog" class="modal-backdrop" @click="close">
+    <form
+      method="dialog"
+      class="modal-backdrop"
+      @click="close"
+    >
       <button>close</button>
     </form>
   </dialog>

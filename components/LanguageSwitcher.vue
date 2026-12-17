@@ -1,13 +1,26 @@
 <template>
-  <div class="language-switcher" data-testid="language-switcher">
+  <div
+    class="language-switcher"
+    data-testid="language-switcher"
+  >
     <select
       v-model="selectedLocale"
       class="select select-sm"
       :disabled="localeLoading"
       @change="handleLocaleChange(($event.target as HTMLSelectElement).value)"
     >
-      <option v-if="localeLoading" disabled selected>Loading...</option>
-      <option v-for="option in localeOptions" :key="option.code" :value="option.code">
+      <option
+        v-if="localeLoading"
+        disabled
+        selected
+      >
+        Loading...
+      </option>
+      <option
+        v-for="option in localeOptions"
+        :key="option.code"
+        :value="option.code"
+      >
         {{ option.label }}
       </option>
     </select>

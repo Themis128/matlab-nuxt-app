@@ -1,10 +1,19 @@
 <!-- components/daisyui/DInput.vue -->
 <template>
   <div class="fieldset w-full">
-    <legend v-if="label" class="fieldset-legend">
-      {{ label }}<span v-if="required" class="text-error"> *</span>
+    <legend
+      v-if="label"
+      class="fieldset-legend"
+    >
+      {{ label }}<span
+        v-if="required"
+        class="text-error"
+      > *</span>
     </legend>
-    <div v-if="icon" class="relative">
+    <div
+      v-if="icon"
+      class="relative"
+    >
       <Icon
         :name="icon"
         class="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-base-content/40"
@@ -16,7 +25,7 @@
         :disabled="disabled"
         :class="[inputClasses, 'pl-10']"
         @input="handleInput"
-      />
+      >
     </div>
     <input
       v-else
@@ -26,8 +35,11 @@
       :disabled="disabled"
       :class="inputClasses"
       @input="handleInput"
-    />
-    <p v-if="hint || error" :class="['label', { 'text-error': error }]">
+    >
+    <p
+      v-if="hint || error"
+      :class="['label', { 'text-error': error }]"
+    >
       {{ error || hint }}
     </p>
   </div>

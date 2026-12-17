@@ -16,7 +16,10 @@
           <div class="card-modern animate-scale-in p-6">
             <div class="mb-6 flex items-center justify-between">
               <h2 class="flex items-center gap-2 text-xl font-semibold text-base-content">
-                <Icon name="heroicons:identification" class="h-5 w-5 text-primary" />
+                <Icon
+                  name="heroicons:identification"
+                  class="h-5 w-5 text-primary"
+                />
                 Basic Information
               </h2>
               <DButton
@@ -25,7 +28,10 @@
                 size="sm"
                 @click="editingProfile = true"
               >
-                <Icon name="heroicons:pencil" class="h-4 w-4" />
+                <Icon
+                  name="heroicons:pencil"
+                  class="h-4 w-4"
+                />
                 Edit Profile
               </DButton>
             </div>
@@ -43,7 +49,10 @@
                     v-if="editingProfile"
                     class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-white hover:bg-blue-700"
                   >
-                    <Icon name="i-heroicons-camera" class="h-3 w-3" />
+                    <Icon
+                      name="i-heroicons-camera"
+                      class="h-3 w-3"
+                    />
                   </button>
                 </div>
                 <div>
@@ -111,11 +120,23 @@
               </div>
 
               <!-- Action Buttons -->
-              <div v-if="editingProfile" class="flex gap-3">
-                <DButton :loading="saving" variant="info" @click="saveProfile">
+              <div
+                v-if="editingProfile"
+                class="flex gap-3"
+              >
+                <DButton
+                  :loading="saving"
+                  variant="info"
+                  @click="saveProfile"
+                >
                   Save Changes
                 </DButton>
-                <DButton variant="ghost" @click="cancelEdit"> Cancel </DButton>
+                <DButton
+                  variant="ghost"
+                  @click="cancelEdit"
+                >
+                  Cancel
+                </DButton>
               </div>
             </div>
           </div>
@@ -123,7 +144,9 @@
           <!-- Preferences -->
           <DCard>
             <template #header>
-              <h2 class="card-title">Preferences</h2>
+              <h2 class="card-title">
+                Preferences
+              </h2>
             </template>
 
             <div class="space-y-4">
@@ -131,7 +154,9 @@
               <div class="flex items-center justify-between">
                 <div>
                   <label class="text-sm font-medium text-base-content"> Theme </label>
-                  <p class="text-xs opacity-70">Choose your preferred color scheme</p>
+                  <p class="text-xs opacity-70">
+                    Choose your preferred color scheme
+                  </p>
                 </div>
                 <ThemeToggle />
               </div>
@@ -140,7 +165,9 @@
               <div class="flex items-center justify-between">
                 <div>
                   <label class="text-sm font-medium text-base-content"> Language </label>
-                  <p class="text-xs opacity-70">Select your preferred language</p>
+                  <p class="text-xs opacity-70">
+                    Select your preferred language
+                  </p>
                 </div>
                 <LanguageSwitcher />
               </div>
@@ -172,14 +199,16 @@
           <!-- Activity -->
           <DCard>
             <template #header>
-              <h2 class="card-title">Recent Activity</h2>
+              <h2 class="card-title">
+                Recent Activity
+              </h2>
             </template>
 
             <div class="space-y-3">
               <div
                 v-for="activity in recentActivity"
                 :key="activity.id"
-                class="flex items-center gap-3 rounded-lg bg-gray-50 p-3 dark:bg-gray-800"
+                class="flex items-center gap-3 rounded-lg bg-base-200 p-3 dark:bg-base-200"
               >
                 <div
                   :class="[
@@ -189,17 +218,20 @@
                       : activity.type === 'compare'
                         ? 'bg-green-100 text-green-600'
                         : activity.type === 'prediction'
-                          ? 'bg-purple-100 text-purple-600'
-                          : 'bg-gray-100 text-gray-600',
+                          ? 'bg-primary/10 text-primary'
+                          : 'bg-base-200 text-base-content/60',
                   ]"
                 >
-                  <Icon :name="activity.icon" class="h-4 w-4" />
+                  <Icon
+                    :name="activity.icon"
+                    class="h-4 w-4"
+                  />
                 </div>
                 <div class="flex-1">
-                  <p class="text-sm font-medium text-gray-900 dark:text-white">
+                  <p class="text-sm font-medium text-base-content">
                     {{ activity.title }}
                   </p>
-                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                  <p class="text-xs text-base-content/50">
                     {{ formatTime(activity.timestamp) }}
                   </p>
                 </div>
@@ -213,7 +245,9 @@
           <!-- Quick Stats -->
           <DCard>
             <template #header>
-              <h3 class="card-title">Your Stats</h3>
+              <h3 class="card-title">
+                Your Stats
+              </h3>
             </template>
 
             <div class="space-y-4">
@@ -221,21 +255,27 @@
                 <div class="text-2xl font-bold text-blue-600 dark:text-blue-400">
                   {{ stats.searches }}
                 </div>
-                <div class="text-sm text-gray-600 dark:text-gray-400">Searches</div>
+                <div class="text-sm text-base-content/60">
+                  Searches
+                </div>
               </div>
 
               <div class="text-center">
                 <div class="text-2xl font-bold text-green-600 dark:text-green-400">
                   {{ stats.comparisons }}
                 </div>
-                <div class="text-sm text-gray-600 dark:text-gray-400">Comparisons</div>
+                <div class="text-sm text-base-content/60">
+                  Comparisons
+                </div>
               </div>
 
               <div class="text-center">
-                <div class="text-2xl font-bold text-purple-600 dark:text-purple-400">
+                <div class="text-2xl font-bold text-primary dark:text-purple-400">
                   {{ stats.predictions }}
                 </div>
-                <div class="text-sm text-gray-600 dark:text-gray-400">Predictions</div>
+                <div class="text-sm text-base-content/60">
+                  Predictions
+                </div>
               </div>
             </div>
           </DCard>
@@ -243,27 +283,57 @@
           <!-- Quick Actions -->
           <DCard>
             <template #header>
-              <h3 class="card-title">Quick Actions</h3>
+              <h3 class="card-title">
+                Quick Actions
+              </h3>
             </template>
 
             <div class="card-body space-y-3">
-              <DButton variant="ghost" block @click="navigateTo('/search')">
-                <Icon name="i-heroicons-magnifying-glass" class="mr-2 h-4 w-4" />
+              <DButton
+                variant="ghost"
+                block
+                @click="navigateTo('/search')"
+              >
+                <Icon
+                  name="i-heroicons-magnifying-glass"
+                  class="mr-2 h-4 w-4"
+                />
                 Search Devices
               </DButton>
 
-              <DButton variant="ghost" block @click="navigateTo('/compare')">
-                <Icon name="i-heroicons-scale" class="mr-2 h-4 w-4" />
+              <DButton
+                variant="ghost"
+                block
+                @click="navigateTo('/compare')"
+              >
+                <Icon
+                  name="i-heroicons-scale"
+                  class="mr-2 h-4 w-4"
+                />
                 Compare Devices
               </DButton>
 
-              <DButton variant="ghost" block @click="navigateTo('/ai-demo')">
-                <Icon name="i-heroicons-sparkles" class="mr-2 h-4 w-4" />
+              <DButton
+                variant="ghost"
+                block
+                @click="navigateTo('/ai-demo')"
+              >
+                <Icon
+                  name="i-heroicons-sparkles"
+                  class="mr-2 h-4 w-4"
+                />
                 Price Prediction
               </DButton>
 
-              <DButton variant="ghost" block @click="navigateTo('/query')">
-                <Icon name="i-heroicons-chat-bubble-left-right" class="mr-2 h-4 w-4" />
+              <DButton
+                variant="ghost"
+                block
+                @click="navigateTo('/query')"
+              >
+                <Icon
+                  name="i-heroicons-chat-bubble-left-right"
+                  class="mr-2 h-4 w-4"
+                />
                 Query Assistant
               </DButton>
             </div>
@@ -272,22 +342,45 @@
           <!-- Account Actions -->
           <DCard>
             <template #header>
-              <h3 class="card-title">Account</h3>
+              <h3 class="card-title">
+                Account
+              </h3>
             </template>
 
             <div class="card-body space-y-3">
-              <DButton variant="ghost" block @click="exportData">
-                <Icon name="i-heroicons-arrow-down-tray" class="mr-2 h-4 w-4" />
+              <DButton
+                variant="ghost"
+                block
+                @click="exportData"
+              >
+                <Icon
+                  name="i-heroicons-arrow-down-tray"
+                  class="mr-2 h-4 w-4"
+                />
                 Export Data
               </DButton>
 
-              <DButton variant="ghost" block @click="clearHistory">
-                <Icon name="i-heroicons-trash" class="mr-2 h-4 w-4" />
+              <DButton
+                variant="ghost"
+                block
+                @click="clearHistory"
+              >
+                <Icon
+                  name="i-heroicons-trash"
+                  class="mr-2 h-4 w-4"
+                />
                 Clear History
               </DButton>
 
-              <DButton variant="error" block @click="deleteAccount">
-                <Icon name="i-heroicons-user-minus" class="mr-2 h-4 w-4" />
+              <DButton
+                variant="error"
+                block
+                @click="deleteAccount"
+              >
+                <Icon
+                  name="i-heroicons-user-minus"
+                  class="mr-2 h-4 w-4"
+                />
                 Delete Account
               </DButton>
             </div>

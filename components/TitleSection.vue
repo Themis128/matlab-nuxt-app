@@ -13,7 +13,7 @@
         <h1 class="text-lg font-bold text-gray-900 dark:text-white">
           Mobile Price
         </h1>
-        <p class="text-xs text-gray-500 dark:text-gray-400">
+        <p class="text-xs text-base-content/50 dark:text-base-content/40">
           Intelligence
         </p>
       </div>
